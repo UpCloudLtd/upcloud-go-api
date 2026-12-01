@@ -13,150 +13,120 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
-// Defines values for AccountTokensProblem400Status.
+// Defines values for AccountTokensProblemJson400Status.
 const (
-	AccountTokensProblem400StatusN400 AccountTokensProblem400Status = 400
+	AccountTokensProblemJson400StatusN400 AccountTokensProblemJson400Status = 400
 )
 
-// Valid indicates whether the value is a known member of the AccountTokensProblem400Status enum.
-func (e AccountTokensProblem400Status) Valid() bool {
+// Valid indicates whether the value is a known member of the AccountTokensProblemJson400Status enum.
+func (e AccountTokensProblemJson400Status) Valid() bool {
 	switch e {
-	case AccountTokensProblem400StatusN400:
+	case AccountTokensProblemJson400StatusN400:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for AccountTokensProblem400Type.
+// Defines values for AccountTokensProblemJson400Type.
 const (
-	AccountTokensProblem400TypeHttpsdevelopersUpcloudCom13errorsERRORBADREQUEST AccountTokensProblem400Type = "https://developers.upcloud.com/1.3/errors#ERROR_BAD_REQUEST"
+	AccountTokensProblemJson400TypeHttpsdevelopersUpcloudCom13errorsERRORBADREQUEST AccountTokensProblemJson400Type = "https://developers.upcloud.com/1.3/errors#ERROR_BAD_REQUEST"
 )
 
-// Valid indicates whether the value is a known member of the AccountTokensProblem400Type enum.
-func (e AccountTokensProblem400Type) Valid() bool {
+// Valid indicates whether the value is a known member of the AccountTokensProblemJson400Type enum.
+func (e AccountTokensProblemJson400Type) Valid() bool {
 	switch e {
-	case AccountTokensProblem400TypeHttpsdevelopersUpcloudCom13errorsERRORBADREQUEST:
+	case AccountTokensProblemJson400TypeHttpsdevelopersUpcloudCom13errorsERRORBADREQUEST:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for AccountTokensProblem401Status.
+// Defines values for AccountTokensProblemJson401Status.
 const (
-	AccountTokensProblem401StatusN401 AccountTokensProblem401Status = 401
+	AccountTokensProblemJson401StatusN401 AccountTokensProblemJson401Status = 401
 )
 
-// Valid indicates whether the value is a known member of the AccountTokensProblem401Status enum.
-func (e AccountTokensProblem401Status) Valid() bool {
+// Valid indicates whether the value is a known member of the AccountTokensProblemJson401Status enum.
+func (e AccountTokensProblemJson401Status) Valid() bool {
 	switch e {
-	case AccountTokensProblem401StatusN401:
+	case AccountTokensProblemJson401StatusN401:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for AccountTokensProblem401Type.
+// Defines values for AccountTokensProblemJson401Type.
 const (
-	AccountTokensProblem401TypeHttpsdevelopersUpcloudCom13errorsERRORUNAUTHORIZED AccountTokensProblem401Type = "https://developers.upcloud.com/1.3/errors#ERROR_UNAUTHORIZED"
+	AccountTokensProblemJson401TypeHttpsdevelopersUpcloudCom13errorsERRORUNAUTHORIZED AccountTokensProblemJson401Type = "https://developers.upcloud.com/1.3/errors#ERROR_UNAUTHORIZED"
 )
 
-// Valid indicates whether the value is a known member of the AccountTokensProblem401Type enum.
-func (e AccountTokensProblem401Type) Valid() bool {
+// Valid indicates whether the value is a known member of the AccountTokensProblemJson401Type enum.
+func (e AccountTokensProblemJson401Type) Valid() bool {
 	switch e {
-	case AccountTokensProblem401TypeHttpsdevelopersUpcloudCom13errorsERRORUNAUTHORIZED:
+	case AccountTokensProblemJson401TypeHttpsdevelopersUpcloudCom13errorsERRORUNAUTHORIZED:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for AccountTokensProblem403Status.
+// Defines values for AccountTokensProblemJson403Status.
 const (
-	AccountTokensProblem403StatusN403 AccountTokensProblem403Status = 403
+	AccountTokensProblemJson403StatusN403 AccountTokensProblemJson403Status = 403
 )
 
-// Valid indicates whether the value is a known member of the AccountTokensProblem403Status enum.
-func (e AccountTokensProblem403Status) Valid() bool {
+// Valid indicates whether the value is a known member of the AccountTokensProblemJson403Status enum.
+func (e AccountTokensProblemJson403Status) Valid() bool {
 	switch e {
-	case AccountTokensProblem403StatusN403:
+	case AccountTokensProblemJson403StatusN403:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for AccountTokensProblem403Type.
+// Defines values for AccountTokensProblemJson403Type.
 const (
-	AccountTokensProblem403TypeHttpsdevelopersUpcloudCom13errorsERRORFORBIDDEN AccountTokensProblem403Type = "https://developers.upcloud.com/1.3/errors#ERROR_FORBIDDEN"
+	AccountTokensProblemJson403TypeHttpsdevelopersUpcloudCom13errorsERRORFORBIDDEN AccountTokensProblemJson403Type = "https://developers.upcloud.com/1.3/errors#ERROR_FORBIDDEN"
 )
 
-// Valid indicates whether the value is a known member of the AccountTokensProblem403Type enum.
-func (e AccountTokensProblem403Type) Valid() bool {
+// Valid indicates whether the value is a known member of the AccountTokensProblemJson403Type enum.
+func (e AccountTokensProblemJson403Type) Valid() bool {
 	switch e {
-	case AccountTokensProblem403TypeHttpsdevelopersUpcloudCom13errorsERRORFORBIDDEN:
+	case AccountTokensProblemJson403TypeHttpsdevelopersUpcloudCom13errorsERRORFORBIDDEN:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for AccountTokensProblem404Status.
+// Defines values for AccountTokensProblemJson404Status.
 const (
-	AccountTokensProblem404StatusN404 AccountTokensProblem404Status = 404
+	AccountTokensProblemJson404StatusN404 AccountTokensProblemJson404Status = 404
 )
 
-// Valid indicates whether the value is a known member of the AccountTokensProblem404Status enum.
-func (e AccountTokensProblem404Status) Valid() bool {
+// Valid indicates whether the value is a known member of the AccountTokensProblemJson404Status enum.
+func (e AccountTokensProblemJson404Status) Valid() bool {
 	switch e {
-	case AccountTokensProblem404StatusN404:
+	case AccountTokensProblemJson404StatusN404:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for AccountTokensProblem404Type.
+// Defines values for AccountTokensProblemJson404Type.
 const (
-	AccountTokensProblem404TypeHttpsdevelopersUpcloudCom13errorsERRORNOTFOUND AccountTokensProblem404Type = "https://developers.upcloud.com/1.3/errors#ERROR_NOT_FOUND"
+	AccountTokensProblemJson404TypeHttpsdevelopersUpcloudCom13errorsERRORNOTFOUND AccountTokensProblemJson404Type = "https://developers.upcloud.com/1.3/errors#ERROR_NOT_FOUND"
 )
 
-// Valid indicates whether the value is a known member of the AccountTokensProblem404Type enum.
-func (e AccountTokensProblem404Type) Valid() bool {
+// Valid indicates whether the value is a known member of the AccountTokensProblemJson404Type enum.
+func (e AccountTokensProblemJson404Type) Valid() bool {
 	switch e {
-	case AccountTokensProblem404TypeHttpsdevelopersUpcloudCom13errorsERRORNOTFOUND:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AccountTokensProblem409Status.
-const (
-	AccountTokensProblem409StatusN400 AccountTokensProblem409Status = 400
-)
-
-// Valid indicates whether the value is a known member of the AccountTokensProblem409Status enum.
-func (e AccountTokensProblem409Status) Valid() bool {
-	switch e {
-	case AccountTokensProblem409StatusN400:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AccountTokensProblem409Type.
-const (
-	AccountTokensProblem409TypeHttpsdevelopersUpcloudCom13errorsERRORSERVICEUNAVAILABLE AccountTokensProblem409Type = "https://developers.upcloud.com/1.3/errors#ERROR_SERVICE_UNAVAILABLE"
-)
-
-// Valid indicates whether the value is a known member of the AccountTokensProblem409Type enum.
-func (e AccountTokensProblem409Type) Valid() bool {
-	switch e {
-	case AccountTokensProblem409TypeHttpsdevelopersUpcloudCom13errorsERRORSERVICEUNAVAILABLE:
+	case AccountTokensProblemJson404TypeHttpsdevelopersUpcloudCom13errorsERRORNOTFOUND:
 		return true
 	default:
 		return false
@@ -233,7 +203,7 @@ type AccountTokensGetTokenResponse struct {
 	// Id UUID of the token
 	//
 	// Examples: e7b3f8a0-4c2d-11ec-bf63-0242ac130002, e7b3f8a0-4c2d-11ec-bf63-0242ac130003, e7b3f8a0-4c2d-11ec-bf63-0242ac130004
-	Id *AccountTokensUuidOfTheToken `json:"id,omitempty"`
+	Id *AccountTokensId `json:"id,omitempty"`
 
 	// LastUsedAt The last time the token was used.
 	//
@@ -246,6 +216,11 @@ type AccountTokensGetTokenResponse struct {
 	Name *string `json:"name,omitempty"`
 }
 
+// AccountTokensId UUID of the token
+//
+// Examples: e7b3f8a0-4c2d-11ec-bf63-0242ac130002, e7b3f8a0-4c2d-11ec-bf63-0242ac130003, e7b3f8a0-4c2d-11ec-bf63-0242ac130004
+type AccountTokensId = openapi_types.UUID
+
 // AccountTokensIpRange IP range from where to accept the token
 //
 // Examples: 1.2.3.4, 2001:db8::1, 0.0.0.0/0, ::/0, 0.0.0.0-0.0.0.255, 2001:db8::1-2001:db8::ff
@@ -256,10 +231,10 @@ type AccountTokensIpRange = string
 // Example: [{"allowed_ip_ranges":["1.2.3.4"],"can_create_tokens":true,"created_at":"2025-03-25T13:46:19.502878Z","expires_at":"2025-03-25T14:16:19.502644Z","gui":false,"id":"0c848138-2559-4562-9520-b1f22c4ae751","name":"token"},{"allowed_ip_ranges":["1.2.3.4"],"can_create_tokens":true,"created_at":"2025-03-25T14:12:06.534789Z","expires_at":"2025-03-25T14:42:06.534342Z","gui":false,"id":"0cc50c9d-6a81-494b-af8c-f7271cfd4d22","last_used_at":"2025-03-25T14:12:33.000692Z","name":"token"}]
 type AccountTokensListTokensResponse = []AccountTokensToken
 
-// AccountTokensProblem JSON Problem Details for HTTP APIs
+// AccountTokensProblemJson JSON Problem Details for HTTP APIs
 //
 // Examples: {"correlation_id":"01JQV2ETY2K6HHE1KZFY9E1CYC","detail":"Internal server error.","invalid_params":[{"name":"expires_at","reason":"Token expiration time must be in the future."}],"status":500,"title":"Internal server error.","type":"https://developers.upcloud.com/1.3/errors#INTERNAL_SERVER_ERROR"}
-type AccountTokensProblem struct {
+type AccountTokensProblemJson struct {
 	// CorrelationId A unique identifier for the request. This identifier is generated by the server and can be used to track the request in the server logs. It is useful for debugging and support purposes.
 	//
 	// Examples: 01JQV2ETY2K6HHE1KZFY9E1CYC
@@ -290,10 +265,10 @@ type AccountTokensProblem struct {
 	Type string `json:"type"`
 }
 
-// AccountTokensProblem400 JSON Problem Details for HTTP APIs
+// AccountTokensProblemJson400 JSON Problem Details for HTTP APIs
 //
 // Examples: {"correlation_id":"01JQV2ETY2K6HHE1KZFY9E1CYC","detail":"Invalid parameters.","invalid_params":[{"name":"expires_at","reason":"Token expiration time must be in the future."}],"status":400,"title":"Bad request.","type":"https://developers.upcloud.com/1.3/errors#ERROR_BAD_REQUEST"}
-type AccountTokensProblem400 struct {
+type AccountTokensProblemJson400 struct {
 	// CorrelationId A unique identifier for the request. This identifier is generated by the server and can be used to track the request in the server logs. It is useful for debugging and support purposes.
 	//
 	// Examples: 01JQV2ETY2K6HHE1KZFY9E1CYC
@@ -311,7 +286,7 @@ type AccountTokensProblem400 struct {
 	} `json:"invalid_params,omitempty"`
 
 	// Status The HTTP status code generated by the origin server for this occurrence of the problem.
-	Status AccountTokensProblem400Status `json:"status"`
+	Status AccountTokensProblemJson400Status `json:"status"`
 
 	// Title A short summary of the problem type. Written in English and readable for engineers, usually not suited for non technical stakeholders and not localized.
 	//
@@ -319,19 +294,19 @@ type AccountTokensProblem400 struct {
 	Title string `json:"title"`
 
 	// Type A URI reference that uniquely identifies the problem type only in the context of the provided API. It is neither recommended to be dereferenceable and point to a human-readable documentation nor globally unique for the problem type.
-	Type AccountTokensProblem400Type `json:"type"`
+	Type AccountTokensProblemJson400Type `json:"type"`
 }
 
-// AccountTokensProblem400Status The HTTP status code generated by the origin server for this occurrence of the problem.
-type AccountTokensProblem400Status int32
+// AccountTokensProblemJson400Status The HTTP status code generated by the origin server for this occurrence of the problem.
+type AccountTokensProblemJson400Status int32
 
-// AccountTokensProblem400Type A URI reference that uniquely identifies the problem type only in the context of the provided API. It is neither recommended to be dereferenceable and point to a human-readable documentation nor globally unique for the problem type.
-type AccountTokensProblem400Type string
+// AccountTokensProblemJson400Type A URI reference that uniquely identifies the problem type only in the context of the provided API. It is neither recommended to be dereferenceable and point to a human-readable documentation nor globally unique for the problem type.
+type AccountTokensProblemJson400Type string
 
-// AccountTokensProblem401 JSON Problem Details for HTTP APIs
+// AccountTokensProblemJson401 JSON Problem Details for HTTP APIs
 //
 // Examples: {"correlation_id":"01JQV2ETY2K6HHE1KZFY9E1CYC","detail":"Access denied.","status":401,"title":"Unauthorized.","type":"https://developers.upcloud.com/1.3/errors#ERROR_UNAUTHORIZED"}
-type AccountTokensProblem401 struct {
+type AccountTokensProblemJson401 struct {
 	// CorrelationId A unique identifier for the request. This identifier is generated by the server and can be used to track the request in the server logs. It is useful for debugging and support purposes.
 	//
 	// Examples: 01JQV2ETY2K6HHE1KZFY9E1CYC
@@ -349,7 +324,7 @@ type AccountTokensProblem401 struct {
 	} `json:"invalid_params,omitempty"`
 
 	// Status The HTTP status code generated by the origin server for this occurrence of the problem.
-	Status AccountTokensProblem401Status `json:"status"`
+	Status AccountTokensProblemJson401Status `json:"status"`
 
 	// Title A short summary of the problem type. Written in English and readable for engineers, usually not suited for non technical stakeholders and not localized.
 	//
@@ -357,19 +332,19 @@ type AccountTokensProblem401 struct {
 	Title string `json:"title"`
 
 	// Type A URI reference that uniquely identifies the problem type only in the context of the provided API. It is neither recommended to be dereferenceable and point to a human-readable documentation nor globally unique for the problem type.
-	Type AccountTokensProblem401Type `json:"type"`
+	Type AccountTokensProblemJson401Type `json:"type"`
 }
 
-// AccountTokensProblem401Status The HTTP status code generated by the origin server for this occurrence of the problem.
-type AccountTokensProblem401Status int32
+// AccountTokensProblemJson401Status The HTTP status code generated by the origin server for this occurrence of the problem.
+type AccountTokensProblemJson401Status int32
 
-// AccountTokensProblem401Type A URI reference that uniquely identifies the problem type only in the context of the provided API. It is neither recommended to be dereferenceable and point to a human-readable documentation nor globally unique for the problem type.
-type AccountTokensProblem401Type string
+// AccountTokensProblemJson401Type A URI reference that uniquely identifies the problem type only in the context of the provided API. It is neither recommended to be dereferenceable and point to a human-readable documentation nor globally unique for the problem type.
+type AccountTokensProblemJson401Type string
 
-// AccountTokensProblem403 JSON Problem Details for HTTP APIs
+// AccountTokensProblemJson403 JSON Problem Details for HTTP APIs
 //
 // Examples: {"correlation_id":"01JQV2ETY2K6HHE1KZFY9E1CYC","detail":"Invalid parameters.","status":403,"title":"Bad request.","type":"https://developers.upcloud.com/1.3/errors#ERROR_FORBIDDEN"}
-type AccountTokensProblem403 struct {
+type AccountTokensProblemJson403 struct {
 	// CorrelationId A unique identifier for the request. This identifier is generated by the server and can be used to track the request in the server logs. It is useful for debugging and support purposes.
 	//
 	// Examples: 01JQV2ETY2K6HHE1KZFY9E1CYC
@@ -387,7 +362,7 @@ type AccountTokensProblem403 struct {
 	} `json:"invalid_params,omitempty"`
 
 	// Status The HTTP status code generated by the origin server for this occurrence of the problem.
-	Status AccountTokensProblem403Status `json:"status"`
+	Status AccountTokensProblemJson403Status `json:"status"`
 
 	// Title A short summary of the problem type. Written in English and readable for engineers, usually not suited for non technical stakeholders and not localized.
 	//
@@ -395,19 +370,19 @@ type AccountTokensProblem403 struct {
 	Title string `json:"title"`
 
 	// Type A URI reference that uniquely identifies the problem type only in the context of the provided API. It is neither recommended to be dereferenceable and point to a human-readable documentation nor globally unique for the problem type.
-	Type AccountTokensProblem403Type `json:"type"`
+	Type AccountTokensProblemJson403Type `json:"type"`
 }
 
-// AccountTokensProblem403Status The HTTP status code generated by the origin server for this occurrence of the problem.
-type AccountTokensProblem403Status int32
+// AccountTokensProblemJson403Status The HTTP status code generated by the origin server for this occurrence of the problem.
+type AccountTokensProblemJson403Status int32
 
-// AccountTokensProblem403Type A URI reference that uniquely identifies the problem type only in the context of the provided API. It is neither recommended to be dereferenceable and point to a human-readable documentation nor globally unique for the problem type.
-type AccountTokensProblem403Type string
+// AccountTokensProblemJson403Type A URI reference that uniquely identifies the problem type only in the context of the provided API. It is neither recommended to be dereferenceable and point to a human-readable documentation nor globally unique for the problem type.
+type AccountTokensProblemJson403Type string
 
-// AccountTokensProblem404 JSON Problem Details for HTTP APIs
+// AccountTokensProblemJson404 JSON Problem Details for HTTP APIs
 //
 // Examples: {"correlation_id":"01JQV2ETY2K6HHE1KZFY9E1CYC","detail":"User not found.","status":404,"title":"Not found.","type":"https://developers.upcloud.com/1.3/errors#ERROR_NOT_FOUND"}
-type AccountTokensProblem404 struct {
+type AccountTokensProblemJson404 struct {
 	// CorrelationId A unique identifier for the request. This identifier is generated by the server and can be used to track the request in the server logs. It is useful for debugging and support purposes.
 	//
 	// Examples: 01JQV2ETY2K6HHE1KZFY9E1CYC
@@ -425,7 +400,7 @@ type AccountTokensProblem404 struct {
 	} `json:"invalid_params,omitempty"`
 
 	// Status The HTTP status code generated by the origin server for this occurrence of the problem.
-	Status AccountTokensProblem404Status `json:"status"`
+	Status AccountTokensProblemJson404Status `json:"status"`
 
 	// Title A short summary of the problem type. Written in English and readable for engineers, usually not suited for non technical stakeholders and not localized.
 	//
@@ -433,52 +408,14 @@ type AccountTokensProblem404 struct {
 	Title string `json:"title"`
 
 	// Type A URI reference that uniquely identifies the problem type only in the context of the provided API. It is neither recommended to be dereferenceable and point to a human-readable documentation nor globally unique for the problem type.
-	Type AccountTokensProblem404Type `json:"type"`
+	Type AccountTokensProblemJson404Type `json:"type"`
 }
 
-// AccountTokensProblem404Status The HTTP status code generated by the origin server for this occurrence of the problem.
-type AccountTokensProblem404Status int32
+// AccountTokensProblemJson404Status The HTTP status code generated by the origin server for this occurrence of the problem.
+type AccountTokensProblemJson404Status int32
 
-// AccountTokensProblem404Type A URI reference that uniquely identifies the problem type only in the context of the provided API. It is neither recommended to be dereferenceable and point to a human-readable documentation nor globally unique for the problem type.
-type AccountTokensProblem404Type string
-
-// AccountTokensProblem409 JSON Problem Details for HTTP APIs
-//
-// Examples: {"correlation_id":"01JQV2ETY2K6HHE1KZFY9E1CYC","detail":"Try again later.","status":409,"title":"Service unavailable.","type":"https://developers.upcloud.com/1.3/errors#ERROR_SERVICE_UNAVAILABLE"}
-type AccountTokensProblem409 struct {
-	// CorrelationId A unique identifier for the request. This identifier is generated by the server and can be used to track the request in the server logs. It is useful for debugging and support purposes.
-	//
-	// Examples: 01JQV2ETY2K6HHE1KZFY9E1CYC
-	CorrelationId *string `json:"correlation_id,omitempty"`
-
-	// Detail A human readable explanation specific to this occurrence of the problem that is helpful to locate the problem and give advice on how to proceed. Written in English and readable for engineers, usually not suited for non technical stakeholders and not localized.
-	//
-	// Examples: Invalid parameters.
-	Detail *string `json:"detail,omitempty"`
-
-	// InvalidParams Examples: [{"name":"expires_at","reason":"Token expiration time must be in the future."}]
-	InvalidParams *[]struct {
-		Name   string `json:"name"`
-		Reason string `json:"reason"`
-	} `json:"invalid_params,omitempty"`
-
-	// Status The HTTP status code generated by the origin server for this occurrence of the problem.
-	Status AccountTokensProblem409Status `json:"status"`
-
-	// Title A short summary of the problem type. Written in English and readable for engineers, usually not suited for non technical stakeholders and not localized.
-	//
-	// Examples: Service unavailable.
-	Title string `json:"title"`
-
-	// Type A URI reference that uniquely identifies the problem type only in the context of the provided API. It is neither recommended to be dereferenceable and point to a human-readable documentation nor globally unique for the problem type.
-	Type AccountTokensProblem409Type `json:"type"`
-}
-
-// AccountTokensProblem409Status The HTTP status code generated by the origin server for this occurrence of the problem.
-type AccountTokensProblem409Status int32
-
-// AccountTokensProblem409Type A URI reference that uniquely identifies the problem type only in the context of the provided API. It is neither recommended to be dereferenceable and point to a human-readable documentation nor globally unique for the problem type.
-type AccountTokensProblem409Type string
+// AccountTokensProblemJson404Type A URI reference that uniquely identifies the problem type only in the context of the provided API. It is neither recommended to be dereferenceable and point to a human-readable documentation nor globally unique for the problem type.
+type AccountTokensProblemJson404Type string
 
 // AccountTokensToken A token.
 type AccountTokensToken struct {
@@ -510,7 +447,7 @@ type AccountTokensToken struct {
 	// Id UUID of the token
 	//
 	// Examples: e7b3f8a0-4c2d-11ec-bf63-0242ac130002, e7b3f8a0-4c2d-11ec-bf63-0242ac130003, e7b3f8a0-4c2d-11ec-bf63-0242ac130004
-	Id *AccountTokensUuidOfTheToken `json:"id,omitempty"`
+	Id *AccountTokensId `json:"id,omitempty"`
 
 	// LastUsedAt The last time the token was used.
 	//
@@ -522,11 +459,6 @@ type AccountTokensToken struct {
 	// Examples: my first token
 	Name *string `json:"name,omitempty"`
 }
-
-// AccountTokensUuidOfTheToken UUID of the token
-//
-// Examples: e7b3f8a0-4c2d-11ec-bf63-0242ac130002, e7b3f8a0-4c2d-11ec-bf63-0242ac130003, e7b3f8a0-4c2d-11ec-bf63-0242ac130004
-type AccountTokensUuidOfTheToken = openapi_types.UUID
 
 // AccountTokensGetTokenTokenUuid defines model for accountTokensGetTokenTokenUuid.
 type AccountTokensGetTokenTokenUuid = openapi_types.UUID
@@ -552,27 +484,22 @@ type AccountTokensCreateToken201 = AccountTokensToken
 // AccountTokensCreateToken400 JSON Problem Details for HTTP APIs
 //
 // Examples: {"correlation_id":"01JQV2ETY2K6HHE1KZFY9E1CYC","detail":"Invalid parameters.","invalid_params":[{"name":"expires_at","reason":"Token expiration time must be in the future."}],"status":400,"title":"Bad request.","type":"https://developers.upcloud.com/1.3/errors#ERROR_BAD_REQUEST"}
-type AccountTokensCreateToken400 = AccountTokensProblem400
+type AccountTokensCreateToken400 = AccountTokensProblemJson400
 
 // AccountTokensCreateToken401 JSON Problem Details for HTTP APIs
 //
 // Examples: {"correlation_id":"01JQV2ETY2K6HHE1KZFY9E1CYC","detail":"Access denied.","status":401,"title":"Unauthorized.","type":"https://developers.upcloud.com/1.3/errors#ERROR_UNAUTHORIZED"}
-type AccountTokensCreateToken401 = AccountTokensProblem401
+type AccountTokensCreateToken401 = AccountTokensProblemJson401
 
 // AccountTokensCreateToken403 JSON Problem Details for HTTP APIs
 //
 // Examples: {"correlation_id":"01JQV2ETY2K6HHE1KZFY9E1CYC","detail":"Invalid parameters.","status":403,"title":"Bad request.","type":"https://developers.upcloud.com/1.3/errors#ERROR_FORBIDDEN"}
-type AccountTokensCreateToken403 = AccountTokensProblem403
-
-// AccountTokensCreateToken409 JSON Problem Details for HTTP APIs
-//
-// Examples: {"correlation_id":"01JQV2ETY2K6HHE1KZFY9E1CYC","detail":"Try again later.","status":409,"title":"Service unavailable.","type":"https://developers.upcloud.com/1.3/errors#ERROR_SERVICE_UNAVAILABLE"}
-type AccountTokensCreateToken409 = AccountTokensProblem409
+type AccountTokensCreateToken403 = AccountTokensProblemJson403
 
 // AccountTokensCreateTokenDefault JSON Problem Details for HTTP APIs
 //
 // Examples: {"correlation_id":"01JQV2ETY2K6HHE1KZFY9E1CYC","detail":"Internal server error.","invalid_params":[{"name":"expires_at","reason":"Token expiration time must be in the future."}],"status":500,"title":"Internal server error.","type":"https://developers.upcloud.com/1.3/errors#INTERNAL_SERVER_ERROR"}
-type AccountTokensCreateTokenDefault = AccountTokensProblem
+type AccountTokensCreateTokenDefault = AccountTokensProblemJson
 
 // AccountTokensGetToken200 A token.
 //
@@ -582,17 +509,17 @@ type AccountTokensGetToken200 = AccountTokensGetTokenResponse
 // AccountTokensGetToken401 JSON Problem Details for HTTP APIs
 //
 // Examples: {"correlation_id":"01JQV2ETY2K6HHE1KZFY9E1CYC","detail":"Access denied.","status":401,"title":"Unauthorized.","type":"https://developers.upcloud.com/1.3/errors#ERROR_UNAUTHORIZED"}
-type AccountTokensGetToken401 = AccountTokensProblem401
+type AccountTokensGetToken401 = AccountTokensProblemJson401
 
 // AccountTokensGetToken404 JSON Problem Details for HTTP APIs
 //
 // Examples: {"correlation_id":"01JQV2ETY2K6HHE1KZFY9E1CYC","detail":"User not found.","status":404,"title":"Not found.","type":"https://developers.upcloud.com/1.3/errors#ERROR_NOT_FOUND"}
-type AccountTokensGetToken404 = AccountTokensProblem404
+type AccountTokensGetToken404 = AccountTokensProblemJson404
 
 // AccountTokensGetTokenDefault JSON Problem Details for HTTP APIs
 //
 // Examples: {"correlation_id":"01JQV2ETY2K6HHE1KZFY9E1CYC","detail":"Internal server error.","invalid_params":[{"name":"expires_at","reason":"Token expiration time must be in the future."}],"status":500,"title":"Internal server error.","type":"https://developers.upcloud.com/1.3/errors#INTERNAL_SERVER_ERROR"}
-type AccountTokensGetTokenDefault = AccountTokensProblem
+type AccountTokensGetTokenDefault = AccountTokensProblemJson
 
 // AccountTokensListTokens200 Paged list of tokens.
 //
@@ -602,27 +529,27 @@ type AccountTokensListTokens200 = AccountTokensListTokensResponse
 // AccountTokensListTokens401 JSON Problem Details for HTTP APIs
 //
 // Examples: {"correlation_id":"01JQV2ETY2K6HHE1KZFY9E1CYC","detail":"Access denied.","status":401,"title":"Unauthorized.","type":"https://developers.upcloud.com/1.3/errors#ERROR_UNAUTHORIZED"}
-type AccountTokensListTokens401 = AccountTokensProblem401
+type AccountTokensListTokens401 = AccountTokensProblemJson401
 
 // AccountTokensListTokensDefault JSON Problem Details for HTTP APIs
 //
 // Examples: {"correlation_id":"01JQV2ETY2K6HHE1KZFY9E1CYC","detail":"Internal server error.","invalid_params":[{"name":"expires_at","reason":"Token expiration time must be in the future."}],"status":500,"title":"Internal server error.","type":"https://developers.upcloud.com/1.3/errors#INTERNAL_SERVER_ERROR"}
-type AccountTokensListTokensDefault = AccountTokensProblem
+type AccountTokensListTokensDefault = AccountTokensProblemJson
 
 // AccountTokensRevokeToken401 JSON Problem Details for HTTP APIs
 //
 // Examples: {"correlation_id":"01JQV2ETY2K6HHE1KZFY9E1CYC","detail":"Access denied.","status":401,"title":"Unauthorized.","type":"https://developers.upcloud.com/1.3/errors#ERROR_UNAUTHORIZED"}
-type AccountTokensRevokeToken401 = AccountTokensProblem401
+type AccountTokensRevokeToken401 = AccountTokensProblemJson401
 
 // AccountTokensRevokeToken404 JSON Problem Details for HTTP APIs
 //
 // Examples: {"correlation_id":"01JQV2ETY2K6HHE1KZFY9E1CYC","detail":"User not found.","status":404,"title":"Not found.","type":"https://developers.upcloud.com/1.3/errors#ERROR_NOT_FOUND"}
-type AccountTokensRevokeToken404 = AccountTokensProblem404
+type AccountTokensRevokeToken404 = AccountTokensProblemJson404
 
 // AccountTokensRevokeTokenDefault JSON Problem Details for HTTP APIs
 //
 // Examples: {"correlation_id":"01JQV2ETY2K6HHE1KZFY9E1CYC","detail":"Internal server error.","invalid_params":[{"name":"expires_at","reason":"Token expiration time must be in the future."}],"status":500,"title":"Internal server error.","type":"https://developers.upcloud.com/1.3/errors#INTERNAL_SERVER_ERROR"}
-type AccountTokensRevokeTokenDefault = AccountTokensProblem
+type AccountTokensRevokeTokenDefault = AccountTokensProblemJson
 
 // AccountTokensCreateToken Examples: {"allowed_ip_ranges":["0.0.0.0/0","::/0"],"can_create_tokens":true,"expires_at":"2025-11-30T08:03:15.944Z","gui":false,"name":"token"}, {"allowed_ip_ranges":["0.0.0.0/0","::/0"],"can_create_tokens":true,"expires_in":"1h30min","gui":false,"name":"token"}
 type AccountTokensCreateToken = AccountTokensCreateTokenRequest

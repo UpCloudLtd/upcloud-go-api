@@ -10,6 +10,24 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// Defines values for FileStorageAclPermission.
+const (
+	FileStorageAclPermissionRo FileStorageAclPermission = "ro"
+	FileStorageAclPermissionRw FileStorageAclPermission = "rw"
+)
+
+// Valid indicates whether the value is a known member of the FileStorageAclPermission enum.
+func (e FileStorageAclPermission) Valid() bool {
+	switch e {
+	case FileStorageAclPermissionRo:
+		return true
+	case FileStorageAclPermissionRw:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for FileStorageConfiguredStatus.
 const (
 	FileStorageConfiguredStatusStarted FileStorageConfiguredStatus = "started"
@@ -30,20 +48,26 @@ func (e FileStorageConfiguredStatus) Valid() bool {
 
 // Defines values for FileStorageErrorResponseType.
 const (
-	FileStorageErrorResponseTypeHttpsdevelopersUpcloudCom13errorsERRORGENERALFAILURE      FileStorageErrorResponseType = "https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"
-	FileStorageErrorResponseTypeHttpsdevelopersUpcloudCom13errorsERRORINSUFFICIENTCREDITS FileStorageErrorResponseType = "https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"
-	FileStorageErrorResponseTypeHttpsdevelopersUpcloudCom13errorsERRORINVALIDREQUEST      FileStorageErrorResponseType = "https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"
-	FileStorageErrorResponseTypeHttpsdevelopersUpcloudCom13errorsERRORRESOURCENOTFOUND    FileStorageErrorResponseType = "https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"
+	FileStorageErrorResponseTypeHttpsdevelopersUpcloudCom13errorsERRORAUTHENTICATIONFAILED FileStorageErrorResponseType = "https://developers.upcloud.com/1.3/errors#ERROR_AUTHENTICATION_FAILED"
+	FileStorageErrorResponseTypeHttpsdevelopersUpcloudCom13errorsERRORGENERALFAILURE       FileStorageErrorResponseType = "https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"
+	FileStorageErrorResponseTypeHttpsdevelopersUpcloudCom13errorsERRORINSUFFICIENTCREDITS  FileStorageErrorResponseType = "https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"
+	FileStorageErrorResponseTypeHttpsdevelopersUpcloudCom13errorsERRORINVALIDREQUEST       FileStorageErrorResponseType = "https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"
+	FileStorageErrorResponseTypeHttpsdevelopersUpcloudCom13errorsERRORNOTFOUND             FileStorageErrorResponseType = "https://developers.upcloud.com/1.3/errors#ERROR_NOT_FOUND"
+	FileStorageErrorResponseTypeHttpsdevelopersUpcloudCom13errorsERRORRESOURCENOTFOUND     FileStorageErrorResponseType = "https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"
 )
 
 // Valid indicates whether the value is a known member of the FileStorageErrorResponseType enum.
 func (e FileStorageErrorResponseType) Valid() bool {
 	switch e {
+	case FileStorageErrorResponseTypeHttpsdevelopersUpcloudCom13errorsERRORAUTHENTICATIONFAILED:
+		return true
 	case FileStorageErrorResponseTypeHttpsdevelopersUpcloudCom13errorsERRORGENERALFAILURE:
 		return true
 	case FileStorageErrorResponseTypeHttpsdevelopersUpcloudCom13errorsERRORINSUFFICIENTCREDITS:
 		return true
 	case FileStorageErrorResponseTypeHttpsdevelopersUpcloudCom13errorsERRORINVALIDREQUEST:
+		return true
+	case FileStorageErrorResponseTypeHttpsdevelopersUpcloudCom13errorsERRORNOTFOUND:
 		return true
 	case FileStorageErrorResponseTypeHttpsdevelopersUpcloudCom13errorsERRORRESOURCENOTFOUND:
 		return true
@@ -70,18 +94,39 @@ func (e FileStorageNetworkFamily) Valid() bool {
 	}
 }
 
-// Defines values for FileStoragePermission.
+// Defines values for FileStorageOperationalState.
 const (
-	FileStoragePermissionRo FileStoragePermission = "ro"
-	FileStoragePermissionRw FileStoragePermission = "rw"
+	FileStorageOperationalStateDeleteInstance FileStorageOperationalState = "delete-instance"
+	FileStorageOperationalStateDeleteNetwork  FileStorageOperationalState = "delete-network"
+	FileStorageOperationalStateDeleting       FileStorageOperationalState = "deleting"
+	FileStorageOperationalStatePending        FileStorageOperationalState = "pending"
+	FileStorageOperationalStateRunning        FileStorageOperationalState = "running"
+	FileStorageOperationalStateSetupCheckup   FileStorageOperationalState = "setup-checkup"
+	FileStorageOperationalStateSetupInstance  FileStorageOperationalState = "setup-instance"
+	FileStorageOperationalStateSetupNetwork   FileStorageOperationalState = "setup-network"
+	FileStorageOperationalStateStopped        FileStorageOperationalState = "stopped"
 )
 
-// Valid indicates whether the value is a known member of the FileStoragePermission enum.
-func (e FileStoragePermission) Valid() bool {
+// Valid indicates whether the value is a known member of the FileStorageOperationalState enum.
+func (e FileStorageOperationalState) Valid() bool {
 	switch e {
-	case FileStoragePermissionRo:
+	case FileStorageOperationalStateDeleteInstance:
 		return true
-	case FileStoragePermissionRw:
+	case FileStorageOperationalStateDeleteNetwork:
+		return true
+	case FileStorageOperationalStateDeleting:
+		return true
+	case FileStorageOperationalStatePending:
+		return true
+	case FileStorageOperationalStateRunning:
+		return true
+	case FileStorageOperationalStateSetupCheckup:
+		return true
+	case FileStorageOperationalStateSetupInstance:
+		return true
+	case FileStorageOperationalStateSetupNetwork:
+		return true
+	case FileStorageOperationalStateStopped:
 		return true
 	default:
 		return false
@@ -106,80 +151,121 @@ func (e FileStorageQueryParamSort) Valid() bool {
 	}
 }
 
-// FileStorageAclCreate Schema for creating an ACL entry.
+// Defines values for FileStorageServiceCurrentStateResponseOperationalState.
+const (
+	FileStorageServiceCurrentStateResponseOperationalStateRunning FileStorageServiceCurrentStateResponseOperationalState = "running"
+	FileStorageServiceCurrentStateResponseOperationalStateStopped FileStorageServiceCurrentStateResponseOperationalState = "stopped"
+)
+
+// Valid indicates whether the value is a known member of the FileStorageServiceCurrentStateResponseOperationalState enum.
+func (e FileStorageServiceCurrentStateResponseOperationalState) Valid() bool {
+	switch e {
+	case FileStorageServiceCurrentStateResponseOperationalStateRunning:
+		return true
+	case FileStorageServiceCurrentStateResponseOperationalStateStopped:
+		return true
+	default:
+		return false
+	}
+}
+
+// FileStorageAclCreate Access-control entry for a share's NFS export. Names and targets must each be unique within the share. For nested shares, matching parent and child entries combine and the most permissive permission determines effective access.
+//
+// Examples: {"name":"office-write","permission":"rw","target":"192.168.147.0/24"}
 type FileStorageAclCreate struct {
-	// Name A resource name.
+	// Name A 1-64 character service, network, or ACL name containing only letters, digits, underscores, and hyphens. Names must be unique within the resource's documented scope.
 	//
-	// Examples: test-name
+	// Examples: production-files
 	Name FileStorageName `json:"name"`
 
-	// Permission The permission level for the ACL target.
+	// Permission NFS export permission granted to the ACL target: `ro` for read-only access or `rw` for read-write access.
 	//
 	// Examples: rw
-	Permission FileStoragePermission `json:"permission"`
+	Permission FileStorageAclPermission `json:"permission"`
 
-	// Target The target of the ACL entry. It can be an IP Address, Network Prefix or a wildcard.
+	// Target Client allowed to access the export, expressed as an IP address, a CIDR network prefix, or `*` for all clients.
 	//
 	// Examples: 192.168.25.147, 192.168.25.0/24, *
 	Target string `json:"target"`
 }
 
-// FileStorageAclDetailResponse Schema for the detailed response of an ACL.
+// FileStorageAclDetailResponse Access-control entry applied to a share's NFS export. For nested shares, matching parent and child entries combine and the most permissive permission determines effective access.
 //
-// Examples: {"name":"test-name","permission":"rw","target":"*"}
+// Examples: {"name":"office-write","permission":"rw","target":"192.168.147.0/24"}
 type FileStorageAclDetailResponse struct {
-	Name       *string `json:"name,omitempty"`
-	Permission *string `json:"permission,omitempty"`
-	Target     *string `json:"target,omitempty"`
-}
-
-// FileStorageAclListResponse Schema for the response containing a list of ACLs.
-//
-// Examples: [{"name":"test-name-1","permission":"rw","target":"*"},{"name":"test-name-2","permission":"ro","target":"192.168.147.0/24"}]
-type FileStorageAclListResponse = []FileStorageAclDetailResponse
-
-// FileStorageAclModify Schema for modifying an existing ACL.
-//
-// Examples: {"name":"test-name","permission":"rw","target":"192.168.25.0/24"}
-type FileStorageAclModify struct {
-	// Name A resource name.
+	// Name A 1-64 character service, network, or ACL name containing only letters, digits, underscores, and hyphens. Names must be unique within the resource's documented scope.
 	//
-	// Examples: test-name
-	Name *FileStorageName `json:"name,omitempty"`
+	// Examples: production-files
+	Name FileStorageName `json:"name"`
 
-	// Permission The permission level for the ACL target.
+	// Permission NFS export permission granted to the ACL target: `ro` for read-only access or `rw` for read-write access.
 	//
 	// Examples: rw
-	Permission *FileStoragePermission `json:"permission,omitempty"`
+	Permission FileStorageAclPermission `json:"permission"`
 
-	// Target The target of the ACL entry. It can be an IP Address, Network Prefix or a wildcard.
+	// Target Client allowed to access the export, expressed as an IP address, a CIDR network prefix, or `*` for all clients.
+	//
+	// Examples: 192.168.147.0/24
+	Target string `json:"target"`
+}
+
+// FileStorageAclListResponse Access-control entries configured for a share's NFS export, ordered by target.
+//
+// Examples: [{"name":"office-write","permission":"rw","target":"192.168.147.0/24"},{"name":"guest-read","permission":"ro","target":"*"}]
+type FileStorageAclListResponse = []FileStorageAclDetailResponse
+
+// FileStorageAclModify Partial modification of an access-control entry for a share's NFS export. Omitted fields remain unchanged, `null` is not accepted, and the resulting name and target must each remain unique within the share.
+//
+// Examples: {"permission":"ro"}
+type FileStorageAclModify struct {
+	// Name A 1-64 character service, network, or ACL name containing only letters, digits, underscores, and hyphens. Names must be unique within the resource's documented scope.
+	//
+	// Examples: production-files
+	Name *FileStorageName `json:"name,omitempty"`
+
+	// Permission NFS export permission granted to the ACL target: `ro` for read-only access or `rw` for read-write access.
+	//
+	// Examples: rw
+	Permission *FileStorageAclPermission `json:"permission,omitempty"`
+
+	// Target Client allowed to access the export, expressed as an IP address, a CIDR network prefix, or `*` for all clients.
 	//
 	// Examples: 192.168.25.147, 192.168.25.0/24, *
 	Target *string `json:"target,omitempty"`
 }
 
-// FileStorageConfiguredStatus The service configured status indicates the service's current intended status. Managed by the customer.
+// FileStorageAclPermission NFS export permission granted to the ACL target: `ro` for read-only access or `rw` for read-write access.
+//
+// Examples: rw
+type FileStorageAclPermission string
+
+// FileStorageConfiguredStatus Customer-managed intended service status. `started` requests an available service; `stopped` requests that the service be stopped while retaining its configuration and data.
 //
 // Examples: started
 type FileStorageConfiguredStatus string
 
-// FileStorageEntityUUID The unique identifier.
+// FileStorageEntityUuid UUID of the File Storage resource.
 //
-// Examples: 17fd43a5-a97e-44f7-98a8-0a787da67069
-type FileStorageEntityUUID = openapi_types.UUID
+// Examples: 17871d62-6964-4336-b68d-4a85a8ee10fe
+type FileStorageEntityUuid = openapi_types.UUID
 
-// FileStorageErrorResponse Schema for error responses from the API.
+// FileStorageErrorResponse RFC 9457 problem details returned by the API.
 //
-// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type FileStorageErrorResponse struct {
 	// CorrelationId Unique identifier for the request, useful for debugging.
 	//
 	// Examples: 01K1K2TKEASWRJ6VFP9ZV5P2H4
 	CorrelationId string `json:"correlation_id"`
 
-	// InvalidParams List of invalid parameters in the request.
+	// Detail Human-readable information specific to this occurrence of the problem.
+	//
+	// Examples: The requested private network is not available in the service zone.
+	Detail *string `json:"detail,omitempty"`
+
+	// InvalidParams Fields that failed request validation. Present only when field-specific validation details are available.
 	InvalidParams *[]struct {
-		// Name Path to the field with invalid parameter.
+		// Name Dot-separated path to the invalid request field.
 		//
 		// Examples: zone, networks.0.ip_address
 		Name string `json:"name"`
@@ -200,862 +286,1307 @@ type FileStorageErrorResponse struct {
 	// Examples: Validation error., The resource you requested does not exist., Your request could not be fulfilled due to a technical issue.
 	Title string `json:"title"`
 
-	// Type Error code string.
+	// Type URI identifying the UpCloud API error type. The URI fragment contains the stable error code.
 	Type FileStorageErrorResponseType `json:"type"`
 }
 
-// FileStorageErrorResponseType Error code string.
+// FileStorageErrorResponseType URI identifying the UpCloud API error type. The URI fragment contains the stable error code.
 type FileStorageErrorResponseType string
 
-// FileStorageIPAddress The desired IP address for the service. If not specified, the service will be assigned an IP address from the network's pool.
+// FileStorageIpAddress IPv4 address assigned to the File Storage service in the private network. When creating an attachment, omission allocates a free address from the network's IPv4 pool. When modifying an attachment, omission preserves the current address and `null` is not accepted; supply an address from the replacement network when changing `uuid`. A supplied address must be available.
 //
-// Examples: 10.20.30.40
-type FileStorageIPAddress = string
+// Examples: 192.168.147.120
+type FileStorageIpAddress = string
 
-// FileStorageLabelCreate Schema for creating a new label.
+// FileStorageLabelCreate Service label used as metadata and for filtering File Storage service list results. A service can have at most 255 labels, and the key must be unique within the service regardless of case.
 //
 // Examples: {"key":"environment","value":"production"}
 type FileStorageLabelCreate struct {
-	// Key Represents the label identifier. The key is unique within a service.
+	// Key Service-scoped label key. It must contain 2-32 printable ASCII characters, must not start with `_`, and must be unique within the service regardless of case.
 	//
 	// Examples: environment
 	Key FileStorageLabelKey `json:"key"`
 
-	// Value Represents the label value.
+	// Value Label value supplied when modifying a label. A string may be empty and can contain up to 255 Unicode letters, numbers, punctuation, symbols, marks, and separators. `null` is accepted and stored as an empty string; it does not delete the label.
 	//
-	// Examples: development
+	// Examples: production
 	Value nullable.Nullable[FileStorageLabelValue] `json:"value"`
 }
 
-// FileStorageLabelDetails Schema for label details including key-value pairs.
+// FileStorageLabelDetailResponse Service label used as metadata and for filtering File Storage service list results. Both fields are always returned; an empty value is represented as an empty string.
 //
 // Examples: {"key":"environment","value":"production"}
-type FileStorageLabelDetails struct {
+type FileStorageLabelDetailResponse struct {
 	Key   *string `json:"key,omitempty"`
 	Value *string `json:"value,omitempty"`
 }
 
-// FileStorageLabelKey Represents the label identifier. The key is unique within a service.
+// FileStorageLabelKey Service-scoped label key. It must contain 2-32 printable ASCII characters, must not start with `_`, and must be unique within the service regardless of case.
 //
 // Examples: environment
 type FileStorageLabelKey = string
 
-// FileStorageLabelModify Schema for modifying an existing label.
+// FileStorageLabelListResponse Labels attached to a File Storage service. An empty collection is returned as an empty array.
+//
+// Examples: [{"key":"environment","value":"production"},{"key":"cost-center","value":"platform"}]
+type FileStorageLabelListResponse = []FileStorageLabelDetailResponse
+
+// FileStorageLabelModify Replacement values for an existing service label. Supply both properties: the current implementation replaces an omitted property with an empty string. A `null` value is also stored as an empty string and does not delete the label. The resulting key must be unique within the service regardless of case.
 //
 // Examples: {"key":"environment","value":"production"}
 type FileStorageLabelModify struct {
-	// Key Represents the label identifier. The key is unique within a service.
+	// Key Service-scoped label key. It must contain 2-32 printable ASCII characters, must not start with `_`, and must be unique within the service regardless of case.
 	//
 	// Examples: environment
 	Key *FileStorageLabelKey `json:"key,omitempty"`
 
-	// Value Represents the label value.
+	// Value Label value supplied when modifying a label. A string may be empty and can contain up to 255 Unicode letters, numbers, punctuation, symbols, marks, and separators. `null` is accepted and stored as an empty string; it does not delete the label.
 	//
-	// Examples: development
+	// Examples: production
 	Value nullable.Nullable[FileStorageLabelValue] `json:"value,omitempty"`
 }
 
-// FileStorageLabelValue Represents the label value.
+// FileStorageLabelValue Label value supplied when modifying a label. A string may be empty and can contain up to 255 Unicode letters, numbers, punctuation, symbols, marks, and separators. `null` is accepted and stored as an empty string; it does not delete the label.
 //
-// Examples: development
+// Examples: production
 type FileStorageLabelValue = string
 
-// FileStorageLabelsListResponse Response schema for listing labels.
+// FileStorageMetricsDetailResponse Latest capacity and inode usage measurements for the File Storage service.
 //
-// Examples: [{"key":"environment","value":"production"}]
-type FileStorageLabelsListResponse = []FileStorageLabelDetails
+// Examples: {"inodes_total":16384000,"inodes_used":125000,"updated_at":"2025-08-01T10:40:04.140473Z","used_bytes":53687091200}
+type FileStorageMetricsDetailResponse struct {
+	// InodesTotal Total number of inodes available to the service.
+	//
+	// Examples: 16384000
+	InodesTotal int64 `json:"inodes_total"`
 
-// FileStorageName A resource name.
+	// InodesUsed Number of inodes currently used by the service.
+	//
+	// Examples: 125000
+	InodesUsed int64 `json:"inodes_used"`
+
+	// UpdatedAt Time at which these measurements were last updated.
+	//
+	// Examples: 2025-08-01T10:40:04.140473Z
+	UpdatedAt time.Time `json:"updated_at"`
+
+	// UsedBytes Storage capacity currently used, in bytes.
+	//
+	// Examples: 53687091200
+	UsedBytes int64 `json:"used_bytes"`
+}
+
+// FileStorageName A 1-64 character service, network, or ACL name containing only letters, digits, underscores, and hyphens. Names must be unique within the resource's documented scope.
 //
-// Examples: test-name
+// Examples: production-files
 type FileStorageName = string
 
-// FileStorageNetworkCreate Schema for creating a network.
+// FileStorageNetworkCreate Private network attachment to create for a File Storage service. A service can have at most one attachment. Its name must be unique within the service, and the selected network must be an accessible private network in the service zone. Only IPv4 is supported.
 //
-// Examples: {"family":"IPv4","ip_address":"10.20.30.40","name":"test-name","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}
+// Examples: {"family":"IPv4","ip_address":"192.168.147.120","name":"private-net","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}
 type FileStorageNetworkCreate struct {
-	// Family Network family. IPv6 currently not supported.
+	// Family Address family of the private network attachment. Only IPv4 is currently supported.
 	//
 	// Examples: IPv4
 	Family FileStorageNetworkFamily `json:"family"`
 
-	// IpAddress The desired IP address for the service. If not specified, the service will be assigned an IP address from the network's pool.
+	// IpAddress IPv4 address assigned to the File Storage service in the private network. When creating an attachment, omission allocates a free address from the network's IPv4 pool. When modifying an attachment, omission preserves the current address and `null` is not accepted; supply an address from the replacement network when changing `uuid`. A supplied address must be available.
 	//
-	// Examples: 10.20.30.40
-	IpAddress *FileStorageIPAddress `json:"ip_address,omitempty"`
+	// Examples: 192.168.147.120
+	IpAddress *FileStorageIpAddress `json:"ip_address,omitempty"`
 
-	// Name A resource name.
+	// Name A 1-64 character service, network, or ACL name containing only letters, digits, underscores, and hyphens. Names must be unique within the resource's documented scope.
 	//
-	// Examples: test-name
+	// Examples: production-files
 	Name FileStorageName `json:"name"`
 
-	// Uuid Unique identifier for the network.
+	// Uuid UUID of an accessible private network in the same zone as the File Storage service.
 	//
 	// Examples: 03720d07-80a9-41ac-90b0-68a932109339
-	Uuid FileStorageNetworkUUID `json:"uuid"`
+	Uuid FileStorageNetworkUuid `json:"uuid"`
 }
 
-// FileStorageNetworkDetailResponse Schema for the detailed response of a network.
+// FileStorageNetworkDetailResponse Private network attachment through which clients access a File Storage service
 //
-// Examples: {"family":"IPv4","ip_address":"192.168.147.250","name":"test-name","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}
+// Examples: {"family":"IPv4","ip_address":"192.168.147.120","name":"private-net","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}
 type FileStorageNetworkDetailResponse struct {
-	Family    *string `json:"family,omitempty"`
-	IpAddress *string `json:"ip_address,omitempty"`
-	Name      *string `json:"name,omitempty"`
-	Uuid      *string `json:"uuid,omitempty"`
+	// Family Address family of the private network attachment. Only IPv4 is currently supported.
+	//
+	// Examples: IPv4
+	Family FileStorageNetworkFamily `json:"family"`
+
+	// IpAddress IPv4 address assigned to the File Storage service in the private network. When creating an attachment, omission allocates a free address from the network's IPv4 pool. When modifying an attachment, omission preserves the current address and `null` is not accepted; supply an address from the replacement network when changing `uuid`. A supplied address must be available.
+	//
+	// Examples: 192.168.147.120
+	IpAddress FileStorageIpAddress `json:"ip_address"`
+
+	// Name A 1-64 character service, network, or ACL name containing only letters, digits, underscores, and hyphens. Names must be unique within the resource's documented scope.
+	//
+	// Examples: production-files
+	Name FileStorageName `json:"name"`
+
+	// Uuid UUID of an accessible private network in the same zone as the File Storage service.
+	//
+	// Examples: 03720d07-80a9-41ac-90b0-68a932109339
+	Uuid FileStorageNetworkUuid `json:"uuid"`
 }
 
-// FileStorageNetworkFamily Network family. IPv6 currently not supported.
+// FileStorageNetworkFamily Address family of the private network attachment. Only IPv4 is currently supported.
 //
 // Examples: IPv4
 type FileStorageNetworkFamily string
 
-// FileStorageNetworkListResponse Schema for the response containing a list of networks.
+// FileStorageNetworkListResponse Private networks attached to a File Storage service. A service can have at most one attached network.
 //
-// Examples: [{"family":"IPv4","ip_address":"192.168.147.250","name":"test-name","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}]
+// Examples: [{"family":"IPv4","ip_address":"192.168.147.120","name":"private-net","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}]
 type FileStorageNetworkListResponse = []FileStorageNetworkDetailResponse
 
-// FileStorageNetworkModify Schema for modifying an existing network.
+// FileStorageNetworkModify Fields to modify on an existing private network attachment. Omitted fields remain unchanged, including `ip_address`, and `null` is not accepted for any field. When changing `uuid`, supply an `ip_address` that belongs to the replacement network. The name must remain unique within the service. A replacement network must be accessible, private, and in the service zone; only IPv4 is supported.
 //
-// Examples: {"family":"IPv4","ip_address":"10.20.30.40","name":"test-name","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}
+// Examples: {"ip_address":"192.168.147.121"}
 type FileStorageNetworkModify struct {
-	// Family Network family. IPv6 currently not supported.
+	// Family Address family of the private network attachment. Only IPv4 is currently supported.
 	//
 	// Examples: IPv4
 	Family *FileStorageNetworkFamily `json:"family,omitempty"`
 
-	// IpAddress The desired IP address for the service. If not specified, the service will be assigned an IP address from the network's pool.
+	// IpAddress IPv4 address assigned to the File Storage service in the private network. When creating an attachment, omission allocates a free address from the network's IPv4 pool. When modifying an attachment, omission preserves the current address and `null` is not accepted; supply an address from the replacement network when changing `uuid`. A supplied address must be available.
 	//
-	// Examples: 10.20.30.40
-	IpAddress *FileStorageIPAddress `json:"ip_address,omitempty"`
+	// Examples: 192.168.147.120
+	IpAddress *FileStorageIpAddress `json:"ip_address,omitempty"`
 
-	// Name A resource name.
+	// Name A 1-64 character service, network, or ACL name containing only letters, digits, underscores, and hyphens. Names must be unique within the resource's documented scope.
 	//
-	// Examples: test-name
+	// Examples: production-files
 	Name *FileStorageName `json:"name,omitempty"`
 
-	// Uuid Unique identifier for the network.
+	// Uuid UUID of an accessible private network in the same zone as the File Storage service.
 	//
 	// Examples: 03720d07-80a9-41ac-90b0-68a932109339
-	Uuid *FileStorageNetworkUUID `json:"uuid,omitempty"`
+	Uuid *FileStorageNetworkUuid `json:"uuid,omitempty"`
 }
 
-// FileStorageNetworkUUID Unique identifier for the network.
+// FileStorageNetworkUuid UUID of an accessible private network in the same zone as the File Storage service.
 //
 // Examples: 03720d07-80a9-41ac-90b0-68a932109339
-type FileStorageNetworkUUID = openapi_types.UUID
+type FileStorageNetworkUuid = openapi_types.UUID
 
-// FileStoragePath The absolute path of the share.
+// FileStorageOperationalState System-managed service lifecycle state. Transitional states describe provisioning or deletion work; `running` and `stopped` are stable states.
 //
-// Examples: /public, /projects/myproject
-type FileStoragePath = string
+// Examples: running
+type FileStorageOperationalState string
 
-// FileStoragePermission The permission level for the ACL target.
+// FileStorageQueryParamLabel Label filters in `key` or `key=value` form. A key filters by label existence; a key-value pair filters by an exact value. Label keys are matched case-insensitively and values are case-sensitive. Services must match every filter.
 //
-// Examples: rw
-type FileStoragePermission string
+// Examples: ["environment=production","team=platform"]
+type FileStorageQueryParamLabel = []string
 
-// FileStorageQueryParamOffset Query parameter to specify the offset for pagination in API responses, allowing clients to retrieve results starting from a specific point.
+// FileStorageQueryParamLimit Maximum number of entries to return. The default is 10 and the maximum is 100. Set to 0 to return an empty page while still receiving the total count where supported.
+//
+// Examples: 25
+type FileStorageQueryParamLimit = int
+
+// FileStorageQueryParamOffset Number of matching entries to skip before returning a page. The default is 0.
+//
+// Examples: 20
 type FileStorageQueryParamOffset = int
 
-// FileStorageQueryParamSort Query parameter to specify the sorting order of results in API responses, allowing clients to order data based on specific fields.
+// FileStorageQueryParamSort Creation-time order for returned entries. `created_at` sorts oldest first and `-created_at` sorts newest first. The default is `created_at`.
+//
+// Examples: created_at
 type FileStorageQueryParamSort string
 
-// FileStorageQueryParameterLimit Schema for the limit query parameter, used to specify the maximum number of items to return in a paginated response.
-type FileStorageQueryParameterLimit = int
-
-// FileStorageServiceCreate Schema for creating a new service.
+// FileStorageServiceCreate Configuration for a new File Storage service. The name, zone, configured status, and size are required. The service name must be unique within the customer account.
 //
-// Examples: {"configured_status":"started","encrypted":false,"labels":[{"key":"environment","value":"production"}],"name":"test-name","networks":[{"family":"IPv4","ip_address":"192.168.147.120","name":"net","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}],"shares":[{"acl":[{"name":"test-name","permission":"ro","target":"*"}],"name":"read","path":"/public"},{"acl":[{"name":"test-name","permission":"rw","target":"192.168.147.0/24"},{"name":"test-name","permission":"rw","target":"local.domain"}],"name":"write","path":"/project/data"}],"size_gib":250,"zone":"fi-hel2"}
+// Examples: {"configured_status":"started","encrypted":false,"labels":[{"key":"environment","value":"production"}],"name":"production-files","networks":[{"family":"IPv4","ip_address":"192.168.147.120","name":"private-net","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}],"shares":[{"acl":[{"name":"office-write","permission":"rw","target":"192.168.147.0/24"}],"name":"project-data","path":"/project/data"}],"size_gib":250,"zone":"fi-hel2"}
 type FileStorageServiceCreate struct {
-	// ConfiguredStatus The service configured status indicates the service's current intended status. Managed by the customer.
+	// ConfiguredStatus Customer-managed intended service status. `started` requests an available service; `stopped` requests that the service be stopped while retaining its configuration and data.
 	//
 	// Examples: started
 	ConfiguredStatus FileStorageConfiguredStatus `json:"configured_status"`
 
-	// Encrypted Indicates whether encryption at rest is enabled for the service.
+	// Encrypted Enables AES-256-GCM encryption at rest. Encryption is disabled by default and cannot be changed after the service is created.
 	//
 	// Examples: true, false
 	Encrypted *bool `json:"encrypted,omitempty"`
 
-	// Labels Labels
+	// Labels Labels attached to the service for metadata and list filtering. Label keys must be unique within the service.
 	Labels *[]FileStorageLabelCreate `json:"labels,omitempty"`
 
-	// Name A resource name.
+	// Name A 1-64 character service, network, or ACL name containing only letters, digits, underscores, and hyphens. Names must be unique within the resource's documented scope.
 	//
-	// Examples: test-name
-	Name     FileStorageName             `json:"name"`
-	Networks *[]FileStorageNetworkCreate `json:"networks,omitempty"`
-	Shares   *[]FileStorageShareCreate   `json:"shares,omitempty"`
+	// Examples: production-files
+	Name FileStorageName `json:"name"`
 
-	// SizeGib The size of the service in gibibytes (GiB)
+	// Networks Private network attachments to create with the service. At most one network can be attached, and it must be in the service zone.
+	Networks *[]FileStorageNetworkCreate `json:"networks,omitempty"`
+
+	// Shares NFS shares to create with the service. The API currently supports at most 50 shares per service.
+	Shares *[]FileStorageShareCreate `json:"shares,omitempty"`
+
+	// SizeGib Allocated File Storage capacity in gibibytes (GiB), from 250 to 25000. After creation, capacity can be increased but not reduced.
 	//
 	// Examples: 250
-	SizeGib FileStorageSizeGiB `json:"size_gib"`
+	SizeGib FileStorageServiceSizeGib `json:"size_gib"`
 
-	// Zone Indicates the zone where the service will be created.
+	// Zone Valid UpCloud zone in which the File Storage service is created. An attached private network must be in this same zone.
 	//
 	// Examples: fi-hel2
 	Zone string `json:"zone"`
 }
 
-// FileStorageServiceDetailResponse Schema for the detailed response of a service.
+// FileStorageServiceCurrentStateResponse Latest successfully reported state applied to the primary storage instance. Instance-reported fields include configured and operational status, size, encryption, networks, shares, metrics, and timestamps. UUID, name, zone, and labels are copied from the control-plane service when the snapshot is created. The snapshot can therefore lag behind the regular service response while a change is being applied.
 //
-// Examples: {"configured_status":"started","created_at":"2025-08-01T10:40:04.140473Z","encrypted":false,"labels":[{"key":"environment","value":"production"}],"name":"test2","networks":[{"family":"IPv4","ip_address":"10.10.10.50","name":"net","uuid":"0391f203-6eef-4a69-bfcc-fffffbdfdc32"}],"operational_state":"running","shares":[{"acl":[{"name":"test-name","permission":"ro","target":"*"}],"name":"read","path":"/public"},{"acl":[{"name":"test-name","permission":"rw","target":"10.10.10.0/24"},{"name":"test-name","permission":"rw","target":"local.domain"}],"name":"write","path":"/project/data"}],"size_gib":250,"state_messages":[],"updated_at":"2025-08-03T19:23:52.350216Z","uuid":"17871d62-6964-4336-b68d-4a85a8ee10fe","zone":"fi-dev2"}
-type FileStorageServiceDetailResponse struct {
-	ConfiguredStatus *string `json:"configured_status,omitempty"`
-
-	// CreatedAt Examples: 2025-08-01T10:40:04.140473Z
-	CreatedAt        *time.Time                          `json:"created_at,omitempty"`
-	Encrypted        *bool                               `json:"encrypted,omitempty"`
-	Labels           *[]FileStorageLabelDetails          `json:"labels,omitempty"`
-	Name             *string                             `json:"name,omitempty"`
-	Networks         *[]FileStorageNetworkDetailResponse `json:"networks,omitempty"`
-	OperationalState *string                             `json:"operational_state,omitempty"`
-	Shares           *[]FileStorageShareDetailResponse   `json:"shares,omitempty"`
-	SizeGib          *int32                              `json:"size_gib,omitempty"`
-	StateMessages    *[]struct {
-		Code             *string `json:"code,omitempty"`
-		Message          *string `json:"message,omitempty"`
-		OperationalState *string `json:"operational_state,omitempty"`
-	} `json:"state_messages,omitempty"`
-
-	// UpdatedAt Examples: 2025-08-01T10:40:04.140473Z
-	UpdatedAt *time.Time `json:"updated_at,omitempty"`
-	Uuid      *string    `json:"uuid,omitempty"`
-	Zone      *string    `json:"zone,omitempty"`
-}
-
-// FileStorageServiceListResponse Schema for the response containing a list of services.
-//
-// Examples: [{"configured_status":"started","created_at":"2025-08-01T10:40:04.140473Z","encrypted":false,"labels":[{"key":"environment","value":"production"}],"name":"test2","networks":[{"family":"IPv4","ip_address":"10.10.10.50","name":"net","uuid":"0391f203-6eef-4a69-bfcc-fffffbdfdc32"}],"operational_state":"running","shares":[{"acl":[{"name":"test-name","permission":"ro","target":"*"}],"name":"read","path":"/public"},{"acl":[{"name":"test-name","permission":"rw","target":"10.10.10.0/24"},{"name":"test-name","permission":"rw","target":"local.domain"}],"name":"write","path":"/project/data"}],"size_gib":250,"state_messages":[],"updated_at":"2025-08-03T19:23:52.350216Z","uuid":"17871d62-6964-4336-b68d-4a85a8ee10fe","zone":"fi-dev2"}]
-type FileStorageServiceListResponse = []FileStorageServiceDetailResponse
-
-// FileStorageServiceModify Schema for modifying an existing service.
-//
-// Examples: {"configured_status":"started","labels":[{"key":"environment","value":"production"}],"name":"test-name","networks":[{"family":"IPv4","ip_address":"192.168.147.120","name":"net","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}],"size_gib":250}
-type FileStorageServiceModify struct {
-	// ConfiguredStatus The service configured status indicates the service's current intended status. Managed by the customer.
-	//
-	// Examples: started
-	ConfiguredStatus *FileStorageConfiguredStatus                `json:"configured_status,omitempty"`
-	Labels           nullable.Nullable[[]FileStorageLabelCreate] `json:"labels,omitempty"`
-
-	// Name A resource name.
-	//
-	// Examples: test-name
-	Name     *FileStorageName                              `json:"name,omitempty"`
-	Networks nullable.Nullable[[]FileStorageNetworkCreate] `json:"networks,omitempty"`
-
-	// SizeGib The size of the service in gibibytes (GiB)
-	//
-	// Examples: 250
-	SizeGib *FileStorageSizeGiB `json:"size_gib,omitempty"`
-}
-
-// FileStorageServiceReplace Schema for replacing an existing service with a new configuration.
-//
-// Examples: {"configured_status":"started","labels":[{"key":"environment","value":"production"}],"name":"test-name","networks":[{"family":"IPv4","ip_address":"192.168.147.120","name":"net","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}],"size_gib":250}
-type FileStorageServiceReplace struct {
-	// ConfiguredStatus The service configured status indicates the service's current intended status. Managed by the customer.
+// Examples: {"configured_status":"started","created_at":"2025-08-01T10:40:04.140473Z","encrypted":false,"labels":[{"key":"environment","value":"production"}],"metrics":{"inodes_total":16384000,"inodes_used":125000,"updated_at":"2025-08-03T19:23:52.350216Z","used_bytes":53687091200},"name":"production-files","networks":[{"family":"IPv4","ip_address":"192.168.147.120","name":"private-net","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}],"operational_state":"running","shares":[{"acl":[{"name":"office-write","permission":"rw","target":"192.168.147.0/24"}],"name":"project-data","path":"/project/data"}],"size_gib":250,"updated_at":"2025-08-03T19:23:52.350216Z","uuid":"17871d62-6964-4336-b68d-4a85a8ee10fe","zone":"fi-hel2"}
+type FileStorageServiceCurrentStateResponse struct {
+	// ConfiguredStatus Customer-managed intended service status. `started` requests an available service; `stopped` requests that the service be stopped while retaining its configuration and data.
 	//
 	// Examples: started
 	ConfiguredStatus FileStorageConfiguredStatus `json:"configured_status"`
 
-	// Labels Labels
-	Labels *[]FileStorageLabelCreate `json:"labels,omitempty"`
-
-	// Name A resource name.
+	// CreatedAt Creation time reported by the applied storage instance.
 	//
-	// Examples: test-name
-	Name     FileStorageName             `json:"name"`
-	Networks *[]FileStorageNetworkCreate `json:"networks,omitempty"`
+	// Examples: 2025-08-01T10:40:04.140473Z
+	CreatedAt time.Time `json:"created_at"`
 
-	// SizeGib The size of the service in gibibytes (GiB)
+	// Encrypted Whether AES-256-GCM encryption at rest is enabled on the applied storage instance.
+	//
+	// Examples: false
+	Encrypted bool `json:"encrypted"`
+
+	// Labels Labels copied from the control-plane service when this snapshot was created.
+	Labels []FileStorageLabelDetailResponse `json:"labels"`
+
+	// Metrics Latest capacity and inode usage measurements for the File Storage service.
+	//
+	// Examples: {"inodes_total":16384000,"inodes_used":125000,"updated_at":"2025-08-01T10:40:04.140473Z","used_bytes":53687091200}
+	Metrics FileStorageMetricsDetailResponse `json:"metrics"`
+
+	// Name A 1-64 character service, network, or ACL name containing only letters, digits, underscores, and hyphens. Names must be unique within the resource's documented scope.
+	//
+	// Examples: production-files
+	Name FileStorageName `json:"name"`
+
+	// Networks Network endpoints reported by the applied storage instance.
+	Networks []FileStorageNetworkDetailResponse `json:"networks"`
+
+	// OperationalState Operational state reported for the applied instance configuration.
+	//
+	// Examples: running
+	OperationalState FileStorageServiceCurrentStateResponseOperationalState `json:"operational_state"`
+
+	// Shares NFS shares reported by the applied storage instance.
+	Shares []FileStorageShareDetailResponse `json:"shares"`
+
+	// SizeGib Allocated File Storage capacity in gibibytes (GiB), from 250 to 25000. After creation, capacity can be increased but not reduced.
 	//
 	// Examples: 250
-	SizeGib FileStorageSizeGiB `json:"size_gib"`
-}
+	SizeGib FileStorageServiceSizeGib `json:"size_gib"`
 
-// FileStorageShareCreate Schema for creating a new share with access control lists (ACLs).
-//
-// Examples: {"acl":[{"name":"test-name","permission":"ro","target":"192.168.147.0/24"}],"name":"read","path":"/public"}
-type FileStorageShareCreate struct {
-	Acl []FileStorageAclCreate `json:"acl"`
-
-	// Name A resource name.
+	// UpdatedAt Last update time reported by the applied storage instance.
 	//
-	// Examples: test-name
-	Name string `json:"name"`
+	// Examples: 2025-08-03T19:23:52.350216Z
+	UpdatedAt time.Time `json:"updated_at"`
 
-	// Path The absolute path of the share.
+	// Uuid UUID of the File Storage resource.
 	//
-	// Examples: /public, /projects/myproject
-	Path FileStoragePath `json:"path"`
-}
+	// Examples: 17871d62-6964-4336-b68d-4a85a8ee10fe
+	Uuid FileStorageEntityUuid `json:"uuid"`
 
-// FileStorageShareDetailResponse Schema for the detailed response of a share.
-//
-// Examples: {"acl":[{"name":"test-name","permission":"rw","target":"*"}],"name":"write","path":"/project/data"}
-type FileStorageShareDetailResponse struct {
-	Acl *[]struct {
-		Name       *string `json:"name,omitempty"`
-		Permission *string `json:"permission,omitempty"`
-		Target     *string `json:"target,omitempty"`
-	} `json:"acl,omitempty"`
-	Name *string `json:"name,omitempty"`
-	Path *string `json:"path,omitempty"`
-}
-
-// FileStorageShareListResponse Schema for the response containing a list of shares.
-//
-// Examples: [{"acl":[{"name":"test-name","permission":"rw","target":"*"}],"name":"write","path":"/project/data"},{"acl":[{"name":"test-name","permission":"ro","target":"192.168.147.0/24"}],"name":"read","path":"/project/logs"}]
-type FileStorageShareListResponse = []FileStorageShareDetailResponse
-
-// FileStorageShareModify Schema for modifying an existing share.
-//
-// Examples: {"acl":[{"name":"test-name","permission":"ro","target":"192.168.25.0/24"}],"name":"test-name"}
-type FileStorageShareModify struct {
-	Acl *[]FileStorageAclCreate `json:"acl,omitempty"`
-
-	// Name A resource name.
+	// Zone UpCloud zone of the service.
 	//
-	// Examples: test-name
-	Name *string `json:"name,omitempty"`
+	// Examples: fi-hel2
+	Zone string `json:"zone"`
 }
 
-// FileStorageSizeGiB The size of the service in gibibytes (GiB)
+// FileStorageServiceCurrentStateResponseOperationalState Operational state reported for the applied instance configuration.
+//
+// Examples: running
+type FileStorageServiceCurrentStateResponseOperationalState string
+
+// FileStorageServiceDetailResponse Desired configuration, current lifecycle information, and latest available capacity metrics for a File Storage service. The effective configuration currently applied to storage is available from the current-state endpoint.
+//
+// Examples: {"configured_status":"started","created_at":"2025-08-01T10:40:04.140473Z","encrypted":false,"labels":[{"key":"environment","value":"production"}],"metrics":{"inodes_total":16384000,"inodes_used":125000,"updated_at":"2025-08-01T10:40:04.140473Z","used_bytes":53687091200},"name":"production-files","networks":[{"family":"IPv4","ip_address":"192.168.147.120","name":"private-net","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}],"operational_state":"running","shares":[{"acl":[{"name":"office-write","permission":"rw","target":"192.168.147.0/24"}],"name":"project-data","path":"/project/data"}],"size_gib":250,"updated_at":"2025-08-03T19:23:52.350216Z","uuid":"17871d62-6964-4336-b68d-4a85a8ee10fe","zone":"fi-hel2"}
+type FileStorageServiceDetailResponse struct {
+	// ConfiguredStatus Customer-managed intended service status. `started` requests an available service; `stopped` requests that the service be stopped while retaining its configuration and data.
+	//
+	// Examples: started
+	ConfiguredStatus FileStorageConfiguredStatus `json:"configured_status"`
+
+	// CreatedAt Time at which the service was created.
+	//
+	// Examples: 2025-08-01T10:40:04.140473Z
+	CreatedAt time.Time `json:"created_at"`
+
+	// Encrypted Whether immutable AES-256-GCM encryption at rest is enabled.
+	//
+	// Examples: false
+	Encrypted bool `json:"encrypted"`
+
+	// Labels Labels attached to the service.
+	Labels []FileStorageLabelDetailResponse `json:"labels"`
+
+	// Metrics Latest capacity and inode usage measurements for the File Storage service.
+	//
+	// Examples: {"inodes_total":16384000,"inodes_used":125000,"updated_at":"2025-08-01T10:40:04.140473Z","used_bytes":53687091200}
+	Metrics FileStorageMetricsDetailResponse `json:"metrics"`
+
+	// Name A 1-64 character service, network, or ACL name containing only letters, digits, underscores, and hyphens. Names must be unique within the resource's documented scope.
+	//
+	// Examples: production-files
+	Name FileStorageName `json:"name"`
+
+	// Networks Private networks attached to the service.
+	Networks []FileStorageNetworkDetailResponse `json:"networks"`
+
+	// OperationalState System-managed service lifecycle state. Transitional states describe provisioning or deletion work; `running` and `stopped` are stable states.
+	//
+	// Examples: running
+	OperationalState FileStorageOperationalState `json:"operational_state"`
+
+	// Shares NFS shares configured for the service.
+	Shares []FileStorageShareDetailResponse `json:"shares"`
+
+	// SizeGib Allocated File Storage capacity in gibibytes (GiB), from 250 to 25000. After creation, capacity can be increased but not reduced.
+	//
+	// Examples: 250
+	SizeGib FileStorageServiceSizeGib `json:"size_gib"`
+
+	// UpdatedAt Time at which the service was last updated.
+	//
+	// Examples: 2025-08-03T19:23:52.350216Z
+	UpdatedAt time.Time `json:"updated_at"`
+
+	// Uuid UUID of the File Storage resource.
+	//
+	// Examples: 17871d62-6964-4336-b68d-4a85a8ee10fe
+	Uuid FileStorageEntityUuid `json:"uuid"`
+
+	// Zone UpCloud zone in which the service is hosted.
+	//
+	// Examples: fi-hel2
+	Zone string `json:"zone"`
+}
+
+// FileStorageServiceListResponse File Storage services in the customer account.
+//
+// Examples: [{"configured_status":"started","created_at":"2025-08-01T10:40:04.140473Z","encrypted":false,"labels":[{"key":"environment","value":"production"}],"metrics":{"inodes_total":16384000,"inodes_used":125000,"updated_at":"2025-08-01T10:40:04.140473Z","used_bytes":53687091200},"name":"production-files","networks":[{"family":"IPv4","ip_address":"192.168.147.120","name":"private-net","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}],"operational_state":"running","shares":[{"acl":[{"name":"office-write","permission":"rw","target":"192.168.147.0/24"}],"name":"project-data","path":"/project/data"}],"size_gib":250,"updated_at":"2025-08-03T19:23:52.350216Z","uuid":"17871d62-6964-4336-b68d-4a85a8ee10fe","zone":"fi-hel2"}]
+type FileStorageServiceListResponse = []FileStorageServiceDetailResponse
+
+// FileStorageServiceModify JSON Merge Patch document for a File Storage service's mutable configuration. Omitted properties remain unchanged. A supplied `networks` or `labels` value replaces the complete collection; an empty array or `null` clears it. The service can be expanded but not reduced. Zone, encryption, and shares cannot be modified.
+//
+// Examples: {"name":"production-files","size_gib":500}
+type FileStorageServiceModify struct {
+	// ConfiguredStatus Customer-managed intended service status. `started` requests an available service; `stopped` requests that the service be stopped while retaining its configuration and data.
+	//
+	// Examples: started
+	ConfiguredStatus *FileStorageConfiguredStatus `json:"configured_status,omitempty"`
+
+	// Labels Complete replacement for the service's labels. An empty array or `null` removes all labels.
+	Labels nullable.Nullable[[]FileStorageLabelCreate] `json:"labels,omitempty"`
+
+	// Name A 1-64 character service, network, or ACL name containing only letters, digits, underscores, and hyphens. Names must be unique within the resource's documented scope.
+	//
+	// Examples: production-files
+	Name *FileStorageName `json:"name,omitempty"`
+
+	// Networks Complete replacement for the service's attached private networks. An empty array or `null` detaches all networks. At most one network can be attached, and it must be in the service zone.
+	Networks nullable.Nullable[[]FileStorageNetworkCreate] `json:"networks,omitempty"`
+
+	// SizeGib Allocated File Storage capacity in gibibytes (GiB), from 250 to 25000. After creation, capacity can be increased but not reduced.
+	//
+	// Examples: 250
+	SizeGib *FileStorageServiceSizeGib `json:"size_gib,omitempty"`
+}
+
+// FileStorageServiceReplace Complete replacement for a File Storage service's mutable configuration. `name`, `configured_status`, and `size_gib` are required. The service can be expanded but not reduced. The `networks` and `labels` collections replace their existing collections in full; omitting either collection clears it. Zone, encryption, and shares are unchanged because they are not accepted by this operation.
+//
+// Examples: {"configured_status":"started","labels":[{"key":"environment","value":"production"}],"name":"production-files","networks":[{"family":"IPv4","ip_address":"192.168.147.120","name":"private-net","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}],"size_gib":250}
+type FileStorageServiceReplace struct {
+	// ConfiguredStatus Customer-managed intended service status. `started` requests an available service; `stopped` requests that the service be stopped while retaining its configuration and data.
+	//
+	// Examples: started
+	ConfiguredStatus FileStorageConfiguredStatus `json:"configured_status"`
+
+	// Labels Complete replacement for the service's labels. Omit this property or supply an empty array to remove all labels.
+	Labels *[]FileStorageLabelCreate `json:"labels,omitempty"`
+
+	// Name A 1-64 character service, network, or ACL name containing only letters, digits, underscores, and hyphens. Names must be unique within the resource's documented scope.
+	//
+	// Examples: production-files
+	Name FileStorageName `json:"name"`
+
+	// Networks Complete replacement for the service's attached private networks. Omit this property or supply an empty array to detach all networks. At most one network can be attached, and it must be in the service zone.
+	Networks *[]FileStorageNetworkCreate `json:"networks,omitempty"`
+
+	// SizeGib Allocated File Storage capacity in gibibytes (GiB), from 250 to 25000. After creation, capacity can be increased but not reduced.
+	//
+	// Examples: 250
+	SizeGib FileStorageServiceSizeGib `json:"size_gib"`
+}
+
+// FileStorageServiceSizeGib Allocated File Storage capacity in gibibytes (GiB), from 250 to 25000. After creation, capacity can be increased but not reduced.
 //
 // Examples: 250
-type FileStorageSizeGiB = int32
+type FileStorageServiceSizeGib = int32
 
-// CreateFileStorageAclServiceUuid The unique identifier.
+// FileStorageShareCreate NFS share to create. Its name and path must be unique within the service, which can have at most 50 active shares. The immutable path must be absolute, normalized, and contain at most 32 segments. The system creates the backing directory; deleting the share later permanently deletes that directory and all content below it.
 //
-// Examples: 17fd43a5-a97e-44f7-98a8-0a787da67069
-type CreateFileStorageAclServiceUuid = FileStorageEntityUUID
+// Examples: {"acl":[{"name":"office-write","permission":"rw","target":"192.168.147.0/24"}],"name":"project-data","path":"/project/data"}
+type FileStorageShareCreate struct {
+	// Acl Access-control entries for the NFS export. An empty array leaves the share without direct export access. Nested shares may still be visible through a parent share, and the most permissive matching entry determines effective access.
+	Acl []FileStorageAclCreate `json:"acl"`
 
-// CreateFileStorageAclShareName A resource name.
-//
-// Examples: test-name
-type CreateFileStorageAclShareName = FileStorageName
+	// Name Service-scoped share name. It must contain 1-128 letters, digits, underscores, or hyphens and be unique within the service.
+	//
+	// Examples: project-data
+	Name FileStorageShareName `json:"name"`
 
-// CreateFileStorageLabelServiceUuid The unique identifier.
-//
-// Examples: 17fd43a5-a97e-44f7-98a8-0a787da67069
-type CreateFileStorageLabelServiceUuid = FileStorageEntityUUID
+	// Path Absolute path of the system-managed backing directory. The path is immutable after creation. Deleting the share permanently deletes this directory and all content below it.
+	//
+	// Examples: /project/data
+	Path FileStorageSharePath `json:"path"`
+}
 
-// CreateFileStorageNetworkServiceUuid The unique identifier.
+// FileStorageShareDetailResponse NFS share and its access-control entries.
 //
-// Examples: 17fd43a5-a97e-44f7-98a8-0a787da67069
-type CreateFileStorageNetworkServiceUuid = FileStorageEntityUUID
+// Examples: {"acl":[{"name":"office-write","permission":"rw","target":"192.168.147.0/24"}],"name":"project-data","path":"/project/data"}
+type FileStorageShareDetailResponse struct {
+	// Acl Access-control entries for the NFS export. An empty array means the share has no direct export access, although a nested share may remain visible through a parent export.
+	Acl []FileStorageAclDetailResponse `json:"acl"`
 
-// CreateFileStorageShareServiceUuid The unique identifier.
-//
-// Examples: 17fd43a5-a97e-44f7-98a8-0a787da67069
-type CreateFileStorageShareServiceUuid = FileStorageEntityUUID
+	// Deleting Indicates that asynchronous deletion of the share and its backing directory is in progress. Omitted when false.
+	//
+	// Examples: true
+	Deleting *bool `json:"deleting,omitempty"`
 
-// DeleteFileStorageAclAclName A resource name.
+	// Name Service-scoped share name. It must contain 1-128 letters, digits, underscores, or hyphens and be unique within the service.
+	//
+	// Examples: project-data
+	Name FileStorageShareName `json:"name"`
+
+	// Path Absolute path of the system-managed backing directory. The path is immutable after creation. Deleting the share permanently deletes this directory and all content below it.
+	//
+	// Examples: /project/data
+	Path FileStorageSharePath `json:"path"`
+}
+
+// FileStorageShareListResponse NFS shares configured on a File Storage service, ordered by path. Shares undergoing asynchronous deletion remain present with `deleting` set to `true` until cleanup finishes.
 //
-// Examples: test-name
+// Examples: [{"acl":[{"name":"office-write","permission":"rw","target":"192.168.147.0/24"}],"name":"project-data","path":"/project/data"},{"acl":[{"name":"office-read","permission":"ro","target":"*"}],"deleting":true,"name":"project-logs","path":"/project/logs"}]
+type FileStorageShareListResponse = []FileStorageShareDetailResponse
+
+// FileStorageShareModify Partial modification of an NFS share. Omitted fields remain unchanged and `null` is not accepted. The immutable share path cannot be modified.
+//
+// Examples: {"acl":[{"name":"office-read","permission":"ro","target":"192.168.147.0/24"}]}
+type FileStorageShareModify struct {
+	// Acl Complete replacement access-control collection for the NFS export. Omit this property to retain all current entries. An empty array removes direct export access; a nested share may still be visible through a parent export. When multiple parent or child rules match a client, the most permissive permission determines effective access.
+	Acl *[]FileStorageAclCreate `json:"acl,omitempty"`
+
+	// Name Service-scoped share name. It must contain 1-128 letters, digits, underscores, or hyphens and be unique within the service.
+	//
+	// Examples: project-data
+	Name *FileStorageShareName `json:"name,omitempty"`
+}
+
+// FileStorageShareName Service-scoped share name. It must contain 1-128 letters, digits, underscores, or hyphens and be unique within the service.
+//
+// Examples: project-data
+type FileStorageShareName = string
+
+// FileStorageSharePath Absolute path of the system-managed backing directory. The path is immutable after creation. Deleting the share permanently deletes this directory and all content below it.
+//
+// Examples: /project/data
+type FileStorageSharePath = string
+
+// CreateFileStorageAclServiceUuid UUID of the File Storage resource.
+//
+// Examples: 17871d62-6964-4336-b68d-4a85a8ee10fe
+type CreateFileStorageAclServiceUuid = FileStorageEntityUuid
+
+// CreateFileStorageAclShareName Service-scoped share name. It must contain 1-128 letters, digits, underscores, or hyphens and be unique within the service.
+//
+// Examples: project-data
+type CreateFileStorageAclShareName = FileStorageShareName
+
+// CreateFileStorageLabelServiceUuid UUID of the File Storage resource.
+//
+// Examples: 17871d62-6964-4336-b68d-4a85a8ee10fe
+type CreateFileStorageLabelServiceUuid = FileStorageEntityUuid
+
+// CreateFileStorageNetworkServiceUuid UUID of the File Storage resource.
+//
+// Examples: 17871d62-6964-4336-b68d-4a85a8ee10fe
+type CreateFileStorageNetworkServiceUuid = FileStorageEntityUuid
+
+// CreateFileStorageShareServiceUuid UUID of the File Storage resource.
+//
+// Examples: 17871d62-6964-4336-b68d-4a85a8ee10fe
+type CreateFileStorageShareServiceUuid = FileStorageEntityUuid
+
+// DeleteFileStorageAclAclName A 1-64 character service, network, or ACL name containing only letters, digits, underscores, and hyphens. Names must be unique within the resource's documented scope.
+//
+// Examples: production-files
 type DeleteFileStorageAclAclName = FileStorageName
 
-// DeleteFileStorageAclServiceUuid The unique identifier.
+// DeleteFileStorageAclServiceUuid UUID of the File Storage resource.
 //
-// Examples: 17fd43a5-a97e-44f7-98a8-0a787da67069
-type DeleteFileStorageAclServiceUuid = FileStorageEntityUUID
+// Examples: 17871d62-6964-4336-b68d-4a85a8ee10fe
+type DeleteFileStorageAclServiceUuid = FileStorageEntityUuid
 
-// DeleteFileStorageAclShareName A resource name.
+// DeleteFileStorageAclShareName Service-scoped share name. It must contain 1-128 letters, digits, underscores, or hyphens and be unique within the service.
 //
-// Examples: test-name
-type DeleteFileStorageAclShareName = FileStorageName
+// Examples: project-data
+type DeleteFileStorageAclShareName = FileStorageShareName
 
-// DeleteFileStorageLabelLabelKey Represents the label identifier. The key is unique within a service.
+// DeleteFileStorageLabelLabelKey Service-scoped label key. It must contain 2-32 printable ASCII characters, must not start with `_`, and must be unique within the service regardless of case.
 //
 // Examples: environment
 type DeleteFileStorageLabelLabelKey = FileStorageLabelKey
 
-// DeleteFileStorageLabelServiceUuid The unique identifier.
+// DeleteFileStorageLabelServiceUuid UUID of the File Storage resource.
 //
-// Examples: 17fd43a5-a97e-44f7-98a8-0a787da67069
-type DeleteFileStorageLabelServiceUuid = FileStorageEntityUUID
+// Examples: 17871d62-6964-4336-b68d-4a85a8ee10fe
+type DeleteFileStorageLabelServiceUuid = FileStorageEntityUuid
 
-// DeleteFileStorageNetworkNetworkName A resource name.
+// DeleteFileStorageNetworkNetworkName A 1-64 character service, network, or ACL name containing only letters, digits, underscores, and hyphens. Names must be unique within the resource's documented scope.
 //
-// Examples: test-name
+// Examples: production-files
 type DeleteFileStorageNetworkNetworkName = FileStorageName
 
-// DeleteFileStorageNetworkServiceUuid The unique identifier.
+// DeleteFileStorageNetworkServiceUuid UUID of the File Storage resource.
 //
-// Examples: 17fd43a5-a97e-44f7-98a8-0a787da67069
-type DeleteFileStorageNetworkServiceUuid = FileStorageEntityUUID
+// Examples: 17871d62-6964-4336-b68d-4a85a8ee10fe
+type DeleteFileStorageNetworkServiceUuid = FileStorageEntityUuid
 
-// DeleteFileStorageServiceUuid The unique identifier.
+// DeleteFileStorageServiceUuid UUID of the File Storage resource.
 //
-// Examples: 17fd43a5-a97e-44f7-98a8-0a787da67069
-type DeleteFileStorageServiceUuid = FileStorageEntityUUID
+// Examples: 17871d62-6964-4336-b68d-4a85a8ee10fe
+type DeleteFileStorageServiceUuid = FileStorageEntityUuid
 
-// DeleteFileStorageShareServiceUuid The unique identifier.
+// DeleteFileStorageShareServiceUuid UUID of the File Storage resource.
 //
-// Examples: 17fd43a5-a97e-44f7-98a8-0a787da67069
-type DeleteFileStorageShareServiceUuid = FileStorageEntityUUID
+// Examples: 17871d62-6964-4336-b68d-4a85a8ee10fe
+type DeleteFileStorageShareServiceUuid = FileStorageEntityUuid
 
-// DeleteFileStorageShareShareName A resource name.
+// DeleteFileStorageShareShareName Service-scoped share name. It must contain 1-128 letters, digits, underscores, or hyphens and be unique within the service.
 //
-// Examples: test-name
-type DeleteFileStorageShareShareName = FileStorageName
+// Examples: project-data
+type DeleteFileStorageShareShareName = FileStorageShareName
 
-// GetFileStorageAclAclName A resource name.
+// GetFileStorageAclAclName A 1-64 character service, network, or ACL name containing only letters, digits, underscores, and hyphens. Names must be unique within the resource's documented scope.
 //
-// Examples: test-name
+// Examples: production-files
 type GetFileStorageAclAclName = FileStorageName
 
-// GetFileStorageAclServiceUuid The unique identifier.
+// GetFileStorageAclServiceUuid UUID of the File Storage resource.
 //
-// Examples: 17fd43a5-a97e-44f7-98a8-0a787da67069
-type GetFileStorageAclServiceUuid = FileStorageEntityUUID
+// Examples: 17871d62-6964-4336-b68d-4a85a8ee10fe
+type GetFileStorageAclServiceUuid = FileStorageEntityUuid
 
-// GetFileStorageAclShareName A resource name.
+// GetFileStorageAclShareName Service-scoped share name. It must contain 1-128 letters, digits, underscores, or hyphens and be unique within the service.
 //
-// Examples: test-name
-type GetFileStorageAclShareName = FileStorageName
+// Examples: project-data
+type GetFileStorageAclShareName = FileStorageShareName
 
-// GetFileStorageCurrentStateServiceUuid The unique identifier.
+// GetFileStorageCurrentStateServiceUuid UUID of the File Storage resource.
 //
-// Examples: 17fd43a5-a97e-44f7-98a8-0a787da67069
-type GetFileStorageCurrentStateServiceUuid = FileStorageEntityUUID
+// Examples: 17871d62-6964-4336-b68d-4a85a8ee10fe
+type GetFileStorageCurrentStateServiceUuid = FileStorageEntityUuid
 
-// GetFileStorageLabelLabelKey Represents the label identifier. The key is unique within a service.
+// GetFileStorageLabelLabelKey Service-scoped label key. It must contain 2-32 printable ASCII characters, must not start with `_`, and must be unique within the service regardless of case.
 //
 // Examples: environment
 type GetFileStorageLabelLabelKey = FileStorageLabelKey
 
-// GetFileStorageLabelServiceUuid The unique identifier.
+// GetFileStorageLabelServiceUuid UUID of the File Storage resource.
 //
-// Examples: 17fd43a5-a97e-44f7-98a8-0a787da67069
-type GetFileStorageLabelServiceUuid = FileStorageEntityUUID
+// Examples: 17871d62-6964-4336-b68d-4a85a8ee10fe
+type GetFileStorageLabelServiceUuid = FileStorageEntityUuid
 
-// GetFileStorageNetworkNetworkName A resource name.
+// GetFileStorageNetworkNetworkName A 1-64 character service, network, or ACL name containing only letters, digits, underscores, and hyphens. Names must be unique within the resource's documented scope.
 //
-// Examples: test-name
+// Examples: production-files
 type GetFileStorageNetworkNetworkName = FileStorageName
 
-// GetFileStorageNetworkServiceUuid The unique identifier.
+// GetFileStorageNetworkServiceUuid UUID of the File Storage resource.
 //
-// Examples: 17fd43a5-a97e-44f7-98a8-0a787da67069
-type GetFileStorageNetworkServiceUuid = FileStorageEntityUUID
+// Examples: 17871d62-6964-4336-b68d-4a85a8ee10fe
+type GetFileStorageNetworkServiceUuid = FileStorageEntityUuid
 
-// GetFileStorageServiceUuid The unique identifier.
+// GetFileStorageServiceUuid UUID of the File Storage resource.
 //
-// Examples: 17fd43a5-a97e-44f7-98a8-0a787da67069
-type GetFileStorageServiceUuid = FileStorageEntityUUID
+// Examples: 17871d62-6964-4336-b68d-4a85a8ee10fe
+type GetFileStorageServiceUuid = FileStorageEntityUuid
 
-// GetFileStorageShareServiceUuid The unique identifier.
+// GetFileStorageShareServiceUuid UUID of the File Storage resource.
 //
-// Examples: 17fd43a5-a97e-44f7-98a8-0a787da67069
-type GetFileStorageShareServiceUuid = FileStorageEntityUUID
+// Examples: 17871d62-6964-4336-b68d-4a85a8ee10fe
+type GetFileStorageShareServiceUuid = FileStorageEntityUuid
 
-// GetFileStorageShareShareName A resource name.
+// GetFileStorageShareShareName Service-scoped share name. It must contain 1-128 letters, digits, underscores, or hyphens and be unique within the service.
 //
-// Examples: test-name
-type GetFileStorageShareShareName = FileStorageName
+// Examples: project-data
+type GetFileStorageShareShareName = FileStorageShareName
 
-// ListFileStorageAclsServiceUuid The unique identifier.
+// ListFileStorageAclsServiceUuid UUID of the File Storage resource.
 //
-// Examples: 17fd43a5-a97e-44f7-98a8-0a787da67069
-type ListFileStorageAclsServiceUuid = FileStorageEntityUUID
+// Examples: 17871d62-6964-4336-b68d-4a85a8ee10fe
+type ListFileStorageAclsServiceUuid = FileStorageEntityUuid
 
-// ListFileStorageAclsShareName A resource name.
+// ListFileStorageAclsShareName Service-scoped share name. It must contain 1-128 letters, digits, underscores, or hyphens and be unique within the service.
 //
-// Examples: test-name
-type ListFileStorageAclsShareName = FileStorageName
+// Examples: project-data
+type ListFileStorageAclsShareName = FileStorageShareName
 
-// ListFileStorageLabelsServiceUuid The unique identifier.
+// ListFileStorageLabelsServiceUuid UUID of the File Storage resource.
 //
-// Examples: 17fd43a5-a97e-44f7-98a8-0a787da67069
-type ListFileStorageLabelsServiceUuid = FileStorageEntityUUID
+// Examples: 17871d62-6964-4336-b68d-4a85a8ee10fe
+type ListFileStorageLabelsServiceUuid = FileStorageEntityUuid
 
-// ListFileStorageNetworksServiceUuid The unique identifier.
+// ListFileStorageNetworksServiceUuid UUID of the File Storage resource.
 //
-// Examples: 17fd43a5-a97e-44f7-98a8-0a787da67069
-type ListFileStorageNetworksServiceUuid = FileStorageEntityUUID
+// Examples: 17871d62-6964-4336-b68d-4a85a8ee10fe
+type ListFileStorageNetworksServiceUuid = FileStorageEntityUuid
 
-// ListFileStorageSharesServiceUuid The unique identifier.
+// ListFileStorageSharesServiceUuid UUID of the File Storage resource.
 //
-// Examples: 17fd43a5-a97e-44f7-98a8-0a787da67069
-type ListFileStorageSharesServiceUuid = FileStorageEntityUUID
+// Examples: 17871d62-6964-4336-b68d-4a85a8ee10fe
+type ListFileStorageSharesServiceUuid = FileStorageEntityUuid
 
-// ListFileStoragesLimit Schema for the limit query parameter, used to specify the maximum number of items to return in a paginated response.
-type ListFileStoragesLimit = FileStorageQueryParameterLimit
+// ListFileStoragesLabel Label filters in `key` or `key=value` form. A key filters by label existence; a key-value pair filters by an exact value. Label keys are matched case-insensitively and values are case-sensitive. Services must match every filter.
+//
+// Examples: ["environment=production","team=platform"]
+type ListFileStoragesLabel = FileStorageQueryParamLabel
 
-// ListFileStoragesOffset Query parameter to specify the offset for pagination in API responses, allowing clients to retrieve results starting from a specific point.
+// ListFileStoragesLimit Maximum number of entries to return. The default is 10 and the maximum is 100. Set to 0 to return an empty page while still receiving the total count where supported.
+//
+// Examples: 25
+type ListFileStoragesLimit = FileStorageQueryParamLimit
+
+// ListFileStoragesOffset Number of matching entries to skip before returning a page. The default is 0.
+//
+// Examples: 20
 type ListFileStoragesOffset = FileStorageQueryParamOffset
 
-// ListFileStoragesSort Query parameter to specify the sorting order of results in API responses, allowing clients to order data based on specific fields.
+// ListFileStoragesSort Creation-time order for returned entries. `created_at` sorts oldest first and `-created_at` sorts newest first. The default is `created_at`.
+//
+// Examples: created_at
 type ListFileStoragesSort = FileStorageQueryParamSort
 
-// ModifyFileStorageAclAclName A resource name.
+// ModifyFileStorageAclAclName A 1-64 character service, network, or ACL name containing only letters, digits, underscores, and hyphens. Names must be unique within the resource's documented scope.
 //
-// Examples: test-name
+// Examples: production-files
 type ModifyFileStorageAclAclName = FileStorageName
 
-// ModifyFileStorageAclServiceUuid The unique identifier.
+// ModifyFileStorageAclServiceUuid UUID of the File Storage resource.
 //
-// Examples: 17fd43a5-a97e-44f7-98a8-0a787da67069
-type ModifyFileStorageAclServiceUuid = FileStorageEntityUUID
+// Examples: 17871d62-6964-4336-b68d-4a85a8ee10fe
+type ModifyFileStorageAclServiceUuid = FileStorageEntityUuid
 
-// ModifyFileStorageAclShareName A resource name.
+// ModifyFileStorageAclShareName Service-scoped share name. It must contain 1-128 letters, digits, underscores, or hyphens and be unique within the service.
 //
-// Examples: test-name
-type ModifyFileStorageAclShareName = FileStorageName
+// Examples: project-data
+type ModifyFileStorageAclShareName = FileStorageShareName
 
-// ModifyFileStorageLabelLabelKey Represents the label identifier. The key is unique within a service.
+// ModifyFileStorageLabelLabelKey Service-scoped label key. It must contain 2-32 printable ASCII characters, must not start with `_`, and must be unique within the service regardless of case.
 //
 // Examples: environment
 type ModifyFileStorageLabelLabelKey = FileStorageLabelKey
 
-// ModifyFileStorageLabelServiceUuid The unique identifier.
+// ModifyFileStorageLabelServiceUuid UUID of the File Storage resource.
 //
-// Examples: 17fd43a5-a97e-44f7-98a8-0a787da67069
-type ModifyFileStorageLabelServiceUuid = FileStorageEntityUUID
+// Examples: 17871d62-6964-4336-b68d-4a85a8ee10fe
+type ModifyFileStorageLabelServiceUuid = FileStorageEntityUuid
 
-// ModifyFileStorageNetworkNetworkName A resource name.
+// ModifyFileStorageNetworkNetworkName A 1-64 character service, network, or ACL name containing only letters, digits, underscores, and hyphens. Names must be unique within the resource's documented scope.
 //
-// Examples: test-name
+// Examples: production-files
 type ModifyFileStorageNetworkNetworkName = FileStorageName
 
-// ModifyFileStorageNetworkServiceUuid The unique identifier.
+// ModifyFileStorageNetworkServiceUuid UUID of the File Storage resource.
 //
-// Examples: 17fd43a5-a97e-44f7-98a8-0a787da67069
-type ModifyFileStorageNetworkServiceUuid = FileStorageEntityUUID
+// Examples: 17871d62-6964-4336-b68d-4a85a8ee10fe
+type ModifyFileStorageNetworkServiceUuid = FileStorageEntityUuid
 
-// ModifyFileStorageServiceUuid The unique identifier.
+// ModifyFileStorageServiceUuid UUID of the File Storage resource.
 //
-// Examples: 17fd43a5-a97e-44f7-98a8-0a787da67069
-type ModifyFileStorageServiceUuid = FileStorageEntityUUID
+// Examples: 17871d62-6964-4336-b68d-4a85a8ee10fe
+type ModifyFileStorageServiceUuid = FileStorageEntityUuid
 
-// ModifyFileStorageShareServiceUuid The unique identifier.
+// ModifyFileStorageShareServiceUuid UUID of the File Storage resource.
 //
-// Examples: 17fd43a5-a97e-44f7-98a8-0a787da67069
-type ModifyFileStorageShareServiceUuid = FileStorageEntityUUID
+// Examples: 17871d62-6964-4336-b68d-4a85a8ee10fe
+type ModifyFileStorageShareServiceUuid = FileStorageEntityUuid
 
-// ModifyFileStorageShareShareName A resource name.
+// ModifyFileStorageShareShareName Service-scoped share name. It must contain 1-128 letters, digits, underscores, or hyphens and be unique within the service.
 //
-// Examples: test-name
-type ModifyFileStorageShareShareName = FileStorageName
+// Examples: project-data
+type ModifyFileStorageShareShareName = FileStorageShareName
 
-// ReplaceFileStorageServiceUuid The unique identifier.
+// ReplaceFileStorageServiceUuid UUID of the File Storage resource.
 //
-// Examples: 17fd43a5-a97e-44f7-98a8-0a787da67069
-type ReplaceFileStorageServiceUuid = FileStorageEntityUUID
+// Examples: 17871d62-6964-4336-b68d-4a85a8ee10fe
+type ReplaceFileStorageServiceUuid = FileStorageEntityUuid
 
-// CreateFileStorage201 Schema for the detailed response of a service.
+// CreateFileStorage201 Desired configuration, current lifecycle information, and latest available capacity metrics for a File Storage service. The effective configuration currently applied to storage is available from the current-state endpoint.
 //
-// Examples: {"configured_status":"started","created_at":"2025-08-01T10:40:04.140473Z","encrypted":false,"labels":[{"key":"environment","value":"production"}],"name":"test2","networks":[{"family":"IPv4","ip_address":"10.10.10.50","name":"net","uuid":"0391f203-6eef-4a69-bfcc-fffffbdfdc32"}],"operational_state":"running","shares":[{"acl":[{"name":"test-name","permission":"ro","target":"*"}],"name":"read","path":"/public"},{"acl":[{"name":"test-name","permission":"rw","target":"10.10.10.0/24"},{"name":"test-name","permission":"rw","target":"local.domain"}],"name":"write","path":"/project/data"}],"size_gib":250,"state_messages":[],"updated_at":"2025-08-03T19:23:52.350216Z","uuid":"17871d62-6964-4336-b68d-4a85a8ee10fe","zone":"fi-dev2"}
+// Examples: {"configured_status":"started","created_at":"2025-08-01T10:40:04.140473Z","encrypted":false,"labels":[{"key":"environment","value":"production"}],"metrics":{"inodes_total":16384000,"inodes_used":125000,"updated_at":"2025-08-01T10:40:04.140473Z","used_bytes":53687091200},"name":"production-files","networks":[{"family":"IPv4","ip_address":"192.168.147.120","name":"private-net","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}],"operational_state":"running","shares":[{"acl":[{"name":"office-write","permission":"rw","target":"192.168.147.0/24"}],"name":"project-data","path":"/project/data"}],"size_gib":250,"updated_at":"2025-08-03T19:23:52.350216Z","uuid":"17871d62-6964-4336-b68d-4a85a8ee10fe","zone":"fi-hel2"}
 type CreateFileStorage201 = FileStorageServiceDetailResponse
 
-// CreateFileStorageAcl201 Schema for the detailed response of an ACL.
+// CreateFileStorage400 RFC 9457 problem details returned by the API.
 //
-// Examples: {"name":"test-name","permission":"rw","target":"*"}
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type CreateFileStorage400 = FileStorageErrorResponse
+
+// CreateFileStorage402 RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type CreateFileStorage402 = FileStorageErrorResponse
+
+// CreateFileStorageAcl201 Access-control entry applied to a share's NFS export. For nested shares, matching parent and child entries combine and the most permissive permission determines effective access.
+//
+// Examples: {"name":"office-write","permission":"rw","target":"192.168.147.0/24"}
 type CreateFileStorageAcl201 = FileStorageAclDetailResponse
 
-// CreateFileStorageAclDefault Schema for error responses from the API.
+// CreateFileStorageAcl400 RFC 9457 problem details returned by the API.
 //
-// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type CreateFileStorageAcl400 = FileStorageErrorResponse
+
+// CreateFileStorageAcl402 RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type CreateFileStorageAcl402 = FileStorageErrorResponse
+
+// CreateFileStorageAcl404 RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type CreateFileStorageAcl404 = FileStorageErrorResponse
+
+// CreateFileStorageAclDefault RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type CreateFileStorageAclDefault = FileStorageErrorResponse
 
-// CreateFileStorageDefault Schema for error responses from the API.
+// CreateFileStorageDefault RFC 9457 problem details returned by the API.
 //
-// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type CreateFileStorageDefault = FileStorageErrorResponse
 
-// CreateFileStorageLabel201 Schema for label details including key-value pairs.
+// CreateFileStorageLabel201 Service label used as metadata and for filtering File Storage service list results. Both fields are always returned; an empty value is represented as an empty string.
 //
 // Examples: {"key":"environment","value":"production"}
-type CreateFileStorageLabel201 = FileStorageLabelDetails
+type CreateFileStorageLabel201 = FileStorageLabelDetailResponse
 
-// CreateFileStorageLabelDefault Schema for error responses from the API.
+// CreateFileStorageLabel400 RFC 9457 problem details returned by the API.
 //
-// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type CreateFileStorageLabel400 = FileStorageErrorResponse
+
+// CreateFileStorageLabel402 RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type CreateFileStorageLabel402 = FileStorageErrorResponse
+
+// CreateFileStorageLabel404 RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type CreateFileStorageLabel404 = FileStorageErrorResponse
+
+// CreateFileStorageLabelDefault RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type CreateFileStorageLabelDefault = FileStorageErrorResponse
 
-// CreateFileStorageNetwork201 Schema for the detailed response of a network.
+// CreateFileStorageNetwork201 Private network attachment through which clients access a File Storage service
 //
-// Examples: {"family":"IPv4","ip_address":"192.168.147.250","name":"test-name","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}
+// Examples: {"family":"IPv4","ip_address":"192.168.147.120","name":"private-net","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}
 type CreateFileStorageNetwork201 = FileStorageNetworkDetailResponse
 
-// CreateFileStorageNetworkDefault Schema for error responses from the API.
+// CreateFileStorageNetwork400 RFC 9457 problem details returned by the API.
 //
-// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type CreateFileStorageNetwork400 = FileStorageErrorResponse
+
+// CreateFileStorageNetwork402 RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type CreateFileStorageNetwork402 = FileStorageErrorResponse
+
+// CreateFileStorageNetwork404 RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type CreateFileStorageNetwork404 = FileStorageErrorResponse
+
+// CreateFileStorageNetworkDefault RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type CreateFileStorageNetworkDefault = FileStorageErrorResponse
 
-// CreateFileStorageShare201 Schema for the detailed response of a share.
+// CreateFileStorageShare201 NFS share and its access-control entries.
 //
-// Examples: {"acl":[{"name":"test-name","permission":"rw","target":"*"}],"name":"write","path":"/project/data"}
+// Examples: {"acl":[{"name":"office-write","permission":"rw","target":"192.168.147.0/24"}],"name":"project-data","path":"/project/data"}
 type CreateFileStorageShare201 = FileStorageShareDetailResponse
 
-// CreateFileStorageShareDefault Schema for error responses from the API.
+// CreateFileStorageShare400 RFC 9457 problem details returned by the API.
 //
-// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type CreateFileStorageShare400 = FileStorageErrorResponse
+
+// CreateFileStorageShare402 RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type CreateFileStorageShare402 = FileStorageErrorResponse
+
+// CreateFileStorageShare404 RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type CreateFileStorageShare404 = FileStorageErrorResponse
+
+// CreateFileStorageShareDefault RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type CreateFileStorageShareDefault = FileStorageErrorResponse
 
-// DeleteFileStorageAclDefault Schema for error responses from the API.
+// DeleteFileStorage404 RFC 9457 problem details returned by the API.
 //
-// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type DeleteFileStorage404 = FileStorageErrorResponse
+
+// DeleteFileStorageAcl404 RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type DeleteFileStorageAcl404 = FileStorageErrorResponse
+
+// DeleteFileStorageAclDefault RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type DeleteFileStorageAclDefault = FileStorageErrorResponse
 
-// DeleteFileStorageDefault Schema for error responses from the API.
+// DeleteFileStorageDefault RFC 9457 problem details returned by the API.
 //
-// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type DeleteFileStorageDefault = FileStorageErrorResponse
 
-// DeleteFileStorageLabelDefault Schema for error responses from the API.
+// DeleteFileStorageLabel404 RFC 9457 problem details returned by the API.
 //
-// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type DeleteFileStorageLabel404 = FileStorageErrorResponse
+
+// DeleteFileStorageLabelDefault RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type DeleteFileStorageLabelDefault = FileStorageErrorResponse
 
-// DeleteFileStorageNetworkDefault Schema for error responses from the API.
+// DeleteFileStorageNetwork404 RFC 9457 problem details returned by the API.
 //
-// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type DeleteFileStorageNetwork404 = FileStorageErrorResponse
+
+// DeleteFileStorageNetworkDefault RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type DeleteFileStorageNetworkDefault = FileStorageErrorResponse
 
-// DeleteFileStorageShareDefault Schema for error responses from the API.
+// DeleteFileStorageShare400 RFC 9457 problem details returned by the API.
 //
-// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type DeleteFileStorageShare400 = FileStorageErrorResponse
+
+// DeleteFileStorageShare404 RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type DeleteFileStorageShare404 = FileStorageErrorResponse
+
+// DeleteFileStorageShareDefault RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type DeleteFileStorageShareDefault = FileStorageErrorResponse
 
-// GetFileStorage200 Schema for the detailed response of a service.
+// GetFileStorage200 Desired configuration, current lifecycle information, and latest available capacity metrics for a File Storage service. The effective configuration currently applied to storage is available from the current-state endpoint.
 //
-// Examples: {"configured_status":"started","created_at":"2025-08-01T10:40:04.140473Z","encrypted":false,"labels":[{"key":"environment","value":"production"}],"name":"test2","networks":[{"family":"IPv4","ip_address":"10.10.10.50","name":"net","uuid":"0391f203-6eef-4a69-bfcc-fffffbdfdc32"}],"operational_state":"running","shares":[{"acl":[{"name":"test-name","permission":"ro","target":"*"}],"name":"read","path":"/public"},{"acl":[{"name":"test-name","permission":"rw","target":"10.10.10.0/24"},{"name":"test-name","permission":"rw","target":"local.domain"}],"name":"write","path":"/project/data"}],"size_gib":250,"state_messages":[],"updated_at":"2025-08-03T19:23:52.350216Z","uuid":"17871d62-6964-4336-b68d-4a85a8ee10fe","zone":"fi-dev2"}
+// Examples: {"configured_status":"started","created_at":"2025-08-01T10:40:04.140473Z","encrypted":false,"labels":[{"key":"environment","value":"production"}],"metrics":{"inodes_total":16384000,"inodes_used":125000,"updated_at":"2025-08-01T10:40:04.140473Z","used_bytes":53687091200},"name":"production-files","networks":[{"family":"IPv4","ip_address":"192.168.147.120","name":"private-net","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}],"operational_state":"running","shares":[{"acl":[{"name":"office-write","permission":"rw","target":"192.168.147.0/24"}],"name":"project-data","path":"/project/data"}],"size_gib":250,"updated_at":"2025-08-03T19:23:52.350216Z","uuid":"17871d62-6964-4336-b68d-4a85a8ee10fe","zone":"fi-hel2"}
 type GetFileStorage200 = FileStorageServiceDetailResponse
 
-// GetFileStorageAcl200 Schema for the detailed response of an ACL.
+// GetFileStorage404 RFC 9457 problem details returned by the API.
 //
-// Examples: {"name":"test-name","permission":"rw","target":"*"}
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type GetFileStorage404 = FileStorageErrorResponse
+
+// GetFileStorageAcl200 Access-control entry applied to a share's NFS export. For nested shares, matching parent and child entries combine and the most permissive permission determines effective access.
+//
+// Examples: {"name":"office-write","permission":"rw","target":"192.168.147.0/24"}
 type GetFileStorageAcl200 = FileStorageAclDetailResponse
 
-// GetFileStorageAclDefault Schema for error responses from the API.
+// GetFileStorageAcl404 RFC 9457 problem details returned by the API.
 //
-// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type GetFileStorageAcl404 = FileStorageErrorResponse
+
+// GetFileStorageAclDefault RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type GetFileStorageAclDefault = FileStorageErrorResponse
 
-// GetFileStorageCurrentState200 Schema for the detailed response of a service.
+// GetFileStorageCurrentState200 Latest successfully reported state applied to the primary storage instance. Instance-reported fields include configured and operational status, size, encryption, networks, shares, metrics, and timestamps. UUID, name, zone, and labels are copied from the control-plane service when the snapshot is created. The snapshot can therefore lag behind the regular service response while a change is being applied.
 //
-// Examples: {"configured_status":"started","created_at":"2025-08-01T10:40:04.140473Z","encrypted":false,"labels":[{"key":"environment","value":"production"}],"name":"test2","networks":[{"family":"IPv4","ip_address":"10.10.10.50","name":"net","uuid":"0391f203-6eef-4a69-bfcc-fffffbdfdc32"}],"operational_state":"running","shares":[{"acl":[{"name":"test-name","permission":"ro","target":"*"}],"name":"read","path":"/public"},{"acl":[{"name":"test-name","permission":"rw","target":"10.10.10.0/24"},{"name":"test-name","permission":"rw","target":"local.domain"}],"name":"write","path":"/project/data"}],"size_gib":250,"state_messages":[],"updated_at":"2025-08-03T19:23:52.350216Z","uuid":"17871d62-6964-4336-b68d-4a85a8ee10fe","zone":"fi-dev2"}
-type GetFileStorageCurrentState200 = FileStorageServiceDetailResponse
+// Examples: {"configured_status":"started","created_at":"2025-08-01T10:40:04.140473Z","encrypted":false,"labels":[{"key":"environment","value":"production"}],"metrics":{"inodes_total":16384000,"inodes_used":125000,"updated_at":"2025-08-03T19:23:52.350216Z","used_bytes":53687091200},"name":"production-files","networks":[{"family":"IPv4","ip_address":"192.168.147.120","name":"private-net","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}],"operational_state":"running","shares":[{"acl":[{"name":"office-write","permission":"rw","target":"192.168.147.0/24"}],"name":"project-data","path":"/project/data"}],"size_gib":250,"updated_at":"2025-08-03T19:23:52.350216Z","uuid":"17871d62-6964-4336-b68d-4a85a8ee10fe","zone":"fi-hel2"}
+type GetFileStorageCurrentState200 = FileStorageServiceCurrentStateResponse
 
-// GetFileStorageCurrentStateDefault Schema for error responses from the API.
+// GetFileStorageCurrentState404 RFC 9457 problem details returned by the API.
 //
-// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type GetFileStorageCurrentState404 = FileStorageErrorResponse
+
+// GetFileStorageCurrentStateDefault RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type GetFileStorageCurrentStateDefault = FileStorageErrorResponse
 
-// GetFileStorageDefault Schema for error responses from the API.
+// GetFileStorageDefault RFC 9457 problem details returned by the API.
 //
-// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type GetFileStorageDefault = FileStorageErrorResponse
 
-// GetFileStorageLabel200 Schema for label details including key-value pairs.
+// GetFileStorageLabel200 Service label used as metadata and for filtering File Storage service list results. Both fields are always returned; an empty value is represented as an empty string.
 //
 // Examples: {"key":"environment","value":"production"}
-type GetFileStorageLabel200 = FileStorageLabelDetails
+type GetFileStorageLabel200 = FileStorageLabelDetailResponse
 
-// GetFileStorageLabelDefault Schema for error responses from the API.
+// GetFileStorageLabel404 RFC 9457 problem details returned by the API.
 //
-// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type GetFileStorageLabel404 = FileStorageErrorResponse
+
+// GetFileStorageLabelDefault RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type GetFileStorageLabelDefault = FileStorageErrorResponse
 
-// GetFileStorageNetwork200 Schema for the detailed response of a network.
+// GetFileStorageNetwork200 Private network attachment through which clients access a File Storage service
 //
-// Examples: {"family":"IPv4","ip_address":"192.168.147.250","name":"test-name","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}
+// Examples: {"family":"IPv4","ip_address":"192.168.147.120","name":"private-net","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}
 type GetFileStorageNetwork200 = FileStorageNetworkDetailResponse
 
-// GetFileStorageNetworkDefault Schema for error responses from the API.
+// GetFileStorageNetwork404 RFC 9457 problem details returned by the API.
 //
-// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type GetFileStorageNetwork404 = FileStorageErrorResponse
+
+// GetFileStorageNetworkDefault RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type GetFileStorageNetworkDefault = FileStorageErrorResponse
 
-// GetFileStorageShare200 Schema for the detailed response of a share.
+// GetFileStorageShare200 NFS share and its access-control entries.
 //
-// Examples: {"acl":[{"name":"test-name","permission":"rw","target":"*"}],"name":"write","path":"/project/data"}
+// Examples: {"acl":[{"name":"office-write","permission":"rw","target":"192.168.147.0/24"}],"name":"project-data","path":"/project/data"}
 type GetFileStorageShare200 = FileStorageShareDetailResponse
 
-// GetFileStorageShareDefault Schema for error responses from the API.
+// GetFileStorageShare404 RFC 9457 problem details returned by the API.
 //
-// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type GetFileStorageShare404 = FileStorageErrorResponse
+
+// GetFileStorageShareDefault RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type GetFileStorageShareDefault = FileStorageErrorResponse
 
-// ListFileStorageAcls200 Schema for the response containing a list of ACLs.
+// ListFileStorageAcls200 Access-control entries configured for a share's NFS export, ordered by target.
 //
-// Examples: [{"name":"test-name-1","permission":"rw","target":"*"},{"name":"test-name-2","permission":"ro","target":"192.168.147.0/24"}]
+// Examples: [{"name":"office-write","permission":"rw","target":"192.168.147.0/24"},{"name":"guest-read","permission":"ro","target":"*"}]
 type ListFileStorageAcls200 = FileStorageAclListResponse
 
-// ListFileStorageAclsDefault Schema for error responses from the API.
+// ListFileStorageAcls404 RFC 9457 problem details returned by the API.
 //
-// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type ListFileStorageAcls404 = FileStorageErrorResponse
+
+// ListFileStorageAclsDefault RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type ListFileStorageAclsDefault = FileStorageErrorResponse
 
-// ListFileStorageLabels200 Response schema for listing labels.
+// ListFileStorageLabels200 Labels attached to a File Storage service. An empty collection is returned as an empty array.
 //
-// Examples: [{"key":"environment","value":"production"}]
-type ListFileStorageLabels200 = FileStorageLabelsListResponse
+// Examples: [{"key":"environment","value":"production"},{"key":"cost-center","value":"platform"}]
+type ListFileStorageLabels200 = FileStorageLabelListResponse
 
-// ListFileStorageLabelsDefault Schema for error responses from the API.
+// ListFileStorageLabels404 RFC 9457 problem details returned by the API.
 //
-// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type ListFileStorageLabels404 = FileStorageErrorResponse
+
+// ListFileStorageLabelsDefault RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type ListFileStorageLabelsDefault = FileStorageErrorResponse
 
-// ListFileStorageNetworks200 Schema for the response containing a list of networks.
+// ListFileStorageNetworks200 Private networks attached to a File Storage service. A service can have at most one attached network.
 //
-// Examples: [{"family":"IPv4","ip_address":"192.168.147.250","name":"test-name","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}]
+// Examples: [{"family":"IPv4","ip_address":"192.168.147.120","name":"private-net","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}]
 type ListFileStorageNetworks200 = FileStorageNetworkListResponse
 
-// ListFileStorageNetworksDefault Schema for error responses from the API.
+// ListFileStorageNetworks404 RFC 9457 problem details returned by the API.
 //
-// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type ListFileStorageNetworks404 = FileStorageErrorResponse
+
+// ListFileStorageNetworksDefault RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type ListFileStorageNetworksDefault = FileStorageErrorResponse
 
-// ListFileStorageShares200 Schema for the response containing a list of shares.
+// ListFileStorageShares200 NFS shares configured on a File Storage service, ordered by path. Shares undergoing asynchronous deletion remain present with `deleting` set to `true` until cleanup finishes.
 //
-// Examples: [{"acl":[{"name":"test-name","permission":"rw","target":"*"}],"name":"write","path":"/project/data"},{"acl":[{"name":"test-name","permission":"ro","target":"192.168.147.0/24"}],"name":"read","path":"/project/logs"}]
+// Examples: [{"acl":[{"name":"office-write","permission":"rw","target":"192.168.147.0/24"}],"name":"project-data","path":"/project/data"},{"acl":[{"name":"office-read","permission":"ro","target":"*"}],"deleting":true,"name":"project-logs","path":"/project/logs"}]
 type ListFileStorageShares200 = FileStorageShareListResponse
 
-// ListFileStorageSharesDefault Schema for error responses from the API.
+// ListFileStorageShares404 RFC 9457 problem details returned by the API.
 //
-// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type ListFileStorageShares404 = FileStorageErrorResponse
+
+// ListFileStorageSharesDefault RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type ListFileStorageSharesDefault = FileStorageErrorResponse
 
-// ListFileStorages200 Schema for the response containing a list of services.
+// ListFileStorages200 File Storage services in the customer account.
 //
-// Examples: [{"configured_status":"started","created_at":"2025-08-01T10:40:04.140473Z","encrypted":false,"labels":[{"key":"environment","value":"production"}],"name":"test2","networks":[{"family":"IPv4","ip_address":"10.10.10.50","name":"net","uuid":"0391f203-6eef-4a69-bfcc-fffffbdfdc32"}],"operational_state":"running","shares":[{"acl":[{"name":"test-name","permission":"ro","target":"*"}],"name":"read","path":"/public"},{"acl":[{"name":"test-name","permission":"rw","target":"10.10.10.0/24"},{"name":"test-name","permission":"rw","target":"local.domain"}],"name":"write","path":"/project/data"}],"size_gib":250,"state_messages":[],"updated_at":"2025-08-03T19:23:52.350216Z","uuid":"17871d62-6964-4336-b68d-4a85a8ee10fe","zone":"fi-dev2"}]
+// Examples: [{"configured_status":"started","created_at":"2025-08-01T10:40:04.140473Z","encrypted":false,"labels":[{"key":"environment","value":"production"}],"metrics":{"inodes_total":16384000,"inodes_used":125000,"updated_at":"2025-08-01T10:40:04.140473Z","used_bytes":53687091200},"name":"production-files","networks":[{"family":"IPv4","ip_address":"192.168.147.120","name":"private-net","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}],"operational_state":"running","shares":[{"acl":[{"name":"office-write","permission":"rw","target":"192.168.147.0/24"}],"name":"project-data","path":"/project/data"}],"size_gib":250,"updated_at":"2025-08-03T19:23:52.350216Z","uuid":"17871d62-6964-4336-b68d-4a85a8ee10fe","zone":"fi-hel2"}]
 type ListFileStorages200 = FileStorageServiceListResponse
 
-// ListFileStoragesDefault Schema for error responses from the API.
+// ListFileStorages400 RFC 9457 problem details returned by the API.
 //
-// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type ListFileStorages400 = FileStorageErrorResponse
+
+// ListFileStoragesDefault RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type ListFileStoragesDefault = FileStorageErrorResponse
 
-// ModifyFileStorage200 Schema for the detailed response of a service.
+// ModifyFileStorage200 Desired configuration, current lifecycle information, and latest available capacity metrics for a File Storage service. The effective configuration currently applied to storage is available from the current-state endpoint.
 //
-// Examples: {"configured_status":"started","created_at":"2025-08-01T10:40:04.140473Z","encrypted":false,"labels":[{"key":"environment","value":"production"}],"name":"test2","networks":[{"family":"IPv4","ip_address":"10.10.10.50","name":"net","uuid":"0391f203-6eef-4a69-bfcc-fffffbdfdc32"}],"operational_state":"running","shares":[{"acl":[{"name":"test-name","permission":"ro","target":"*"}],"name":"read","path":"/public"},{"acl":[{"name":"test-name","permission":"rw","target":"10.10.10.0/24"},{"name":"test-name","permission":"rw","target":"local.domain"}],"name":"write","path":"/project/data"}],"size_gib":250,"state_messages":[],"updated_at":"2025-08-03T19:23:52.350216Z","uuid":"17871d62-6964-4336-b68d-4a85a8ee10fe","zone":"fi-dev2"}
+// Examples: {"configured_status":"started","created_at":"2025-08-01T10:40:04.140473Z","encrypted":false,"labels":[{"key":"environment","value":"production"}],"metrics":{"inodes_total":16384000,"inodes_used":125000,"updated_at":"2025-08-01T10:40:04.140473Z","used_bytes":53687091200},"name":"production-files","networks":[{"family":"IPv4","ip_address":"192.168.147.120","name":"private-net","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}],"operational_state":"running","shares":[{"acl":[{"name":"office-write","permission":"rw","target":"192.168.147.0/24"}],"name":"project-data","path":"/project/data"}],"size_gib":250,"updated_at":"2025-08-03T19:23:52.350216Z","uuid":"17871d62-6964-4336-b68d-4a85a8ee10fe","zone":"fi-hel2"}
 type ModifyFileStorage200 = FileStorageServiceDetailResponse
 
-// ModifyFileStorageAcl200 Schema for the detailed response of an ACL.
+// ModifyFileStorage400 RFC 9457 problem details returned by the API.
 //
-// Examples: {"name":"test-name","permission":"rw","target":"*"}
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type ModifyFileStorage400 = FileStorageErrorResponse
+
+// ModifyFileStorage402 RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type ModifyFileStorage402 = FileStorageErrorResponse
+
+// ModifyFileStorage404 RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type ModifyFileStorage404 = FileStorageErrorResponse
+
+// ModifyFileStorageAcl200 Access-control entry applied to a share's NFS export. For nested shares, matching parent and child entries combine and the most permissive permission determines effective access.
+//
+// Examples: {"name":"office-write","permission":"rw","target":"192.168.147.0/24"}
 type ModifyFileStorageAcl200 = FileStorageAclDetailResponse
 
-// ModifyFileStorageAclDefault Schema for error responses from the API.
+// ModifyFileStorageAcl400 RFC 9457 problem details returned by the API.
 //
-// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type ModifyFileStorageAcl400 = FileStorageErrorResponse
+
+// ModifyFileStorageAcl402 RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type ModifyFileStorageAcl402 = FileStorageErrorResponse
+
+// ModifyFileStorageAcl404 RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type ModifyFileStorageAcl404 = FileStorageErrorResponse
+
+// ModifyFileStorageAclDefault RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type ModifyFileStorageAclDefault = FileStorageErrorResponse
 
-// ModifyFileStorageDefault Schema for error responses from the API.
+// ModifyFileStorageDefault RFC 9457 problem details returned by the API.
 //
-// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type ModifyFileStorageDefault = FileStorageErrorResponse
 
-// ModifyFileStorageLabel200 Schema for label details including key-value pairs.
+// ModifyFileStorageLabel200 Service label used as metadata and for filtering File Storage service list results. Both fields are always returned; an empty value is represented as an empty string.
 //
 // Examples: {"key":"environment","value":"production"}
-type ModifyFileStorageLabel200 = FileStorageLabelDetails
+type ModifyFileStorageLabel200 = FileStorageLabelDetailResponse
 
-// ModifyFileStorageLabelDefault Schema for error responses from the API.
+// ModifyFileStorageLabel400 RFC 9457 problem details returned by the API.
 //
-// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type ModifyFileStorageLabel400 = FileStorageErrorResponse
+
+// ModifyFileStorageLabel402 RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type ModifyFileStorageLabel402 = FileStorageErrorResponse
+
+// ModifyFileStorageLabel404 RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type ModifyFileStorageLabel404 = FileStorageErrorResponse
+
+// ModifyFileStorageLabelDefault RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type ModifyFileStorageLabelDefault = FileStorageErrorResponse
 
-// ModifyFileStorageNetwork200 Schema for the detailed response of a network.
+// ModifyFileStorageNetwork200 Private network attachment through which clients access a File Storage service
 //
-// Examples: {"family":"IPv4","ip_address":"192.168.147.250","name":"test-name","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}
+// Examples: {"family":"IPv4","ip_address":"192.168.147.120","name":"private-net","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}
 type ModifyFileStorageNetwork200 = FileStorageNetworkDetailResponse
 
-// ModifyFileStorageNetworkDefault Schema for error responses from the API.
+// ModifyFileStorageNetwork400 RFC 9457 problem details returned by the API.
 //
-// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type ModifyFileStorageNetwork400 = FileStorageErrorResponse
+
+// ModifyFileStorageNetwork402 RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type ModifyFileStorageNetwork402 = FileStorageErrorResponse
+
+// ModifyFileStorageNetwork404 RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type ModifyFileStorageNetwork404 = FileStorageErrorResponse
+
+// ModifyFileStorageNetworkDefault RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type ModifyFileStorageNetworkDefault = FileStorageErrorResponse
 
-// ModifyFileStorageShare200 Schema for the detailed response of a share.
+// ModifyFileStorageShare200 NFS share and its access-control entries.
 //
-// Examples: {"acl":[{"name":"test-name","permission":"rw","target":"*"}],"name":"write","path":"/project/data"}
+// Examples: {"acl":[{"name":"office-write","permission":"rw","target":"192.168.147.0/24"}],"name":"project-data","path":"/project/data"}
 type ModifyFileStorageShare200 = FileStorageShareDetailResponse
 
-// ModifyFileStorageShareDefault Schema for error responses from the API.
+// ModifyFileStorageShare400 RFC 9457 problem details returned by the API.
 //
-// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type ModifyFileStorageShare400 = FileStorageErrorResponse
+
+// ModifyFileStorageShare402 RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type ModifyFileStorageShare402 = FileStorageErrorResponse
+
+// ModifyFileStorageShare404 RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type ModifyFileStorageShare404 = FileStorageErrorResponse
+
+// ModifyFileStorageShareDefault RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type ModifyFileStorageShareDefault = FileStorageErrorResponse
 
-// ReplaceFileStorage200 Schema for the detailed response of a service.
+// ReplaceFileStorage200 Desired configuration, current lifecycle information, and latest available capacity metrics for a File Storage service. The effective configuration currently applied to storage is available from the current-state endpoint.
 //
-// Examples: {"configured_status":"started","created_at":"2025-08-01T10:40:04.140473Z","encrypted":false,"labels":[{"key":"environment","value":"production"}],"name":"test2","networks":[{"family":"IPv4","ip_address":"10.10.10.50","name":"net","uuid":"0391f203-6eef-4a69-bfcc-fffffbdfdc32"}],"operational_state":"running","shares":[{"acl":[{"name":"test-name","permission":"ro","target":"*"}],"name":"read","path":"/public"},{"acl":[{"name":"test-name","permission":"rw","target":"10.10.10.0/24"},{"name":"test-name","permission":"rw","target":"local.domain"}],"name":"write","path":"/project/data"}],"size_gib":250,"state_messages":[],"updated_at":"2025-08-03T19:23:52.350216Z","uuid":"17871d62-6964-4336-b68d-4a85a8ee10fe","zone":"fi-dev2"}
+// Examples: {"configured_status":"started","created_at":"2025-08-01T10:40:04.140473Z","encrypted":false,"labels":[{"key":"environment","value":"production"}],"metrics":{"inodes_total":16384000,"inodes_used":125000,"updated_at":"2025-08-01T10:40:04.140473Z","used_bytes":53687091200},"name":"production-files","networks":[{"family":"IPv4","ip_address":"192.168.147.120","name":"private-net","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}],"operational_state":"running","shares":[{"acl":[{"name":"office-write","permission":"rw","target":"192.168.147.0/24"}],"name":"project-data","path":"/project/data"}],"size_gib":250,"updated_at":"2025-08-03T19:23:52.350216Z","uuid":"17871d62-6964-4336-b68d-4a85a8ee10fe","zone":"fi-hel2"}
 type ReplaceFileStorage200 = FileStorageServiceDetailResponse
 
-// ReplaceFileStorageDefault Schema for error responses from the API.
+// ReplaceFileStorage400 RFC 9457 problem details returned by the API.
 //
-// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type ReplaceFileStorage400 = FileStorageErrorResponse
+
+// ReplaceFileStorage402 RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type ReplaceFileStorage402 = FileStorageErrorResponse
+
+// ReplaceFileStorage404 RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
+type ReplaceFileStorage404 = FileStorageErrorResponse
+
+// ReplaceFileStorageDefault RFC 9457 problem details returned by the API.
+//
+// Examples: {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1RPB4Z1EXJSBFHTVGJD00CV","status":402,"title":"Your account does not have enough credits for the requested action.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INSUFFICIENT_CREDITS"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type ReplaceFileStorageDefault = FileStorageErrorResponse
 
-// CreateFileStorage Schema for creating a new service.
+// CreateFileStorage Configuration for a new File Storage service. The name, zone, configured status, and size are required. The service name must be unique within the customer account.
 //
-// Examples: {"configured_status":"started","encrypted":false,"labels":[{"key":"environment","value":"production"}],"name":"test-name","networks":[{"family":"IPv4","ip_address":"192.168.147.120","name":"net","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}],"shares":[{"acl":[{"name":"test-name","permission":"ro","target":"*"}],"name":"read","path":"/public"},{"acl":[{"name":"test-name","permission":"rw","target":"192.168.147.0/24"},{"name":"test-name","permission":"rw","target":"local.domain"}],"name":"write","path":"/project/data"}],"size_gib":250,"zone":"fi-hel2"}
+// Examples: {"configured_status":"started","encrypted":false,"labels":[{"key":"environment","value":"production"}],"name":"production-files","networks":[{"family":"IPv4","ip_address":"192.168.147.120","name":"private-net","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}],"shares":[{"acl":[{"name":"office-write","permission":"rw","target":"192.168.147.0/24"}],"name":"project-data","path":"/project/data"}],"size_gib":250,"zone":"fi-hel2"}
 type CreateFileStorage = FileStorageServiceCreate
 
-// CreateFileStorageAcl Schema for creating an ACL entry.
+// CreateFileStorageAcl Access-control entry for a share's NFS export. Names and targets must each be unique within the share. For nested shares, matching parent and child entries combine and the most permissive permission determines effective access.
+//
+// Examples: {"name":"office-write","permission":"rw","target":"192.168.147.0/24"}
 type CreateFileStorageAcl = FileStorageAclCreate
 
-// CreateFileStorageLabel Schema for creating a new label.
+// CreateFileStorageLabel Service label used as metadata and for filtering File Storage service list results. A service can have at most 255 labels, and the key must be unique within the service regardless of case.
 //
 // Examples: {"key":"environment","value":"production"}
 type CreateFileStorageLabel = FileStorageLabelCreate
 
-// CreateFileStorageNetwork Schema for creating a network.
+// CreateFileStorageNetwork Private network attachment to create for a File Storage service. A service can have at most one attachment. Its name must be unique within the service, and the selected network must be an accessible private network in the service zone. Only IPv4 is supported.
 //
-// Examples: {"family":"IPv4","ip_address":"10.20.30.40","name":"test-name","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}
+// Examples: {"family":"IPv4","ip_address":"192.168.147.120","name":"private-net","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}
 type CreateFileStorageNetwork = FileStorageNetworkCreate
 
-// CreateFileStorageShare Schema for creating a new share with access control lists (ACLs).
+// CreateFileStorageShare NFS share to create. Its name and path must be unique within the service, which can have at most 50 active shares. The immutable path must be absolute, normalized, and contain at most 32 segments. The system creates the backing directory; deleting the share later permanently deletes that directory and all content below it.
 //
-// Examples: {"acl":[{"name":"test-name","permission":"ro","target":"192.168.147.0/24"}],"name":"read","path":"/public"}
+// Examples: {"acl":[{"name":"office-write","permission":"rw","target":"192.168.147.0/24"}],"name":"project-data","path":"/project/data"}
 type CreateFileStorageShare = FileStorageShareCreate
 
-// ModifyFileStorage Schema for modifying an existing service.
+// ModifyFileStorage JSON Merge Patch document for a File Storage service's mutable configuration. Omitted properties remain unchanged. A supplied `networks` or `labels` value replaces the complete collection; an empty array or `null` clears it. The service can be expanded but not reduced. Zone, encryption, and shares cannot be modified.
 //
-// Examples: {"configured_status":"started","labels":[{"key":"environment","value":"production"}],"name":"test-name","networks":[{"family":"IPv4","ip_address":"192.168.147.120","name":"net","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}],"size_gib":250}
+// Examples: {"name":"production-files","size_gib":500}
 type ModifyFileStorage = FileStorageServiceModify
 
-// ModifyFileStorageAcl Schema for modifying an existing ACL.
+// ModifyFileStorageAcl Partial modification of an access-control entry for a share's NFS export. Omitted fields remain unchanged, `null` is not accepted, and the resulting name and target must each remain unique within the share.
 //
-// Examples: {"name":"test-name","permission":"rw","target":"192.168.25.0/24"}
+// Examples: {"permission":"ro"}
 type ModifyFileStorageAcl = FileStorageAclModify
 
-// ModifyFileStorageLabel Schema for modifying an existing label.
+// ModifyFileStorageLabel Replacement values for an existing service label. Supply both properties: the current implementation replaces an omitted property with an empty string. A `null` value is also stored as an empty string and does not delete the label. The resulting key must be unique within the service regardless of case.
 //
 // Examples: {"key":"environment","value":"production"}
 type ModifyFileStorageLabel = FileStorageLabelModify
 
-// ModifyFileStorageNetwork Schema for modifying an existing network.
+// ModifyFileStorageNetwork Fields to modify on an existing private network attachment. Omitted fields remain unchanged, including `ip_address`, and `null` is not accepted for any field. When changing `uuid`, supply an `ip_address` that belongs to the replacement network. The name must remain unique within the service. A replacement network must be accessible, private, and in the service zone; only IPv4 is supported.
 //
-// Examples: {"family":"IPv4","ip_address":"10.20.30.40","name":"test-name","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}
+// Examples: {"ip_address":"192.168.147.121"}
 type ModifyFileStorageNetwork = FileStorageNetworkModify
 
-// ModifyFileStorageShare Schema for modifying an existing share.
+// ModifyFileStorageShare Partial modification of an NFS share. Omitted fields remain unchanged and `null` is not accepted. The immutable share path cannot be modified.
 //
-// Examples: {"acl":[{"name":"test-name","permission":"ro","target":"192.168.25.0/24"}],"name":"test-name"}
+// Examples: {"acl":[{"name":"office-read","permission":"ro","target":"192.168.147.0/24"}]}
 type ModifyFileStorageShare = FileStorageShareModify
 
-// ReplaceFileStorage Schema for replacing an existing service with a new configuration.
+// ReplaceFileStorage Complete replacement for a File Storage service's mutable configuration. `name`, `configured_status`, and `size_gib` are required. The service can be expanded but not reduced. The `networks` and `labels` collections replace their existing collections in full; omitting either collection clears it. Zone, encryption, and shares are unchanged because they are not accepted by this operation.
 //
-// Examples: {"configured_status":"started","labels":[{"key":"environment","value":"production"}],"name":"test-name","networks":[{"family":"IPv4","ip_address":"192.168.147.120","name":"net","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}],"size_gib":250}
+// Examples: {"configured_status":"started","labels":[{"key":"environment","value":"production"}],"name":"production-files","networks":[{"family":"IPv4","ip_address":"192.168.147.120","name":"private-net","uuid":"03720d07-80a9-41ac-90b0-68a932109339"}],"size_gib":250}
 type ReplaceFileStorage = FileStorageServiceReplace
 
 // ListFileStoragesParams defines parameters for ListFileStorages.
 type ListFileStoragesParams struct {
-	// Limit Number of entries to receive at most.
+	// Limit Maximum number of services to return.
 	Limit *ListFileStoragesLimit `form:"limit,omitempty" json:"limit,omitempty"`
 
-	// Offset Offset for retrieved results.
+	// Offset Number of matching services to skip before returning results.
 	Offset *ListFileStoragesOffset `form:"offset,omitempty" json:"offset,omitempty"`
 
-	// Sort Order of returned results.
+	// Sort Creation-time order for returned services.
 	Sort *ListFileStoragesSort `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Label Filters services by label. Use a key such as `environment` to require that label, or a key-value pair such as `environment=production` for an exact value match. Label keys are matched case-insensitively; values are case-sensitive. Repeat this parameter to require all filters.
+	Label *ListFileStoragesLabel `form:"label,omitempty" json:"label,omitempty"`
 }
 
 // CreateFileStorageJSONRequestBody defines body for CreateFileStorage for application/json ContentType.

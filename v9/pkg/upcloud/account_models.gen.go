@@ -73,6 +73,42 @@ func (e AccountCreateMsLmaSigningLinkResponseSigningStatusState) Valid() bool {
 	}
 }
 
+// Defines values for AccountProfileType.
+const (
+	AccountProfileTypeMain AccountProfileType = "main"
+	AccountProfileTypeSub  AccountProfileType = "sub"
+)
+
+// Valid indicates whether the value is a known member of the AccountProfileType enum.
+func (e AccountProfileType) Valid() bool {
+	switch e {
+	case AccountProfileTypeMain:
+		return true
+	case AccountProfileTypeSub:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AccountProfileResponseAccountType.
+const (
+	AccountProfileResponseAccountTypeMain AccountProfileResponseAccountType = "main"
+	AccountProfileResponseAccountTypeSub  AccountProfileResponseAccountType = "sub"
+)
+
+// Valid indicates whether the value is a known member of the AccountProfileResponseAccountType enum.
+func (e AccountProfileResponseAccountType) Valid() bool {
+	switch e {
+	case AccountProfileResponseAccountTypeMain:
+		return true
+	case AccountProfileResponseAccountTypeSub:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AccountResourceNetworkUsageType.
 const (
 	AccountResourceNetworkUsageTypeLoadBalancerPrivate       AccountResourceNetworkUsageType = "load_balancer_private"
@@ -156,11 +192,11 @@ func (e AccountsAccountsAccountType) Valid() bool {
 
 // Account Response schema containing account details.
 //
-// Example: {"account":{"credits":125,"credits_breakdown":{"account_credits":{"debt_credits":0,"max_debt":0,"paid_credits":25},"account_free_credits":{"breakdown":[{"free_credit_type":"other","free_credits":100,"free_credits_expire":"2027-08-11T11:00:41Z"}]},"total_credits":125},"resource_limits":{"cloud_server_dev_1xcpu_1gb_10gb_plans":0,"cloud_server_dev_1xcpu_1gb_plans":0,"cores":64,"detached_floating_ips":50,"detached_interfaces":100,"file_storages":10,"gpus":8,"load_balancers":20,"load_balancers_essentials":20,"managed_databases":5,"managed_kubernetes":5,"managed_object_storages":50,"memory":524288,"network_gateways":20,"network_gateways_essentials":20,"network_peerings":20,"networks":100,"ntp_excess_gib":100,"public_ipv4":64,"public_ipv6":64,"routers":20,"storage_hdd":10240,"storage_maxiops":10240,"storage_ssd":20480,"storage_standard":20480,"storage_total":40960,"tags":200},"username":"apiuser01"}}
+// Example: {"account":{"credits":125,"credits_breakdown":{"account_credits":{"debt_credits":0,"max_debt":0,"paid_credits":25},"account_free_credits":{"breakdown":[{"free_credit_type":"other","free_credits":100,"free_credits_expire":"2027-08-11T11:00:41Z"}]},"total_credits":125},"resource_limits":{"cdns":10,"cloud_server_dev_1xcpu_1gb_10gb_plans":0,"cloud_server_dev_1xcpu_1gb_plans":0,"cloud_server_starter_1xcpu_1gb_plans":0,"cores":64,"detached_floating_ips":50,"detached_interfaces":100,"file_storages":10,"firewall_rules":null,"gpus":8,"load_balancers":20,"load_balancers_essentials":20,"managed_container_registries":5,"managed_databases":5,"managed_databases_dev":5,"managed_kubernetes":5,"managed_object_storages":50,"memory":524288,"network_gateways":20,"network_gateways_essentials":20,"network_peerings":20,"networks":100,"ntp_excess_gib":100,"public_ipv4":64,"public_ipv6":64,"routers":20,"server_groups":20,"storage_hdd":10240,"storage_maxiops":10240,"storage_ssd":20480,"storage_standard":20480,"storage_total":40960,"tags":200},"username":"apiuser01"}}
 type Account struct {
 	// Account Detailed account information and limits.
 	//
-	// Example: {"credits":125,"credits_breakdown":{"account_credits":{"debt_credits":0,"max_debt":0,"paid_credits":25},"account_free_credits":{"breakdown":[{"free_credit_type":"other","free_credits":100,"free_credits_expire":"2027-08-11T11:00:41Z"}]},"total_credits":125},"resource_limits":{"cloud_server_dev_1xcpu_1gb_10gb_plans":0,"cloud_server_dev_1xcpu_1gb_plans":0,"cores":64,"detached_floating_ips":50,"detached_interfaces":100,"file_storages":10,"gpus":8,"load_balancers":20,"load_balancers_essentials":20,"managed_databases":5,"managed_kubernetes":5,"managed_object_storages":50,"memory":524288,"network_gateways":20,"network_gateways_essentials":20,"network_peerings":20,"networks":100,"ntp_excess_gib":100,"public_ipv4":64,"public_ipv6":64,"routers":20,"storage_hdd":10240,"storage_maxiops":10240,"storage_ssd":20480,"storage_standard":20480,"storage_total":40960,"tags":200},"username":"apiuser01"}
+	// Example: {"credits":125,"credits_breakdown":{"account_credits":{"debt_credits":0,"max_debt":0,"paid_credits":25},"account_free_credits":{"breakdown":[{"free_credit_type":"other","free_credits":100,"free_credits_expire":"2027-08-11T11:00:41Z"}]},"total_credits":125},"resource_limits":{"cdns":10,"cloud_server_dev_1xcpu_1gb_10gb_plans":0,"cloud_server_dev_1xcpu_1gb_plans":0,"cloud_server_starter_1xcpu_1gb_plans":0,"cores":64,"detached_floating_ips":50,"detached_interfaces":100,"file_storages":10,"firewall_rules":null,"gpus":8,"load_balancers":20,"load_balancers_essentials":20,"managed_container_registries":5,"managed_databases":5,"managed_databases_dev":5,"managed_kubernetes":5,"managed_object_storages":50,"memory":524288,"network_gateways":20,"network_gateways_essentials":20,"network_peerings":20,"networks":100,"ntp_excess_gib":100,"public_ipv4":64,"public_ipv6":64,"routers":20,"server_groups":20,"storage_hdd":10240,"storage_maxiops":10240,"storage_ssd":20480,"storage_standard":20480,"storage_total":40960,"tags":200},"username":"apiuser01"}
 	Account AccountDetails `json:"account"`
 }
 
@@ -276,7 +312,7 @@ type AccountCurrentNetworkUsage struct {
 
 // AccountDetails Detailed account information and limits.
 //
-// Example: {"credits":125,"credits_breakdown":{"account_credits":{"debt_credits":0,"max_debt":0,"paid_credits":25},"account_free_credits":{"breakdown":[{"free_credit_type":"other","free_credits":100,"free_credits_expire":"2027-08-11T11:00:41Z"}]},"total_credits":125},"resource_limits":{"cloud_server_dev_1xcpu_1gb_10gb_plans":0,"cloud_server_dev_1xcpu_1gb_plans":0,"cores":64,"detached_floating_ips":50,"detached_interfaces":100,"file_storages":10,"gpus":8,"load_balancers":20,"load_balancers_essentials":20,"managed_databases":5,"managed_kubernetes":5,"managed_object_storages":50,"memory":524288,"network_gateways":20,"network_gateways_essentials":20,"network_peerings":20,"networks":100,"ntp_excess_gib":100,"public_ipv4":64,"public_ipv6":64,"routers":20,"storage_hdd":10240,"storage_maxiops":10240,"storage_ssd":20480,"storage_standard":20480,"storage_total":40960,"tags":200},"username":"apiuser01"}
+// Example: {"credits":125,"credits_breakdown":{"account_credits":{"debt_credits":0,"max_debt":0,"paid_credits":25},"account_free_credits":{"breakdown":[{"free_credit_type":"other","free_credits":100,"free_credits_expire":"2027-08-11T11:00:41Z"}]},"total_credits":125},"resource_limits":{"cdns":10,"cloud_server_dev_1xcpu_1gb_10gb_plans":0,"cloud_server_dev_1xcpu_1gb_plans":0,"cloud_server_starter_1xcpu_1gb_plans":0,"cores":64,"detached_floating_ips":50,"detached_interfaces":100,"file_storages":10,"firewall_rules":null,"gpus":8,"load_balancers":20,"load_balancers_essentials":20,"managed_container_registries":5,"managed_databases":5,"managed_databases_dev":5,"managed_kubernetes":5,"managed_object_storages":50,"memory":524288,"network_gateways":20,"network_gateways_essentials":20,"network_peerings":20,"networks":100,"ntp_excess_gib":100,"public_ipv4":64,"public_ipv6":64,"routers":20,"server_groups":20,"storage_hdd":10240,"storage_maxiops":10240,"storage_ssd":20480,"storage_standard":20480,"storage_total":40960,"tags":200},"username":"apiuser01"}
 type AccountDetails struct {
 	// Credits Current account credit balance.
 	Credits *AccountCredits `json:"credits,omitempty"`
@@ -343,6 +379,190 @@ type AccountNetworkUsage struct {
 // AccountPhoneNumber Phone number in international format.
 type AccountPhoneNumber = string
 
+// AccountProfile Main account or subaccount profile fields.
+type AccountProfile struct {
+	AbuseEmail *string `json:"abuse_email,omitempty"`
+	Address    *string `json:"address,omitempty"`
+
+	// AllowApi Boolean value represented as yes/no
+	//
+	// Example: yes
+	AllowApi *AccountBooleanYesno `json:"allow_api,omitempty"`
+
+	// AllowGui Boolean value represented as yes/no
+	//
+	// Example: yes
+	AllowGui *AccountBooleanYesno `json:"allow_gui,omitempty"`
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Campaigns *struct {
+		Campaign []any `json:"campaign"`
+	} `json:"campaigns,omitempty"`
+	City    *string `json:"city,omitempty"`
+	Company *string `json:"company,omitempty"`
+
+	// Country Three-letter country code, or an empty string when unset.
+	Country *string `json:"country,omitempty"`
+
+	// Currency ISO 4217 code
+	Currency *AccountCurrencyCode `json:"currency,omitempty"`
+	Email    *string              `json:"email,omitempty"`
+
+	// Enable3rdPartyServices Boolean value represented as yes/no
+	//
+	// Example: yes
+	Enable3rdPartyServices *AccountBooleanYesno `json:"enable_3rd_party_services,omitempty"`
+	FirstName              *string              `json:"first_name,omitempty"`
+	IpFilters              *struct {
+		IpFilter []string `json:"ip_filter"`
+	} `json:"ip_filters,omitempty"`
+	Labels *[]AccountLabel `json:"labels,omitempty"`
+
+	// Language ISO 639-1 code
+	Language *AccountLanguageCode `json:"language,omitempty"`
+	LastName *string              `json:"last_name,omitempty"`
+
+	// MainAccount Username for an account.
+	MainAccount   *AccountUserName `json:"main_account,omitempty"`
+	NetworkAccess *struct {
+		Network []string `json:"network"`
+	} `json:"network_access,omitempty"`
+	Password   *string `json:"password,omitempty"`
+	Phone      *string `json:"phone,omitempty"`
+	PostalCode *string `json:"postal_code,omitempty"`
+	Roles      *struct {
+		Role []string `json:"role"`
+	} `json:"roles,omitempty"`
+	ServerAccess *struct {
+		Server []struct {
+			// Storage Boolean value represented as yes/no
+			//
+			// Example: yes
+			Storage AccountBooleanYesno `json:"storage"`
+
+			// Uuid Cloud Server UUID or * for all Cloud Servers.
+			Uuid string `json:"uuid"`
+		} `json:"server"`
+	} `json:"server_access,omitempty"`
+	SimpleBackup  *string `json:"simple_backup,omitempty"`
+	State         *string `json:"state,omitempty"`
+	StorageAccess *struct {
+		Storage []string `json:"storage"`
+	} `json:"storage_access,omitempty"`
+	TagAccess *struct {
+		Tag []struct {
+			Name string `json:"name"`
+
+			// Storage Boolean value represented as yes/no
+			//
+			// Example: yes
+			Storage AccountBooleanYesno `json:"storage"`
+		} `json:"tag"`
+	} `json:"tag_access,omitempty"`
+	Timezone *string             `json:"timezone,omitempty"`
+	Type     *AccountProfileType `json:"type,omitempty"`
+
+	// Username Username for an account.
+	Username  *AccountUserName `json:"username,omitempty"`
+	VatNumber *string          `json:"vat_number,omitempty"`
+}
+
+// AccountProfileType defines model for AccountProfile.Type.
+type AccountProfileType string
+
+// AccountProfileResponse Profile details for a main account or subaccount.
+//
+// Example: {"account":{"allow_api":"yes","allow_gui":"no","currency":"EUR","email":"user@example.com","first_name":"First","labels":[],"language":"en","last_name":"Last","main_account":"my_main_account","roles":{"role":["technical"]},"timezone":"Europe/Helsinki","type":"sub","username":"my_sub_account"}}
+type AccountProfileResponse struct {
+	Account struct {
+		AbuseEmail *string `json:"abuse_email,omitempty"`
+		Address    *string `json:"address,omitempty"`
+
+		// AllowApi Boolean value represented as yes/no
+		//
+		// Example: yes
+		AllowApi *AccountBooleanYesno `json:"allow_api,omitempty"`
+
+		// AllowGui Boolean value represented as yes/no
+		//
+		// Example: yes
+		AllowGui *AccountBooleanYesno `json:"allow_gui,omitempty"`
+		// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+		Campaigns *struct {
+			Campaign []any `json:"campaign"`
+		} `json:"campaigns,omitempty"`
+		City    *string `json:"city,omitempty"`
+		Company *string `json:"company,omitempty"`
+
+		// Country Three-letter country code, or an empty string when unset.
+		Country *string `json:"country,omitempty"`
+
+		// Currency ISO 4217 code
+		Currency *AccountCurrencyCode `json:"currency,omitempty"`
+		Email    *string              `json:"email,omitempty"`
+
+		// Enable3rdPartyServices Boolean value represented as yes/no
+		//
+		// Example: yes
+		Enable3rdPartyServices *AccountBooleanYesno `json:"enable_3rd_party_services,omitempty"`
+		FirstName              *string              `json:"first_name,omitempty"`
+		IpFilters              *struct {
+			IpFilter []string `json:"ip_filter"`
+		} `json:"ip_filters,omitempty"`
+		Labels *[]AccountLabel `json:"labels,omitempty"`
+
+		// Language ISO 639-1 code
+		Language *AccountLanguageCode `json:"language,omitempty"`
+		LastName *string              `json:"last_name,omitempty"`
+
+		// MainAccount Username for an account.
+		MainAccount   *AccountUserName `json:"main_account,omitempty"`
+		NetworkAccess *struct {
+			Network []string `json:"network"`
+		} `json:"network_access,omitempty"`
+		Password   *string `json:"password,omitempty"`
+		Phone      *string `json:"phone,omitempty"`
+		PostalCode *string `json:"postal_code,omitempty"`
+		Roles      *struct {
+			Role []string `json:"role"`
+		} `json:"roles,omitempty"`
+		ServerAccess *struct {
+			Server []struct {
+				// Storage Boolean value represented as yes/no
+				//
+				// Example: yes
+				Storage AccountBooleanYesno `json:"storage"`
+
+				// Uuid Cloud Server UUID or * for all Cloud Servers.
+				Uuid string `json:"uuid"`
+			} `json:"server"`
+		} `json:"server_access,omitempty"`
+		SimpleBackup  *string `json:"simple_backup,omitempty"`
+		State         *string `json:"state,omitempty"`
+		StorageAccess *struct {
+			Storage []string `json:"storage"`
+		} `json:"storage_access,omitempty"`
+		TagAccess *struct {
+			Tag []struct {
+				Name string `json:"name"`
+
+				// Storage Boolean value represented as yes/no
+				//
+				// Example: yes
+				Storage AccountBooleanYesno `json:"storage"`
+			} `json:"tag"`
+		} `json:"tag_access,omitempty"`
+		Timezone *string                            `json:"timezone,omitempty"`
+		Type     *AccountProfileResponseAccountType `json:"type,omitempty"`
+
+		// Username Username for an account.
+		Username  AccountUserName `json:"username"`
+		VatNumber *string         `json:"vat_number,omitempty"`
+	} `json:"account"`
+}
+
+// AccountProfileResponseAccountType defines model for AccountProfileResponse.Account.Type.
+type AccountProfileResponseAccountType string
+
 // AccountResourceBillingSummaryResponse Response containing the monthly billing summary for a resource.
 //
 // Example: {"billing":{"daily_sums":{"2019-12-02":3.33684,"2019-12-03":52.77344,"2019-12-04":1.07424,"2019-12-05":1.07424,"2019-12-06":1.07424,"2019-12-07":1.07424,"2019-12-08":1.07424,"2019-12-09":1.07424,"2019-12-12":3.22272,"2019-12-13":0.58188},"details":{"hours":792,"plan":"1xCPU-1GB","resource_id":"00ce9363-9065-4c2a-9d66-3b0c762f556b","title":"My Glorious Server","type":"server","zone":"fi-hel1"},"total_amount":66.36032}}
@@ -358,93 +578,104 @@ type AccountResourceBillingSummaryResponse struct {
 
 // AccountResourceLimits Per-resource quota limits for an account.
 type AccountResourceLimits struct {
-	AdditionalProperties any `json:"additionalProperties,omitempty"`
+	// Cdns The maximum number of CDN zones allowed. Null means unlimited.
+	Cdns nullable.Nullable[int64] `json:"cdns,omitempty"`
 
 	// CloudServerDev1xcpu1gb10gbPlans The maximum number of cloud server dev 1xCPU 1GB 10GB plans allowed.
-	CloudServerDev1xcpu1gb10gbPlans nullable.Nullable[int64] `json:"cloud_server_dev_1xcpu_1gb_10gb_plans,omitempty"`
+	CloudServerDev1xcpu1gb10gbPlans nullable.Nullable[int64] `json:"cloud_server_dev_1xcpu_1gb_10gb_plans"`
 
 	// CloudServerDev1xcpu1gbPlans The maximum number of cloud server dev 1xCPU 1GB 10GB plans allowed.
-	CloudServerDev1xcpu1gbPlans nullable.Nullable[int64] `json:"cloud_server_dev_1xcpu_1gb_plans,omitempty"`
+	CloudServerDev1xcpu1gbPlans nullable.Nullable[int64] `json:"cloud_server_dev_1xcpu_1gb_plans"`
+
+	// CloudServerStarter1xcpu1gbPlans The maximum number of cloud server starter 1xCPU 1GB plans allowed. Null means unlimited.
+	CloudServerStarter1xcpu1gbPlans nullable.Nullable[int64] `json:"cloud_server_starter_1xcpu_1gb_plans,omitempty"`
 
 	// Cores The maximum number of CPU cores allowed.
-	Cores *int64 `json:"cores,omitempty"`
+	Cores int64 `json:"cores"`
 
 	// DetachedFloatingIps The maximum number of detached floating IPs allowed.
-	DetachedFloatingIps *int64 `json:"detached_floating_ips,omitempty"`
+	DetachedFloatingIps int64 `json:"detached_floating_ips"`
 
 	// DetachedInterfaces The maximum number of detached network interfaces allowed.
-	DetachedInterfaces *int64 `json:"detached_interfaces,omitempty"`
+	DetachedInterfaces int64 `json:"detached_interfaces"`
 
 	// FileStorages The maximum number of file storage instances allowed.
-	FileStorages *int64 `json:"file_storages,omitempty"`
+	FileStorages int64 `json:"file_storages"`
+
+	// FirewallRules The maximum number of firewall rules allowed. Null means unlimited.
+	FirewallRules nullable.Nullable[int64] `json:"firewall_rules,omitempty"`
 
 	// Gpus The maximum number of GPUs allowed.
-	Gpus *int64 `json:"gpus,omitempty"`
+	Gpus int64 `json:"gpus"`
 
 	// LoadBalancers The maximum number of load balancers allowed.
-	LoadBalancers *int64 `json:"load_balancers,omitempty"`
+	LoadBalancers int64 `json:"load_balancers"`
 
 	// LoadBalancersEssentials The maximum number of essential load balancers allowed.
-	LoadBalancersEssentials *int64 `json:"load_balancers_essentials,omitempty"`
+	LoadBalancersEssentials int64 `json:"load_balancers_essentials"`
 
 	// ManagedContainerRegistries The maximum number of managed container registries allowed.
-	ManagedContainerRegistries *int64 `json:"managed_container_registries,omitempty"`
+	ManagedContainerRegistries int64 `json:"managed_container_registries"`
 
 	// ManagedDatabases The maximum number of managed databases allowed.
-	ManagedDatabases *int64 `json:"managed_databases,omitempty"`
+	ManagedDatabases int64 `json:"managed_databases"`
+
+	// ManagedDatabasesDev The maximum number of development managed databases allowed. Null means unlimited.
+	ManagedDatabasesDev nullable.Nullable[int64] `json:"managed_databases_dev,omitempty"`
 
 	// ManagedKubernetes The maximum number of managed Kubernetes clusters allowed.
-	ManagedKubernetes *int64 `json:"managed_kubernetes,omitempty"`
+	ManagedKubernetes int64 `json:"managed_kubernetes"`
 
 	// ManagedObjectStorages The maximum number of managed object storage instances allowed.
-	ManagedObjectStorages *int64 `json:"managed_object_storages,omitempty"`
+	ManagedObjectStorages int64 `json:"managed_object_storages"`
 
 	// Memory The maximum amount of memory (in MiB) allowed.
-	Memory *int64 `json:"memory,omitempty"`
+	Memory int64 `json:"memory"`
 
 	// NetworkGateways The maximum number of network gateways allowed.
-	NetworkGateways *int64 `json:"network_gateways,omitempty"`
+	NetworkGateways int64 `json:"network_gateways"`
 
 	// NetworkGatewaysEssentials The maximum number of essential network gateways allowed.
-	NetworkGatewaysEssentials *int64 `json:"network_gateways_essentials,omitempty"`
+	NetworkGatewaysEssentials int64 `json:"network_gateways_essentials"`
 
 	// NetworkPeerings The maximum number of network peerings allowed.
-	NetworkPeerings *int64 `json:"network_peerings,omitempty"`
+	NetworkPeerings int64 `json:"network_peerings"`
 
 	// Networks The maximum number of networks allowed.
-	Networks *int64 `json:"networks,omitempty"`
+	Networks int64 `json:"networks"`
 
 	// NtpExcessGib The maximum amount of excess NTP data (in GiB) allowed.
-	NtpExcessGib *int64 `json:"ntp_excess_gib,omitempty"`
+	NtpExcessGib int64 `json:"ntp_excess_gib"`
 
 	// PublicIpv4 The maximum number of public IPv4 addresses allowed.
-	PublicIpv4 *int64 `json:"public_ipv4,omitempty"`
+	PublicIpv4 int64 `json:"public_ipv4"`
 
 	// PublicIpv6 The maximum number of public IPv6 addresses allowed.
-	PublicIpv6 *int64 `json:"public_ipv6,omitempty"`
-	Required   any    `json:"required,omitempty"`
+	PublicIpv6 int64 `json:"public_ipv6"`
 
 	// Routers The maximum number of routers allowed.
-	Routers *int64 `json:"routers,omitempty"`
+	Routers int64 `json:"routers"`
+
+	// ServerGroups The maximum number of server groups allowed. Null means unlimited.
+	ServerGroups nullable.Nullable[int64] `json:"server_groups,omitempty"`
 
 	// StorageHdd The maximum amount of HDD storage (in GiB) allowed.
-	StorageHdd *int64 `json:"storage_hdd,omitempty"`
+	StorageHdd int64 `json:"storage_hdd"`
 
 	// StorageMaxiops The maximum amount of MaxiOPS storage (in GiB) allowed.
-	StorageMaxiops *int64 `json:"storage_maxiops,omitempty"`
+	StorageMaxiops int64 `json:"storage_maxiops"`
 
 	// StorageSsd The maximum amount of SSD storage (in GiB) allowed.
-	StorageSsd *int64 `json:"storage_ssd,omitempty"`
+	StorageSsd int64 `json:"storage_ssd"`
 
 	// StorageStandard The maximum amount of standard storage (in GiB) allowed.
-	StorageStandard *int64 `json:"storage_standard,omitempty"`
+	StorageStandard int64 `json:"storage_standard"`
 
 	// StorageTotal The maximum total amount of storage (in GiB) allowed.
-	StorageTotal *int64 `json:"storage_total,omitempty"`
+	StorageTotal int64 `json:"storage_total"`
 
 	// Tags The maximum number of tags allowed.
-	Tags *int64 `json:"tags,omitempty"`
-	Type any    `json:"type,omitempty"`
+	Tags int64 `json:"tags"`
 }
 
 // AccountResourceNetworkUsage Network usage statistics grouped by resource.
@@ -504,7 +735,7 @@ type AccountZone = string
 
 // Accounts Main account and subaccounts accessible to the authenticated account.
 //
-// Example: {"accounts":{"account":[{"labels":[],"roles":{"role":["technical"]},"type":"mymain","username":"test"},{"labels":[],"roles":{"role":["technical"]},"type":"sub","username":"my_sub_account"},{"labels":[{"key":"to_be_removed","value":"after 2022-31-12"}],"roles":{"role":[]},"type":"sub","username":"my_temp_account"},{"labels":[],"roles":{"role":["billing"]},"type":"sub","username":"my_billing_account"}]}}
+// Example: {"accounts":{"account":[{"labels":[],"roles":{"role":["technical"]},"type":"main","username":"test"},{"labels":[],"roles":{"role":["technical"]},"type":"sub","username":"my_sub_account"},{"labels":[{"key":"to_be_removed","value":"after 2022-31-12"}],"roles":{"role":[]},"type":"sub","username":"my_temp_account"},{"labels":[],"roles":{"role":["billing"]},"type":"sub","username":"my_billing_account"}]}}
 type Accounts struct {
 	Accounts struct {
 		Account []struct {
@@ -583,6 +814,14 @@ type CreateSubaccountRequest struct {
 	} `json:"sub_account"`
 }
 
+// ModifyAccountProfileRequest Account profile fields to update. Omitted fields remain unchanged.
+//
+// Example: {"account":{"allow_api":"yes","email":"user@example.com","first_name":"First","labels":[{"key":"department","value":"it"}],"last_name":"Last"}}
+type ModifyAccountProfileRequest struct {
+	// Account Main account or subaccount profile fields.
+	Account AccountProfile `json:"account"`
+}
+
 // AccountGetMonthlyBillingSummaryMonth defines model for accountGetMonthlyBillingSummaryMonth.
 type AccountGetMonthlyBillingSummaryMonth = string
 
@@ -647,6 +886,9 @@ type GetAccountNetworkUsageFrom = AccountRfc3339Datetime
 // Examples: 2026-07-01T00:00:00Z, 2026-07-31T23:59:59Z
 type GetAccountNetworkUsageTo = AccountRfc3339Datetime
 
+// GetAccountProfileUsername Username for an account.
+type GetAccountProfileUsername = AccountUserName
+
 // GetAccountResourceNetworkUsageAccumulate Usage accumulator hour or day parameter
 type GetAccountResourceNetworkUsageAccumulate = AccountUsageAccumulateParameter
 
@@ -676,6 +918,9 @@ type GetAccountResourceNetworkUsageZone = AccountZone
 // ListAccountsLabel defines model for listAccountsLabel.
 type ListAccountsLabel = string
 
+// ModifyAccountProfileUsername Username for an account.
+type ModifyAccountProfileUsername = AccountUserName
+
 // AccountCreateMSLMASigningLink201 Response schema for Microsoft LMA signing link creation.
 //
 // Example: {"signing_status":{"id":"mslma_1234567890","initiated":"2026-07-29T11:00:00Z","signed_at":"2026-07-29T11:05:00Z","signing_link":"https://example.com/sign/mslma_1234567890","state":"completed"}}
@@ -686,7 +931,7 @@ type AccountCreateMSLMASigningLinkDefault = AccountError
 
 // AccountDetails200 Response schema containing account details.
 //
-// Example: {"account":{"credits":125,"credits_breakdown":{"account_credits":{"debt_credits":0,"max_debt":0,"paid_credits":25},"account_free_credits":{"breakdown":[{"free_credit_type":"other","free_credits":100,"free_credits_expire":"2027-08-11T11:00:41Z"}]},"total_credits":125},"resource_limits":{"cloud_server_dev_1xcpu_1gb_10gb_plans":0,"cloud_server_dev_1xcpu_1gb_plans":0,"cores":64,"detached_floating_ips":50,"detached_interfaces":100,"file_storages":10,"gpus":8,"load_balancers":20,"load_balancers_essentials":20,"managed_databases":5,"managed_kubernetes":5,"managed_object_storages":50,"memory":524288,"network_gateways":20,"network_gateways_essentials":20,"network_peerings":20,"networks":100,"ntp_excess_gib":100,"public_ipv4":64,"public_ipv6":64,"routers":20,"storage_hdd":10240,"storage_maxiops":10240,"storage_ssd":20480,"storage_standard":20480,"storage_total":40960,"tags":200},"username":"apiuser01"}}
+// Example: {"account":{"credits":125,"credits_breakdown":{"account_credits":{"debt_credits":0,"max_debt":0,"paid_credits":25},"account_free_credits":{"breakdown":[{"free_credit_type":"other","free_credits":100,"free_credits_expire":"2027-08-11T11:00:41Z"}]},"total_credits":125},"resource_limits":{"cdns":10,"cloud_server_dev_1xcpu_1gb_10gb_plans":0,"cloud_server_dev_1xcpu_1gb_plans":0,"cloud_server_starter_1xcpu_1gb_plans":0,"cores":64,"detached_floating_ips":50,"detached_interfaces":100,"file_storages":10,"firewall_rules":null,"gpus":8,"load_balancers":20,"load_balancers_essentials":20,"managed_container_registries":5,"managed_databases":5,"managed_databases_dev":5,"managed_kubernetes":5,"managed_object_storages":50,"memory":524288,"network_gateways":20,"network_gateways_essentials":20,"network_peerings":20,"networks":100,"ntp_excess_gib":100,"public_ipv4":64,"public_ipv6":64,"routers":20,"server_groups":20,"storage_hdd":10240,"storage_maxiops":10240,"storage_ssd":20480,"storage_standard":20480,"storage_total":40960,"tags":200},"username":"apiuser01"}}
 type AccountDetails200 = Account
 
 // AccountDetailsDefault A general error response indicating that the request could not be fulfilled due to a technical issue.
@@ -746,6 +991,14 @@ type GetAccountNetworkUsage200 = AccountNetworkUsage
 // GetAccountNetworkUsageDefault A general error response indicating that the request could not be fulfilled due to a technical issue.
 type GetAccountNetworkUsageDefault = AccountError
 
+// GetAccountProfile200 Profile details for a main account or subaccount.
+//
+// Example: {"account":{"allow_api":"yes","allow_gui":"no","currency":"EUR","email":"user@example.com","first_name":"First","labels":[],"language":"en","last_name":"Last","main_account":"my_main_account","roles":{"role":["technical"]},"timezone":"Europe/Helsinki","type":"sub","username":"my_sub_account"}}
+type GetAccountProfile200 = AccountProfileResponse
+
+// GetAccountProfileDefault A general error response indicating that the request could not be fulfilled due to a technical issue.
+type GetAccountProfileDefault = AccountError
+
 // GetAccountResourceNetworkUsage200 Network usage statistics grouped by resource.
 //
 // Example: {"stats":{"stat":[{"resource_id":"00777436-a6f8-43af-9daf-89e8e6833a7a","sent_bytes":10094,"service":"server_public","start_time":"2020-09-07T00:00:00Z","zone":"de-fra1"},{"resource_id":"00777436-a6f8-43af-9daf-89e8e6833a7a","sent_bytes":35174050,"service":"server_public","start_time":"2020-09-08T00:00:00Z","zone":"de-fra1"},{"resource_id":"00777436-a6f8-43af-9daf-89e8e6833a7a","sent_bytes":32790622,"service":"server_public","start_time":"2020-09-09T00:00:00Z","zone":"de-fra1"}]}}
@@ -762,16 +1015,24 @@ type GetAccountResourceUsageDefault = AccountError
 
 // ListAccounts200 Main account and subaccounts accessible to the authenticated account.
 //
-// Example: {"accounts":{"account":[{"labels":[],"roles":{"role":["technical"]},"type":"mymain","username":"test"},{"labels":[],"roles":{"role":["technical"]},"type":"sub","username":"my_sub_account"},{"labels":[{"key":"to_be_removed","value":"after 2022-31-12"}],"roles":{"role":[]},"type":"sub","username":"my_temp_account"},{"labels":[],"roles":{"role":["billing"]},"type":"sub","username":"my_billing_account"}]}}
+// Example: {"accounts":{"account":[{"labels":[],"roles":{"role":["technical"]},"type":"main","username":"test"},{"labels":[],"roles":{"role":["technical"]},"type":"sub","username":"my_sub_account"},{"labels":[{"key":"to_be_removed","value":"after 2022-31-12"}],"roles":{"role":[]},"type":"sub","username":"my_temp_account"},{"labels":[],"roles":{"role":["billing"]},"type":"sub","username":"my_billing_account"}]}}
 type ListAccounts200 = Accounts
 
 // ListAccountsDefault A general error response indicating that the request could not be fulfilled due to a technical issue.
 type ListAccountsDefault = AccountError
 
+// ModifyAccountProfileDefault A general error response indicating that the request could not be fulfilled due to a technical issue.
+type ModifyAccountProfileDefault = AccountError
+
 // CreateSubaccount Request for creating a subaccount.
 //
 // Example: {"sub_account":{"address":"my address","allow_api":"yes","allow_gui":"no","city":"Helsinki","company":"my company name","country":"FIN","currency":"EUR","email":"user@example.com","first_name":"first","ip_filters":{"ip_filter":[]},"labels":[{"key":"department","value":"it"}],"language":"en","last_name":"last","network_access":{"network":[]},"password":"mysecr3tPassword","phone":"+358.31245434","postal_code":"00130","roles":{"role":["technical","billing","aux_billing"]},"server_access":{"server":[]},"state":"","storage_access":{"storage":[]},"tag_access":{"tag":[]},"timezone":"Europe/Helsinki","username":"myusername","vat_number":"my vat number"}}
 type CreateSubaccount = CreateSubaccountRequest
+
+// ModifyAccountProfile Account profile fields to update. Omitted fields remain unchanged.
+//
+// Example: {"account":{"allow_api":"yes","email":"user@example.com","first_name":"First","labels":[{"key":"department","value":"it"}],"last_name":"Last"}}
+type ModifyAccountProfile = ModifyAccountProfileRequest
 
 // GetMonthlyDetailedBillingSummaryParams defines parameters for GetMonthlyDetailedBillingSummary.
 type GetMonthlyDetailedBillingSummaryParams struct {
@@ -838,6 +1099,9 @@ type GetAccountResourceNetworkUsageParams struct {
 	// Accumulate Accumulate the transfer statistics by hour or day.
 	Accumulate *GetAccountResourceNetworkUsageAccumulate `form:"accumulate,omitempty" json:"accumulate,omitempty"`
 }
+
+// ModifyAccountProfileJSONRequestBody defines body for ModifyAccountProfile for application/json ContentType.
+type ModifyAccountProfileJSONRequestBody = ModifyAccountProfileRequest
 
 // CreateSubaccountJSONRequestBody defines body for CreateSubaccount for application/json ContentType.
 type CreateSubaccountJSONRequestBody = CreateSubaccountRequest

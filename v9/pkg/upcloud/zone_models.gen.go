@@ -83,11 +83,11 @@ type ZoneVlans struct {
 
 // Zones Zones schema
 //
-// Example: {"zones":{"zone":[{"description":"Germany, Frankfurt","id":"de-fra1","public":"yes"},{"description":"Finland, Helsinki","id":"fi-hel2","public":"no"}]}}
+// Example: {"zones":{"zone":[{"description":"Germany, Frankfurt","id":"de-fra1","public":"yes","trial_allowed":"yes"},{"description":"Finland, Helsinki","id":"fi-hel2","public":"no","trial_allowed":"no"}]}}
 type Zones struct {
-	// Zones Example: {"zone":[{"description":"Germany, Frankfurt","id":"de-fra1","public":"yes"}]}
+	// Zones Example: {"zone":[{"description":"Germany, Frankfurt","id":"de-fra1","public":"yes","trial_allowed":"yes"}]}
 	Zones struct {
-		// Zone Example: [{"description":"Germany, Frankfurt","id":"de-fra1","public":"yes"}]
+		// Zone Example: [{"description":"Germany, Frankfurt","id":"de-fra1","public":"yes","trial_allowed":"yes"}]
 		Zone []struct {
 			Description string `json:"description"`
 
@@ -100,6 +100,11 @@ type Zones struct {
 			//
 			// Example: yes
 			Public ZoneBooleanYesno `json:"public"`
+
+			// TrialAllowed Boolean value represented as yes/no
+			//
+			// Example: yes
+			TrialAllowed *ZoneBooleanYesno `json:"trial_allowed,omitempty"`
 		} `json:"zone"`
 	} `json:"zones"`
 }
@@ -119,7 +124,7 @@ type ListZoneVLANsDefault = ZoneError
 
 // ListZones200 Zones schema
 //
-// Example: {"zones":{"zone":[{"description":"Germany, Frankfurt","id":"de-fra1","public":"yes"},{"description":"Finland, Helsinki","id":"fi-hel2","public":"no"}]}}
+// Example: {"zones":{"zone":[{"description":"Germany, Frankfurt","id":"de-fra1","public":"yes","trial_allowed":"yes"},{"description":"Finland, Helsinki","id":"fi-hel2","public":"no","trial_allowed":"no"}]}}
 type ListZones200 = Zones
 
 // ListZonesDefault A general error response indicating that the request could not be fulfilled due to a technical issue.

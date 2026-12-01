@@ -4,6 +4,8 @@
 package upcloud
 
 import (
+	"time"
+
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
@@ -186,11 +188,12 @@ func (e KubernetesNodeGroupState) Valid() bool {
 
 // Defines values for KubernetesNodeState.
 const (
-	KubernetesNodeStateFailed      KubernetesNodeState = "failed"
-	KubernetesNodeStatePending     KubernetesNodeState = "pending"
-	KubernetesNodeStateRunning     KubernetesNodeState = "running"
-	KubernetesNodeStateTerminating KubernetesNodeState = "terminating"
-	KubernetesNodeStateUnknown     KubernetesNodeState = "unknown"
+	KubernetesNodeStateFailed         KubernetesNodeState = "failed"
+	KubernetesNodeStatePending        KubernetesNodeState = "pending"
+	KubernetesNodeStatePendingRemoval KubernetesNodeState = "pending-removal"
+	KubernetesNodeStateRunning        KubernetesNodeState = "running"
+	KubernetesNodeStateTerminating    KubernetesNodeState = "terminating"
+	KubernetesNodeStateUnknown        KubernetesNodeState = "unknown"
 )
 
 // Valid indicates whether the value is a known member of the KubernetesNodeState enum.
@@ -199,6 +202,8 @@ func (e KubernetesNodeState) Valid() bool {
 	case KubernetesNodeStateFailed:
 		return true
 	case KubernetesNodeStatePending:
+		return true
+	case KubernetesNodeStatePendingRemoval:
 		return true
 	case KubernetesNodeStateRunning:
 		return true
@@ -605,6 +610,13 @@ type KubernetesNodeGroup struct {
 	// GpuPlan Node group GPU plan properties
 	GpuPlan *KubernetesNodeGroupGPUPlan `json:"gpu_plan,omitempty"`
 
+	// HealthCheck Automatic replacement of unhealthy nodes.
+	// **Replacement Criteria:**
+	// * A node is replaced if it remains in the `NotReady` state (such as a stopped server or unreachable kubelet) for longer than unhealthy_timeout. * The node startup grace period is 10 minutes when health checks are enabled.
+	// **Safety Thresholds:**
+	// * Remediation triggers only when at least 40% of the node group is healthy, preventing cascading node turnover during broader issues. * **Exception:** Small node groups (2 or fewer replicas) bypass this threshold and are always remediated.
+	HealthCheck *KubernetesNodeGroupHealthCheck `json:"health_check,omitempty"`
+
 	// KubeletArgs List of Kubelet arguments
 	KubeletArgs *KubernetesKubeletArgs `json:"kubelet_args,omitempty"`
 
@@ -680,6 +692,13 @@ type KubernetesNodeGroupDetails struct {
 	// GpuPlan Node group GPU plan properties
 	GpuPlan *KubernetesNodeGroupGPUPlan `json:"gpu_plan,omitempty"`
 
+	// HealthCheck Automatic replacement of unhealthy nodes.
+	// **Replacement Criteria:**
+	// * A node is replaced if it remains in the `NotReady` state (such as a stopped server or unreachable kubelet) for longer than unhealthy_timeout. * The node startup grace period is 10 minutes when health checks are enabled.
+	// **Safety Thresholds:**
+	// * Remediation triggers only when at least 40% of the node group is healthy, preventing cascading node turnover during broader issues. * **Exception:** Small node groups (2 or fewer replicas) bypass this threshold and are always remediated.
+	HealthCheck *KubernetesNodeGroupHealthCheck `json:"health_check,omitempty"`
+
 	// KubeletArgs List of Kubelet arguments
 	KubeletArgs *KubernetesKubeletArgs `json:"kubelet_args,omitempty"`
 
@@ -726,10 +745,30 @@ type KubernetesNodeGroupGPUPlan struct {
 	StorageTier *KubernetesStorageTier `json:"storage_tier,omitempty"`
 }
 
+// KubernetesNodeGroupHealthCheck Automatic replacement of unhealthy nodes.
+// **Replacement Criteria:**
+// * A node is replaced if it remains in the `NotReady` state (such as a stopped server or unreachable kubelet) for longer than unhealthy_timeout. * The node startup grace period is 10 minutes when health checks are enabled.
+// **Safety Thresholds:**
+// * Remediation triggers only when at least 40% of the node group is healthy, preventing cascading node turnover during broader issues. * **Exception:** Small node groups (2 or fewer replicas) bypass this threshold and are always remediated.
+type KubernetesNodeGroupHealthCheck struct {
+	// Enabled Enable automatic replacement of unhealthy nodes
+	Enabled bool `json:"enabled"`
+
+	// UnhealthyTimeout Seconds a node may be NotReady before it is replaced. Note that this doesn't affect node startup timeout
+	UnhealthyTimeout *int32 `json:"unhealthy_timeout,omitempty"`
+}
+
 // KubernetesNodeGroupPatch defines model for kubernetesNodeGroupPatch.
 type KubernetesNodeGroupPatch struct {
 	// Count Amount of nodes in a node group
-	Count KubernetesCount `json:"count"`
+	Count *KubernetesCount `json:"count,omitempty"`
+
+	// HealthCheck Automatic replacement of unhealthy nodes.
+	// **Replacement Criteria:**
+	// * A node is replaced if it remains in the `NotReady` state (such as a stopped server or unreachable kubelet) for longer than unhealthy_timeout. * The node startup grace period is 10 minutes when health checks are enabled.
+	// **Safety Thresholds:**
+	// * Remediation triggers only when at least 40% of the node group is healthy, preventing cascading node turnover during broader issues. * **Exception:** Small node groups (2 or fewer replicas) bypass this threshold and are always remediated.
+	HealthCheck *KubernetesNodeGroupHealthCheck `json:"health_check,omitempty"`
 }
 
 // KubernetesNodeGroupPlan Node group plan
@@ -851,6 +890,9 @@ type KubernetesValue = string
 
 // KubernetesVersion Kubernetes version
 type KubernetesVersion struct {
+	// DeprecatedAt Time (UTC) after which new clusters can no longer be created with this version. Omitted if the version is not scheduled for deprecation.
+	DeprecatedAt *time.Time `json:"deprecated_at,omitempty"`
+
 	// Id Kubernetes version identifier
 	Id KubernetesClusterVersion `json:"id"`
 

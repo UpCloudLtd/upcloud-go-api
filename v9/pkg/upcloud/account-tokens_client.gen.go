@@ -477,8 +477,6 @@ type CreateTokenResp struct {
 	ApplicationproblemJSON401 *AccountTokensCreateToken401
 	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationproblemJSON403 *AccountTokensCreateToken403
-	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
-	ApplicationproblemJSON409 *AccountTokensCreateToken409
 	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationproblemJSONDefault *AccountTokensCreateTokenDefault
 }
@@ -501,11 +499,6 @@ func (r CreateTokenResp) GetApplicationproblemJSON401() *AccountTokensCreateToke
 // GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
 func (r CreateTokenResp) GetApplicationproblemJSON403() *AccountTokensCreateToken403 {
 	return r.ApplicationproblemJSON403
-}
-
-// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
-func (r CreateTokenResp) GetApplicationproblemJSON409() *AccountTokensCreateToken409 {
-	return r.ApplicationproblemJSON409
 }
 
 // GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
@@ -821,13 +814,6 @@ func ParseCreateTokenResp(rsp *http.Response) (*CreateTokenResp, error) {
 			return nil, err
 		}
 		response.ApplicationproblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
-		var dest AccountTokensCreateToken409
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest AccountTokensCreateTokenDefault

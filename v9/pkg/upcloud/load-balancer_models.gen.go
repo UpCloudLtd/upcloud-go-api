@@ -1303,7 +1303,7 @@ type LoadBalancerBackend struct {
 
 	// Properties Properties of a backend configuration.
 	//
-	// Example: {"backend_id":401,"health_check_expected_status":200,"health_check_fall":3,"health_check_interval":10,"health_check_on_down":"shutdown-sessions","health_check_rise":2,"health_check_tls_verify":true,"health_check_type":"http","health_check_url":"/status","http2_enabled":true,"outbound_proxy_protocol":"v2","sticky_session_cookie_attributes":"SameSite=Strict; Secure; HttpOnly","sticky_session_cookie_name":"SESSIONID","timeout_server":30000,"timeout_tunnel":30000,"tls_enabled":true,"tls_use_system_ca":true,"tls_verify":false}
+	// Example: {"backend_id":401,"health_check_expected_status":200,"health_check_fall":3,"health_check_interval":10,"health_check_on_down":"shutdown-sessions","health_check_rise":2,"health_check_tls_verify":true,"health_check_type":"http","health_check_url":"/status","http2_enabled":true,"outbound_proxy_protocol":"v2","redispatch":true,"retries":3,"sticky_session_cookie_attributes":"SameSite=Strict; Secure; HttpOnly","sticky_session_cookie_name":"SESSIONID","timeout_connect":5,"timeout_queue":30,"timeout_server":30000,"timeout_tunnel":30000,"tls_enabled":true,"tls_use_system_ca":true,"tls_verify":false}
 	Properties LoadBalancerBackendPropertiesResponse `json:"properties"`
 
 	// Resolver Optional outbound DNS resolver reference used by this backend. Null when not set.
@@ -1711,11 +1711,23 @@ type LoadBalancerBackendPropertiesCreate struct {
 	// OutboundProxyProtocol Empty string means disabled
 	OutboundProxyProtocol nullable.Nullable[LoadBalancerProxyProtocolVersionOrDisabled] `json:"outbound_proxy_protocol,omitempty"`
 
+	// Redispatch Allow the last retry to be sent to a different member instead of the same one
+	Redispatch *bool `json:"redispatch,omitempty"`
+
+	// Retries Number of retries after a failed connection to a member. Minimum 1, default 3
+	Retries *int32 `json:"retries,omitempty"`
+
 	// StickySessionCookieAttributes Controls additional cookie attributes appended to sticky session cookies. Supports combinations of: SameSite=Strict|Lax|None, Secure, HttpOnly, Partitioned (semicolon-separated). Note: SameSite=None and Partitioned require Secure.
 	StickySessionCookieAttributes nullable.Nullable[string] `json:"sticky_session_cookie_attributes,omitempty"`
 
 	// StickySessionCookieName Sets sticky session cookie name. Empty string disables sticky session.
 	StickySessionCookieName nullable.Nullable[string] `json:"sticky_session_cookie_name,omitempty"`
+
+	// TimeoutConnect Timeout in seconds for establishing a connection to a member. Default 5
+	TimeoutConnect *int32 `json:"timeout_connect,omitempty"`
+
+	// TimeoutQueue Maximum time in seconds a request waits in the queue for a free member connection slot (see member max_sessions) before the load balancer returns 503. Default 5
+	TimeoutQueue *int32 `json:"timeout_queue,omitempty"`
 
 	// TimeoutServer Server timeout
 	TimeoutServer *int32 `json:"timeout_server,omitempty"`
@@ -1735,7 +1747,7 @@ type LoadBalancerBackendPropertiesCreate struct {
 
 // LoadBalancerBackendPropertiesResponse Properties of a backend configuration.
 //
-// Example: {"backend_id":401,"health_check_expected_status":200,"health_check_fall":3,"health_check_interval":10,"health_check_on_down":"shutdown-sessions","health_check_rise":2,"health_check_tls_verify":true,"health_check_type":"http","health_check_url":"/status","http2_enabled":true,"outbound_proxy_protocol":"v2","sticky_session_cookie_attributes":"SameSite=Strict; Secure; HttpOnly","sticky_session_cookie_name":"SESSIONID","timeout_server":30000,"timeout_tunnel":30000,"tls_enabled":true,"tls_use_system_ca":true,"tls_verify":false}
+// Example: {"backend_id":401,"health_check_expected_status":200,"health_check_fall":3,"health_check_interval":10,"health_check_on_down":"shutdown-sessions","health_check_rise":2,"health_check_tls_verify":true,"health_check_type":"http","health_check_url":"/status","http2_enabled":true,"outbound_proxy_protocol":"v2","redispatch":true,"retries":3,"sticky_session_cookie_attributes":"SameSite=Strict; Secure; HttpOnly","sticky_session_cookie_name":"SESSIONID","timeout_connect":5,"timeout_queue":30,"timeout_server":30000,"timeout_tunnel":30000,"tls_enabled":true,"tls_use_system_ca":true,"tls_verify":false}
 type LoadBalancerBackendPropertiesResponse struct {
 	// BackendId Identifier of the backend.
 	//
@@ -1790,6 +1802,16 @@ type LoadBalancerBackendPropertiesResponse struct {
 	// OutboundProxyProtocol Empty string means disabled
 	OutboundProxyProtocol nullable.Nullable[LoadBalancerProxyProtocolVersionOrDisabled] `json:"outbound_proxy_protocol,omitempty"`
 
+	// Redispatch Whether the last retry may go to a different member.
+	//
+	// Example: true
+	Redispatch bool `json:"redispatch"`
+
+	// Retries Number of retries.
+	//
+	// Example: 3
+	Retries int32 `json:"retries"`
+
 	// StickySessionCookieAttributes Additional cookie attributes appended to sticky session cookies. Supports combinations of: SameSite=Strict|Lax|None, Secure, HttpOnly, Partitioned (semicolon-separated).
 	//
 	// Example: SameSite=Strict; Secure; HttpOnly
@@ -1799,6 +1821,16 @@ type LoadBalancerBackendPropertiesResponse struct {
 	//
 	// Example: SESSIONID
 	StickySessionCookieName nullable.Nullable[string] `json:"sticky_session_cookie_name,omitempty"`
+
+	// TimeoutConnect Connect timeout in seconds.
+	//
+	// Example: 5
+	TimeoutConnect int32 `json:"timeout_connect"`
+
+	// TimeoutQueue Queue timeout in seconds.
+	//
+	// Example: 30
+	TimeoutQueue int32 `json:"timeout_queue"`
 
 	// TimeoutServer Server timeout in milliseconds.
 	//

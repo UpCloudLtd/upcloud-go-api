@@ -17,310 +17,310 @@ import (
 // The interface specification for the client above.
 type FileStorageClientInterface interface {
 
-	// ListFileStorages List services
+	// ListFileStorages List File Storage services
 	//
-	// Returns a list of File Storage services.
+	// Returns File Storage services in the customer account. Results can be paginated, sorted by creation time, and filtered by one or more labels. When multiple `label` parameters are supplied, a service must match every filter.
 	//
 	// Corresponds with GET /1.3/file-storage (the `ListFileStorages` operationId).
 	ListFileStorages(ctx context.Context, params *ListFileStoragesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateFileStorageWithBody Create service
+	// CreateFileStorageWithBody Create a File Storage service
 	//
-	// Creates a new File Storage service.
+	// Creates a File Storage service that exposes shares over NFS. The service name must be unique within the customer account. Creation is asynchronous: the returned service initially has the pending operational state while its resources are provisioned.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /1.3/file-storage (the `CreateFileStorage` operationId).
 	CreateFileStorageWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateFileStorage Create service
+	// CreateFileStorage Create a File Storage service
 	//
-	// Creates a new File Storage service.
+	// Creates a File Storage service that exposes shares over NFS. The service name must be unique within the customer account. Creation is asynchronous: the returned service initially has the pending operational state while its resources are provisioned.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /1.3/file-storage (the `CreateFileStorage` operationId).
 	CreateFileStorage(ctx context.Context, body CreateFileStorageJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DeleteFileStorage Delete service
+	// DeleteFileStorage Delete a File Storage service
 	//
-	// Deletes existing File Storage service by given {service_uuid}.
+	// Schedules the File Storage service identified by `{service-uuid}` for asynchronous deletion. The service enters its deletion lifecycle after this request and its storage resources are subsequently torn down.
 	//
 	// Corresponds with DELETE /1.3/file-storage/{service-uuid} (the `DeleteFileStorage` operationId).
 	DeleteFileStorage(ctx context.Context, serviceUuid DeleteFileStorageServiceUuid, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetFileStorage Get service details
+	// GetFileStorage Get File Storage service details
 	//
-	// Returns managed File Storage details by given {service_uuid}.
+	// Returns the desired configuration, lifecycle state, and latest available capacity metrics for the File Storage service identified by `{service-uuid}`.
 	//
 	// Corresponds with GET /1.3/file-storage/{service-uuid} (the `GetFileStorage` operationId).
 	GetFileStorage(ctx context.Context, serviceUuid GetFileStorageServiceUuid, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ModifyFileStorageWithBody Modify service
+	// ModifyFileStorageWithBody Modify File Storage service configuration
 	//
-	// Modifies existing File Storage service by given {service_uuid}.
+	// Partially modifies the mutable configuration of the File Storage service identified by `{service-uuid}` using JSON Merge Patch semantics. Omitted fields remain unchanged. A supplied `networks` or `labels` array replaces the complete collection; an empty array or `null` clears that collection. The service size can be increased but not reduced. The service zone, encryption setting, and shares cannot be modified by this operation.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /1.3/file-storage/{service-uuid} (the `ModifyFileStorage` operationId).
 	ModifyFileStorageWithBody(ctx context.Context, serviceUuid ModifyFileStorageServiceUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ModifyFileStorage Modify service
+	// ModifyFileStorage Modify File Storage service configuration
 	//
-	// Modifies existing File Storage service by given {service_uuid}.
+	// Partially modifies the mutable configuration of the File Storage service identified by `{service-uuid}` using JSON Merge Patch semantics. Omitted fields remain unchanged. A supplied `networks` or `labels` array replaces the complete collection; an empty array or `null` clears that collection. The service size can be increased but not reduced. The service zone, encryption setting, and shares cannot be modified by this operation.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /1.3/file-storage/{service-uuid} (the `ModifyFileStorage` operationId).
 	ModifyFileStorage(ctx context.Context, serviceUuid ModifyFileStorageServiceUuid, body ModifyFileStorageJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ReplaceFileStorageWithBody Replace service
+	// ReplaceFileStorageWithBody Replace File Storage service configuration
 	//
-	// Replaces existing File Storage service by given {service_uuid}.
+	// Replaces the mutable configuration of the File Storage service identified by `{service-uuid}`. `name`, `configured_status`, and `size_gib` are required. The `networks` and `labels` collections are replaced in full; omitting either collection clears it. The service size can be increased but not reduced. The service zone, encryption setting, and shares are not changed by this operation.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /1.3/file-storage/{service-uuid} (the `ReplaceFileStorage` operationId).
 	ReplaceFileStorageWithBody(ctx context.Context, serviceUuid ReplaceFileStorageServiceUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ReplaceFileStorage Replace service
+	// ReplaceFileStorage Replace File Storage service configuration
 	//
-	// Replaces existing File Storage service by given {service_uuid}.
+	// Replaces the mutable configuration of the File Storage service identified by `{service-uuid}`. `name`, `configured_status`, and `size_gib` are required. The `networks` and `labels` collections are replaced in full; omitting either collection clears it. The service size can be increased but not reduced. The service zone, encryption setting, and shares are not changed by this operation.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /1.3/file-storage/{service-uuid} (the `ReplaceFileStorage` operationId).
 	ReplaceFileStorage(ctx context.Context, serviceUuid ReplaceFileStorageServiceUuid, body ReplaceFileStorageJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetFileStorageCurrentState Get service current state
+	// GetFileStorageCurrentState Get the applied File Storage service state
 	//
-	// Returns the current state of the File Storage service by given {service_uuid}.
+	// Returns the latest successfully reported state of the File Storage service identified by `{service-uuid}` after configuration has been applied to the primary storage instance. Newly requested changes can appear in the regular service response before they appear here. A service without an applied-state snapshot returns `404`; this normally occurs before it has reached the `running` operational state.
 	//
 	// Corresponds with GET /1.3/file-storage/{service-uuid}/current-state (the `GetFileStorageCurrentState` operationId).
 	GetFileStorageCurrentState(ctx context.Context, serviceUuid GetFileStorageCurrentStateServiceUuid, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListFileStorageLabels List labels
+	// ListFileStorageLabels List service labels
 	//
-	// Returns a list of available service labels by given {service_uuid}.
+	// Returns the labels attached to the File Storage service identified by `{service-uuid}`. An empty service label collection is returned as an empty array.
 	//
 	// Corresponds with GET /1.3/file-storage/{service-uuid}/labels (the `ListFileStorageLabels` operationId).
 	ListFileStorageLabels(ctx context.Context, serviceUuid ListFileStorageLabelsServiceUuid, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateFileStorageLabelWithBody Create label
+	// CreateFileStorageLabelWithBody Create a service label
 	//
-	// Creates a new label by given {service_uuid}. Labels are used for service filtering.
+	// Creates a label on the File Storage service identified by `{service-uuid}`. A service can have at most 255 labels, and each key must be unique within the service regardless of case. Labels can filter the service list by key existence or an exact key-value match; repeated filters must all match.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /1.3/file-storage/{service-uuid}/labels (the `CreateFileStorageLabel` operationId).
 	CreateFileStorageLabelWithBody(ctx context.Context, serviceUuid CreateFileStorageLabelServiceUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateFileStorageLabel Create label
+	// CreateFileStorageLabel Create a service label
 	//
-	// Creates a new label by given {service_uuid}. Labels are used for service filtering.
+	// Creates a label on the File Storage service identified by `{service-uuid}`. A service can have at most 255 labels, and each key must be unique within the service regardless of case. Labels can filter the service list by key existence or an exact key-value match; repeated filters must all match.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /1.3/file-storage/{service-uuid}/labels (the `CreateFileStorageLabel` operationId).
 	CreateFileStorageLabel(ctx context.Context, serviceUuid CreateFileStorageLabelServiceUuid, body CreateFileStorageLabelJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DeleteFileStorageLabel Delete label
+	// DeleteFileStorageLabel Delete a service label
 	//
-	// Deletes existing label by given {service_uuid} and {key}.
+	// Removes the label identified by `{label-key}` from the File Storage service identified by `{service-uuid}`. Future service-list label filters no longer match the removed key or key-value pair. Label-key lookup is case-insensitive.
 	//
 	// Corresponds with DELETE /1.3/file-storage/{service-uuid}/labels/{label-key} (the `DeleteFileStorageLabel` operationId).
 	DeleteFileStorageLabel(ctx context.Context, serviceUuid DeleteFileStorageLabelServiceUuid, labelKey DeleteFileStorageLabelLabelKey, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetFileStorageLabel Get label details
+	// GetFileStorageLabel Get a service label
 	//
-	// Returns label details by given {service_uuid} and {key}.
+	// Returns the label identified by `{label-key}` from the File Storage service identified by `{service-uuid}`. Label keys are unique within a service and lookup is case-insensitive; the response contains the stored key casing.
 	//
 	// Corresponds with GET /1.3/file-storage/{service-uuid}/labels/{label-key} (the `GetFileStorageLabel` operationId).
 	GetFileStorageLabel(ctx context.Context, serviceUuid GetFileStorageLabelServiceUuid, labelKey GetFileStorageLabelLabelKey, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ModifyFileStorageLabelWithBody Modify label
+	// ModifyFileStorageLabelWithBody Modify a service label
 	//
-	// Modifies existing label by given {service_uuid} and {key}.
+	// Modifies the label identified by `{label-key}` on the File Storage service identified by `{service-uuid}`. Supply both `key` and `value`: the current implementation replaces an omitted field with an empty string rather than preserving it. Supplying `value` as `null` also stores an empty string and does not delete the label. The resulting key must remain unique within the service regardless of case.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /1.3/file-storage/{service-uuid}/labels/{label-key} (the `ModifyFileStorageLabel` operationId).
 	ModifyFileStorageLabelWithBody(ctx context.Context, serviceUuid ModifyFileStorageLabelServiceUuid, labelKey ModifyFileStorageLabelLabelKey, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ModifyFileStorageLabel Modify label
+	// ModifyFileStorageLabel Modify a service label
 	//
-	// Modifies existing label by given {service_uuid} and {key}.
+	// Modifies the label identified by `{label-key}` on the File Storage service identified by `{service-uuid}`. Supply both `key` and `value`: the current implementation replaces an omitted field with an empty string rather than preserving it. Supplying `value` as `null` also stores an empty string and does not delete the label. The resulting key must remain unique within the service regardless of case.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /1.3/file-storage/{service-uuid}/labels/{label-key} (the `ModifyFileStorageLabel` operationId).
 	ModifyFileStorageLabel(ctx context.Context, serviceUuid ModifyFileStorageLabelServiceUuid, labelKey ModifyFileStorageLabelLabelKey, body ModifyFileStorageLabelJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListFileStorageNetworks List networks
+	// ListFileStorageNetworks List attached networks
 	//
-	// Returns a list of available service networks by given {service_uuid}.
+	// Returns the private networks attached to the File Storage service identified by `{service-uuid}`. The list contains at most one attachment.
 	//
 	// Corresponds with GET /1.3/file-storage/{service-uuid}/networks (the `ListFileStorageNetworks` operationId).
 	ListFileStorageNetworks(ctx context.Context, serviceUuid ListFileStorageNetworksServiceUuid, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateFileStorageNetworkWithBody Create network
+	// CreateFileStorageNetworkWithBody Attach a private network
 	//
-	// Creates a new service network by given {service_uuid}.
+	// Attaches a private network to the File Storage service identified by `{service-uuid}`. A service can have at most one attached network. The network must be accessible to the customer and in the same zone as the service, and its attachment name must be unique within the service. Only IPv4 is supported. When `ip_address` is omitted, a free address is allocated from the private network's IPv4 pool.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /1.3/file-storage/{service-uuid}/networks (the `CreateFileStorageNetwork` operationId).
 	CreateFileStorageNetworkWithBody(ctx context.Context, serviceUuid CreateFileStorageNetworkServiceUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateFileStorageNetwork Create network
+	// CreateFileStorageNetwork Attach a private network
 	//
-	// Creates a new service network by given {service_uuid}.
+	// Attaches a private network to the File Storage service identified by `{service-uuid}`. A service can have at most one attached network. The network must be accessible to the customer and in the same zone as the service, and its attachment name must be unique within the service. Only IPv4 is supported. When `ip_address` is omitted, a free address is allocated from the private network's IPv4 pool.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /1.3/file-storage/{service-uuid}/networks (the `CreateFileStorageNetwork` operationId).
 	CreateFileStorageNetwork(ctx context.Context, serviceUuid CreateFileStorageNetworkServiceUuid, body CreateFileStorageNetworkJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DeleteFileStorageNetwork Delete network
+	// DeleteFileStorageNetwork Detach a private network
 	//
-	// Deletes existing network by given {service_uuid} and {network_name}.
+	// Detaches the private network attachment named `{network-name}` from the File Storage service identified by `{service-uuid}`. This removes the service's network interface during reconciliation but does not delete the underlying private network.
 	//
 	// Corresponds with DELETE /1.3/file-storage/{service-uuid}/networks/{network-name} (the `DeleteFileStorageNetwork` operationId).
 	DeleteFileStorageNetwork(ctx context.Context, serviceUuid DeleteFileStorageNetworkServiceUuid, networkName DeleteFileStorageNetworkNetworkName, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetFileStorageNetwork Get network details
+	// GetFileStorageNetwork Get an attached network
 	//
-	// Returns service network details by given {service_uuid} and {network_name}.
+	// Returns the private network attachment named `{network-name}` from the File Storage service identified by `{service-uuid}`. Network attachment names are scoped to a service.
 	//
 	// Corresponds with GET /1.3/file-storage/{service-uuid}/networks/{network-name} (the `GetFileStorageNetwork` operationId).
 	GetFileStorageNetwork(ctx context.Context, serviceUuid GetFileStorageNetworkServiceUuid, networkName GetFileStorageNetworkNetworkName, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ModifyFileStorageNetworkWithBody Modify network
+	// ModifyFileStorageNetworkWithBody Modify an attached network
 	//
-	// Modifies existing service network by given {service_uuid} and {network_name}.
+	// Partially modifies the private network attachment named `{network-name}` on the File Storage service identified by `{service-uuid}`. Omitted fields remain unchanged, including `ip_address`; `null` is not accepted. When selecting a different private network, supply an address from that network. The attachment name must remain unique within the service, the selected private network must be accessible and in the service zone, and only IPv4 is supported.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /1.3/file-storage/{service-uuid}/networks/{network-name} (the `ModifyFileStorageNetwork` operationId).
 	ModifyFileStorageNetworkWithBody(ctx context.Context, serviceUuid ModifyFileStorageNetworkServiceUuid, networkName ModifyFileStorageNetworkNetworkName, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ModifyFileStorageNetwork Modify network
+	// ModifyFileStorageNetwork Modify an attached network
 	//
-	// Modifies existing service network by given {service_uuid} and {network_name}.
+	// Partially modifies the private network attachment named `{network-name}` on the File Storage service identified by `{service-uuid}`. Omitted fields remain unchanged, including `ip_address`; `null` is not accepted. When selecting a different private network, supply an address from that network. The attachment name must remain unique within the service, the selected private network must be accessible and in the service zone, and only IPv4 is supported.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /1.3/file-storage/{service-uuid}/networks/{network-name} (the `ModifyFileStorageNetwork` operationId).
 	ModifyFileStorageNetwork(ctx context.Context, serviceUuid ModifyFileStorageNetworkServiceUuid, networkName ModifyFileStorageNetworkNetworkName, body ModifyFileStorageNetworkJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListFileStorageShares List shares
+	// ListFileStorageShares List NFS shares
 	//
-	// Returns a list of available service shares by given {service_uuid}.
+	// Returns the shares on the File Storage service identified by `{service-uuid}`, ordered by path. A share undergoing asynchronous deletion remains in the list with `deleting` set to `true` until its backing directory and stored configuration have been removed.
 	//
 	// Corresponds with GET /1.3/file-storage/{service-uuid}/shares (the `ListFileStorageShares` operationId).
 	ListFileStorageShares(ctx context.Context, serviceUuid ListFileStorageSharesServiceUuid, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateFileStorageShareWithBody Create share
+	// CreateFileStorageShareWithBody Create an NFS share
 	//
-	// Creates a new service share by given {service_uuid}.
+	// Creates an NFS share on the File Storage service identified by `{service-uuid}`. The share name and immutable absolute path must each be unique within the service, which can have at most 50 active shares. The system creates the backing directory. An empty `acl` array leaves the share without direct export access, although a nested share may remain visible through a parent export. When multiple parent or child rules match a client, the most permissive permission determines effective access.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /1.3/file-storage/{service-uuid}/shares (the `CreateFileStorageShare` operationId).
 	CreateFileStorageShareWithBody(ctx context.Context, serviceUuid CreateFileStorageShareServiceUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateFileStorageShare Create share
+	// CreateFileStorageShare Create an NFS share
 	//
-	// Creates a new service share by given {service_uuid}.
+	// Creates an NFS share on the File Storage service identified by `{service-uuid}`. The share name and immutable absolute path must each be unique within the service, which can have at most 50 active shares. The system creates the backing directory. An empty `acl` array leaves the share without direct export access, although a nested share may remain visible through a parent export. When multiple parent or child rules match a client, the most permissive permission determines effective access.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /1.3/file-storage/{service-uuid}/shares (the `CreateFileStorageShare` operationId).
 	CreateFileStorageShare(ctx context.Context, serviceUuid CreateFileStorageShareServiceUuid, body CreateFileStorageShareJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DeleteFileStorageShare Delete share
+	// DeleteFileStorageShare Delete an NFS share
 	//
-	// Deletes existing share by given {service_uuid} and {share_name}.
+	// Permanently deletes the share named `{share-name}` from the File Storage service identified by `{service-uuid}`, including its backing directory and all content below that path. Deletion is asynchronous: the share remains visible with `deleting` set to `true` until cleanup finishes. A share cannot be accepted for deletion while it contains another active share; delete nested shares first.
 	//
 	// Corresponds with DELETE /1.3/file-storage/{service-uuid}/shares/{share-name} (the `DeleteFileStorageShare` operationId).
 	DeleteFileStorageShare(ctx context.Context, serviceUuid DeleteFileStorageShareServiceUuid, shareName DeleteFileStorageShareShareName, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetFileStorageShare Get share details
+	// GetFileStorageShare Get an NFS share
 	//
-	// Returns service share details by given {service_uuid} and {share_name}.
+	// Returns the share named `{share-name}` from the File Storage service identified by `{service-uuid}`. Share names are unique within a service. A share undergoing asynchronous deletion remains addressable with `deleting` set to `true` until cleanup finishes.
 	//
 	// Corresponds with GET /1.3/file-storage/{service-uuid}/shares/{share-name} (the `GetFileStorageShare` operationId).
 	GetFileStorageShare(ctx context.Context, serviceUuid GetFileStorageShareServiceUuid, shareName GetFileStorageShareShareName, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ModifyFileStorageShareWithBody Modify share
+	// ModifyFileStorageShareWithBody Modify an NFS share
 	//
-	// Modifies existing service share by given {service_uuid} and {share_name}.
+	// Partially modifies the share named `{share-name}` on the File Storage service identified by `{service-uuid}`. Omitted fields remain unchanged and `null` is not accepted. A supplied `acl` array replaces the complete access-control collection; an empty array removes direct export access. The share path is immutable and cannot be supplied. A renamed share must remain unique within the service.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /1.3/file-storage/{service-uuid}/shares/{share-name} (the `ModifyFileStorageShare` operationId).
 	ModifyFileStorageShareWithBody(ctx context.Context, serviceUuid ModifyFileStorageShareServiceUuid, shareName ModifyFileStorageShareShareName, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ModifyFileStorageShare Modify share
+	// ModifyFileStorageShare Modify an NFS share
 	//
-	// Modifies existing service share by given {service_uuid} and {share_name}.
+	// Partially modifies the share named `{share-name}` on the File Storage service identified by `{service-uuid}`. Omitted fields remain unchanged and `null` is not accepted. A supplied `acl` array replaces the complete access-control collection; an empty array removes direct export access. The share path is immutable and cannot be supplied. A renamed share must remain unique within the service.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /1.3/file-storage/{service-uuid}/shares/{share-name} (the `ModifyFileStorageShare` operationId).
 	ModifyFileStorageShare(ctx context.Context, serviceUuid ModifyFileStorageShareServiceUuid, shareName ModifyFileStorageShareShareName, body ModifyFileStorageShareJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListFileStorageAcls List ACLs
+	// ListFileStorageAcls List share ACL entries
 	//
-	// Returns a list of available ACLs by given {service_uuid} and {share_name}.
+	// Returns the access-control entries for the NFS export of share `{share-name}` on the File Storage service identified by `{service-uuid}`, ordered by target.
 	//
 	// Corresponds with GET /1.3/file-storage/{service-uuid}/shares/{share-name}/acl (the `ListFileStorageAcls` operationId).
 	ListFileStorageAcls(ctx context.Context, serviceUuid ListFileStorageAclsServiceUuid, shareName ListFileStorageAclsShareName, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateFileStorageAclWithBody Create ACL
+	// CreateFileStorageAclWithBody Create a share ACL entry
 	//
-	// Creates a new share ACL by given {service_uuid} and {share_name}.
+	// Creates an access-control entry for the NFS export of share `{share-name}` on the File Storage service identified by `{service-uuid}`. The entry name and target must each be unique within the share. A target is an IP address, CIDR network prefix, or `*`; `ro` grants read-only access and `rw` grants read-write access. For nested shares, matching parent and child rules combine and the most permissive permission determines effective access.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /1.3/file-storage/{service-uuid}/shares/{share-name}/acl (the `CreateFileStorageAcl` operationId).
 	CreateFileStorageAclWithBody(ctx context.Context, serviceUuid CreateFileStorageAclServiceUuid, shareName CreateFileStorageAclShareName, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateFileStorageAcl Create ACL
+	// CreateFileStorageAcl Create a share ACL entry
 	//
-	// Creates a new share ACL by given {service_uuid} and {share_name}.
+	// Creates an access-control entry for the NFS export of share `{share-name}` on the File Storage service identified by `{service-uuid}`. The entry name and target must each be unique within the share. A target is an IP address, CIDR network prefix, or `*`; `ro` grants read-only access and `rw` grants read-write access. For nested shares, matching parent and child rules combine and the most permissive permission determines effective access.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /1.3/file-storage/{service-uuid}/shares/{share-name}/acl (the `CreateFileStorageAcl` operationId).
 	CreateFileStorageAcl(ctx context.Context, serviceUuid CreateFileStorageAclServiceUuid, shareName CreateFileStorageAclShareName, body CreateFileStorageAclJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DeleteFileStorageAcl Delete ACL
+	// DeleteFileStorageAcl Delete a share ACL entry
 	//
-	// Deletes existing ACL by given {service_uuid}, {share_name} and {acl_name}.
+	// Removes the access-control entry named `{acl-name}` from share `{share-name}` on the File Storage service identified by `{service-uuid}`. Removing the final entry leaves the share without direct NFS export access, although a nested share may remain visible through a parent export.
 	//
 	// Corresponds with DELETE /1.3/file-storage/{service-uuid}/shares/{share-name}/acl/{acl-name} (the `DeleteFileStorageAcl` operationId).
 	DeleteFileStorageAcl(ctx context.Context, serviceUuid DeleteFileStorageAclServiceUuid, shareName DeleteFileStorageAclShareName, aclName DeleteFileStorageAclAclName, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetFileStorageAcl Get ACL details
+	// GetFileStorageAcl Get a share ACL entry
 	//
-	// Returns ACL details by given {service_uuid}, {share_name} and {acl_name}.
+	// Returns the access-control entry named `{acl-name}` from share `{share-name}` on the File Storage service identified by `{service-uuid}`. ACL entry names are unique within a share.
 	//
 	// Corresponds with GET /1.3/file-storage/{service-uuid}/shares/{share-name}/acl/{acl-name} (the `GetFileStorageAcl` operationId).
 	GetFileStorageAcl(ctx context.Context, serviceUuid GetFileStorageAclServiceUuid, shareName GetFileStorageAclShareName, aclName GetFileStorageAclAclName, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ModifyFileStorageAclWithBody Modify ACL
+	// ModifyFileStorageAclWithBody Modify a share ACL entry
 	//
-	// Modifies existing ACL by given {service_uuid}, {share_name} and {acl_name}.
+	// Partially modifies the access-control entry named `{acl-name}` on share `{share-name}` of the File Storage service identified by `{service-uuid}`. Omitted fields remain unchanged and `null` is not accepted. The resulting name and target must each remain unique within the share. A target is an IP address, CIDR network prefix, or `*`; permission is `ro` for read-only or `rw` for read-write access.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /1.3/file-storage/{service-uuid}/shares/{share-name}/acl/{acl-name} (the `ModifyFileStorageAcl` operationId).
 	ModifyFileStorageAclWithBody(ctx context.Context, serviceUuid ModifyFileStorageAclServiceUuid, shareName ModifyFileStorageAclShareName, aclName ModifyFileStorageAclAclName, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ModifyFileStorageAcl Modify ACL
+	// ModifyFileStorageAcl Modify a share ACL entry
 	//
-	// Modifies existing ACL by given {service_uuid}, {share_name} and {acl_name}.
+	// Partially modifies the access-control entry named `{acl-name}` on share `{share-name}` of the File Storage service identified by `{service-uuid}`. Omitted fields remain unchanged and `null` is not accepted. The resulting name and target must each remain unique within the share. A target is an IP address, CIDR network prefix, or `*`; permission is `ro` for read-only or `rw` for read-write access.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -328,9 +328,9 @@ type FileStorageClientInterface interface {
 	ModifyFileStorageAcl(ctx context.Context, serviceUuid ModifyFileStorageAclServiceUuid, shareName ModifyFileStorageAclShareName, aclName ModifyFileStorageAclAclName, body ModifyFileStorageAclJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
-// ListFileStorages List services
+// ListFileStorages List File Storage services
 //
-// Returns a list of File Storage services.
+// Returns File Storage services in the customer account. Results can be paginated, sorted by creation time, and filtered by one or more labels. When multiple `label` parameters are supplied, a service must match every filter.
 //
 // Corresponds with GET /1.3/file-storage (the `ListFileStorages` operationId).
 func (c *Client) ListFileStorages(ctx context.Context, params *ListFileStoragesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -345,9 +345,9 @@ func (c *Client) ListFileStorages(ctx context.Context, params *ListFileStoragesP
 	return c.Client.Do(req)
 }
 
-// CreateFileStorageWithBody Create service
+// CreateFileStorageWithBody Create a File Storage service
 //
-// Creates a new File Storage service.
+// Creates a File Storage service that exposes shares over NFS. The service name must be unique within the customer account. Creation is asynchronous: the returned service initially has the pending operational state while its resources are provisioned.
 //
 // Takes any type of body and a specified content type.
 //
@@ -364,9 +364,9 @@ func (c *Client) CreateFileStorageWithBody(ctx context.Context, contentType stri
 	return c.Client.Do(req)
 }
 
-// CreateFileStorage Create service
+// CreateFileStorage Create a File Storage service
 //
-// Creates a new File Storage service.
+// Creates a File Storage service that exposes shares over NFS. The service name must be unique within the customer account. Creation is asynchronous: the returned service initially has the pending operational state while its resources are provisioned.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -383,9 +383,9 @@ func (c *Client) CreateFileStorage(ctx context.Context, body CreateFileStorageJS
 	return c.Client.Do(req)
 }
 
-// DeleteFileStorage Delete service
+// DeleteFileStorage Delete a File Storage service
 //
-// Deletes existing File Storage service by given {service_uuid}.
+// Schedules the File Storage service identified by `{service-uuid}` for asynchronous deletion. The service enters its deletion lifecycle after this request and its storage resources are subsequently torn down.
 //
 // Corresponds with DELETE /1.3/file-storage/{service-uuid} (the `DeleteFileStorage` operationId).
 func (c *Client) DeleteFileStorage(ctx context.Context, serviceUuid DeleteFileStorageServiceUuid, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -400,9 +400,9 @@ func (c *Client) DeleteFileStorage(ctx context.Context, serviceUuid DeleteFileSt
 	return c.Client.Do(req)
 }
 
-// GetFileStorage Get service details
+// GetFileStorage Get File Storage service details
 //
-// Returns managed File Storage details by given {service_uuid}.
+// Returns the desired configuration, lifecycle state, and latest available capacity metrics for the File Storage service identified by `{service-uuid}`.
 //
 // Corresponds with GET /1.3/file-storage/{service-uuid} (the `GetFileStorage` operationId).
 func (c *Client) GetFileStorage(ctx context.Context, serviceUuid GetFileStorageServiceUuid, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -417,9 +417,9 @@ func (c *Client) GetFileStorage(ctx context.Context, serviceUuid GetFileStorageS
 	return c.Client.Do(req)
 }
 
-// ModifyFileStorageWithBody Modify service
+// ModifyFileStorageWithBody Modify File Storage service configuration
 //
-// Modifies existing File Storage service by given {service_uuid}.
+// Partially modifies the mutable configuration of the File Storage service identified by `{service-uuid}` using JSON Merge Patch semantics. Omitted fields remain unchanged. A supplied `networks` or `labels` array replaces the complete collection; an empty array or `null` clears that collection. The service size can be increased but not reduced. The service zone, encryption setting, and shares cannot be modified by this operation.
 //
 // Takes any type of body and a specified content type.
 //
@@ -436,9 +436,9 @@ func (c *Client) ModifyFileStorageWithBody(ctx context.Context, serviceUuid Modi
 	return c.Client.Do(req)
 }
 
-// ModifyFileStorage Modify service
+// ModifyFileStorage Modify File Storage service configuration
 //
-// Modifies existing File Storage service by given {service_uuid}.
+// Partially modifies the mutable configuration of the File Storage service identified by `{service-uuid}` using JSON Merge Patch semantics. Omitted fields remain unchanged. A supplied `networks` or `labels` array replaces the complete collection; an empty array or `null` clears that collection. The service size can be increased but not reduced. The service zone, encryption setting, and shares cannot be modified by this operation.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -455,9 +455,9 @@ func (c *Client) ModifyFileStorage(ctx context.Context, serviceUuid ModifyFileSt
 	return c.Client.Do(req)
 }
 
-// ReplaceFileStorageWithBody Replace service
+// ReplaceFileStorageWithBody Replace File Storage service configuration
 //
-// Replaces existing File Storage service by given {service_uuid}.
+// Replaces the mutable configuration of the File Storage service identified by `{service-uuid}`. `name`, `configured_status`, and `size_gib` are required. The `networks` and `labels` collections are replaced in full; omitting either collection clears it. The service size can be increased but not reduced. The service zone, encryption setting, and shares are not changed by this operation.
 //
 // Takes any type of body and a specified content type.
 //
@@ -474,9 +474,9 @@ func (c *Client) ReplaceFileStorageWithBody(ctx context.Context, serviceUuid Rep
 	return c.Client.Do(req)
 }
 
-// ReplaceFileStorage Replace service
+// ReplaceFileStorage Replace File Storage service configuration
 //
-// Replaces existing File Storage service by given {service_uuid}.
+// Replaces the mutable configuration of the File Storage service identified by `{service-uuid}`. `name`, `configured_status`, and `size_gib` are required. The `networks` and `labels` collections are replaced in full; omitting either collection clears it. The service size can be increased but not reduced. The service zone, encryption setting, and shares are not changed by this operation.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -493,9 +493,9 @@ func (c *Client) ReplaceFileStorage(ctx context.Context, serviceUuid ReplaceFile
 	return c.Client.Do(req)
 }
 
-// GetFileStorageCurrentState Get service current state
+// GetFileStorageCurrentState Get the applied File Storage service state
 //
-// Returns the current state of the File Storage service by given {service_uuid}.
+// Returns the latest successfully reported state of the File Storage service identified by `{service-uuid}` after configuration has been applied to the primary storage instance. Newly requested changes can appear in the regular service response before they appear here. A service without an applied-state snapshot returns `404`; this normally occurs before it has reached the `running` operational state.
 //
 // Corresponds with GET /1.3/file-storage/{service-uuid}/current-state (the `GetFileStorageCurrentState` operationId).
 func (c *Client) GetFileStorageCurrentState(ctx context.Context, serviceUuid GetFileStorageCurrentStateServiceUuid, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -510,9 +510,9 @@ func (c *Client) GetFileStorageCurrentState(ctx context.Context, serviceUuid Get
 	return c.Client.Do(req)
 }
 
-// ListFileStorageLabels List labels
+// ListFileStorageLabels List service labels
 //
-// Returns a list of available service labels by given {service_uuid}.
+// Returns the labels attached to the File Storage service identified by `{service-uuid}`. An empty service label collection is returned as an empty array.
 //
 // Corresponds with GET /1.3/file-storage/{service-uuid}/labels (the `ListFileStorageLabels` operationId).
 func (c *Client) ListFileStorageLabels(ctx context.Context, serviceUuid ListFileStorageLabelsServiceUuid, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -527,9 +527,9 @@ func (c *Client) ListFileStorageLabels(ctx context.Context, serviceUuid ListFile
 	return c.Client.Do(req)
 }
 
-// CreateFileStorageLabelWithBody Create label
+// CreateFileStorageLabelWithBody Create a service label
 //
-// Creates a new label by given {service_uuid}. Labels are used for service filtering.
+// Creates a label on the File Storage service identified by `{service-uuid}`. A service can have at most 255 labels, and each key must be unique within the service regardless of case. Labels can filter the service list by key existence or an exact key-value match; repeated filters must all match.
 //
 // Takes any type of body and a specified content type.
 //
@@ -546,9 +546,9 @@ func (c *Client) CreateFileStorageLabelWithBody(ctx context.Context, serviceUuid
 	return c.Client.Do(req)
 }
 
-// CreateFileStorageLabel Create label
+// CreateFileStorageLabel Create a service label
 //
-// Creates a new label by given {service_uuid}. Labels are used for service filtering.
+// Creates a label on the File Storage service identified by `{service-uuid}`. A service can have at most 255 labels, and each key must be unique within the service regardless of case. Labels can filter the service list by key existence or an exact key-value match; repeated filters must all match.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -565,9 +565,9 @@ func (c *Client) CreateFileStorageLabel(ctx context.Context, serviceUuid CreateF
 	return c.Client.Do(req)
 }
 
-// DeleteFileStorageLabel Delete label
+// DeleteFileStorageLabel Delete a service label
 //
-// Deletes existing label by given {service_uuid} and {key}.
+// Removes the label identified by `{label-key}` from the File Storage service identified by `{service-uuid}`. Future service-list label filters no longer match the removed key or key-value pair. Label-key lookup is case-insensitive.
 //
 // Corresponds with DELETE /1.3/file-storage/{service-uuid}/labels/{label-key} (the `DeleteFileStorageLabel` operationId).
 func (c *Client) DeleteFileStorageLabel(ctx context.Context, serviceUuid DeleteFileStorageLabelServiceUuid, labelKey DeleteFileStorageLabelLabelKey, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -582,9 +582,9 @@ func (c *Client) DeleteFileStorageLabel(ctx context.Context, serviceUuid DeleteF
 	return c.Client.Do(req)
 }
 
-// GetFileStorageLabel Get label details
+// GetFileStorageLabel Get a service label
 //
-// Returns label details by given {service_uuid} and {key}.
+// Returns the label identified by `{label-key}` from the File Storage service identified by `{service-uuid}`. Label keys are unique within a service and lookup is case-insensitive; the response contains the stored key casing.
 //
 // Corresponds with GET /1.3/file-storage/{service-uuid}/labels/{label-key} (the `GetFileStorageLabel` operationId).
 func (c *Client) GetFileStorageLabel(ctx context.Context, serviceUuid GetFileStorageLabelServiceUuid, labelKey GetFileStorageLabelLabelKey, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -599,9 +599,9 @@ func (c *Client) GetFileStorageLabel(ctx context.Context, serviceUuid GetFileSto
 	return c.Client.Do(req)
 }
 
-// ModifyFileStorageLabelWithBody Modify label
+// ModifyFileStorageLabelWithBody Modify a service label
 //
-// Modifies existing label by given {service_uuid} and {key}.
+// Modifies the label identified by `{label-key}` on the File Storage service identified by `{service-uuid}`. Supply both `key` and `value`: the current implementation replaces an omitted field with an empty string rather than preserving it. Supplying `value` as `null` also stores an empty string and does not delete the label. The resulting key must remain unique within the service regardless of case.
 //
 // Takes any type of body and a specified content type.
 //
@@ -618,9 +618,9 @@ func (c *Client) ModifyFileStorageLabelWithBody(ctx context.Context, serviceUuid
 	return c.Client.Do(req)
 }
 
-// ModifyFileStorageLabel Modify label
+// ModifyFileStorageLabel Modify a service label
 //
-// Modifies existing label by given {service_uuid} and {key}.
+// Modifies the label identified by `{label-key}` on the File Storage service identified by `{service-uuid}`. Supply both `key` and `value`: the current implementation replaces an omitted field with an empty string rather than preserving it. Supplying `value` as `null` also stores an empty string and does not delete the label. The resulting key must remain unique within the service regardless of case.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -637,9 +637,9 @@ func (c *Client) ModifyFileStorageLabel(ctx context.Context, serviceUuid ModifyF
 	return c.Client.Do(req)
 }
 
-// ListFileStorageNetworks List networks
+// ListFileStorageNetworks List attached networks
 //
-// Returns a list of available service networks by given {service_uuid}.
+// Returns the private networks attached to the File Storage service identified by `{service-uuid}`. The list contains at most one attachment.
 //
 // Corresponds with GET /1.3/file-storage/{service-uuid}/networks (the `ListFileStorageNetworks` operationId).
 func (c *Client) ListFileStorageNetworks(ctx context.Context, serviceUuid ListFileStorageNetworksServiceUuid, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -654,9 +654,9 @@ func (c *Client) ListFileStorageNetworks(ctx context.Context, serviceUuid ListFi
 	return c.Client.Do(req)
 }
 
-// CreateFileStorageNetworkWithBody Create network
+// CreateFileStorageNetworkWithBody Attach a private network
 //
-// Creates a new service network by given {service_uuid}.
+// Attaches a private network to the File Storage service identified by `{service-uuid}`. A service can have at most one attached network. The network must be accessible to the customer and in the same zone as the service, and its attachment name must be unique within the service. Only IPv4 is supported. When `ip_address` is omitted, a free address is allocated from the private network's IPv4 pool.
 //
 // Takes any type of body and a specified content type.
 //
@@ -673,9 +673,9 @@ func (c *Client) CreateFileStorageNetworkWithBody(ctx context.Context, serviceUu
 	return c.Client.Do(req)
 }
 
-// CreateFileStorageNetwork Create network
+// CreateFileStorageNetwork Attach a private network
 //
-// Creates a new service network by given {service_uuid}.
+// Attaches a private network to the File Storage service identified by `{service-uuid}`. A service can have at most one attached network. The network must be accessible to the customer and in the same zone as the service, and its attachment name must be unique within the service. Only IPv4 is supported. When `ip_address` is omitted, a free address is allocated from the private network's IPv4 pool.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -692,9 +692,9 @@ func (c *Client) CreateFileStorageNetwork(ctx context.Context, serviceUuid Creat
 	return c.Client.Do(req)
 }
 
-// DeleteFileStorageNetwork Delete network
+// DeleteFileStorageNetwork Detach a private network
 //
-// Deletes existing network by given {service_uuid} and {network_name}.
+// Detaches the private network attachment named `{network-name}` from the File Storage service identified by `{service-uuid}`. This removes the service's network interface during reconciliation but does not delete the underlying private network.
 //
 // Corresponds with DELETE /1.3/file-storage/{service-uuid}/networks/{network-name} (the `DeleteFileStorageNetwork` operationId).
 func (c *Client) DeleteFileStorageNetwork(ctx context.Context, serviceUuid DeleteFileStorageNetworkServiceUuid, networkName DeleteFileStorageNetworkNetworkName, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -709,9 +709,9 @@ func (c *Client) DeleteFileStorageNetwork(ctx context.Context, serviceUuid Delet
 	return c.Client.Do(req)
 }
 
-// GetFileStorageNetwork Get network details
+// GetFileStorageNetwork Get an attached network
 //
-// Returns service network details by given {service_uuid} and {network_name}.
+// Returns the private network attachment named `{network-name}` from the File Storage service identified by `{service-uuid}`. Network attachment names are scoped to a service.
 //
 // Corresponds with GET /1.3/file-storage/{service-uuid}/networks/{network-name} (the `GetFileStorageNetwork` operationId).
 func (c *Client) GetFileStorageNetwork(ctx context.Context, serviceUuid GetFileStorageNetworkServiceUuid, networkName GetFileStorageNetworkNetworkName, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -726,9 +726,9 @@ func (c *Client) GetFileStorageNetwork(ctx context.Context, serviceUuid GetFileS
 	return c.Client.Do(req)
 }
 
-// ModifyFileStorageNetworkWithBody Modify network
+// ModifyFileStorageNetworkWithBody Modify an attached network
 //
-// Modifies existing service network by given {service_uuid} and {network_name}.
+// Partially modifies the private network attachment named `{network-name}` on the File Storage service identified by `{service-uuid}`. Omitted fields remain unchanged, including `ip_address`; `null` is not accepted. When selecting a different private network, supply an address from that network. The attachment name must remain unique within the service, the selected private network must be accessible and in the service zone, and only IPv4 is supported.
 //
 // Takes any type of body and a specified content type.
 //
@@ -745,9 +745,9 @@ func (c *Client) ModifyFileStorageNetworkWithBody(ctx context.Context, serviceUu
 	return c.Client.Do(req)
 }
 
-// ModifyFileStorageNetwork Modify network
+// ModifyFileStorageNetwork Modify an attached network
 //
-// Modifies existing service network by given {service_uuid} and {network_name}.
+// Partially modifies the private network attachment named `{network-name}` on the File Storage service identified by `{service-uuid}`. Omitted fields remain unchanged, including `ip_address`; `null` is not accepted. When selecting a different private network, supply an address from that network. The attachment name must remain unique within the service, the selected private network must be accessible and in the service zone, and only IPv4 is supported.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -764,9 +764,9 @@ func (c *Client) ModifyFileStorageNetwork(ctx context.Context, serviceUuid Modif
 	return c.Client.Do(req)
 }
 
-// ListFileStorageShares List shares
+// ListFileStorageShares List NFS shares
 //
-// Returns a list of available service shares by given {service_uuid}.
+// Returns the shares on the File Storage service identified by `{service-uuid}`, ordered by path. A share undergoing asynchronous deletion remains in the list with `deleting` set to `true` until its backing directory and stored configuration have been removed.
 //
 // Corresponds with GET /1.3/file-storage/{service-uuid}/shares (the `ListFileStorageShares` operationId).
 func (c *Client) ListFileStorageShares(ctx context.Context, serviceUuid ListFileStorageSharesServiceUuid, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -781,9 +781,9 @@ func (c *Client) ListFileStorageShares(ctx context.Context, serviceUuid ListFile
 	return c.Client.Do(req)
 }
 
-// CreateFileStorageShareWithBody Create share
+// CreateFileStorageShareWithBody Create an NFS share
 //
-// Creates a new service share by given {service_uuid}.
+// Creates an NFS share on the File Storage service identified by `{service-uuid}`. The share name and immutable absolute path must each be unique within the service, which can have at most 50 active shares. The system creates the backing directory. An empty `acl` array leaves the share without direct export access, although a nested share may remain visible through a parent export. When multiple parent or child rules match a client, the most permissive permission determines effective access.
 //
 // Takes any type of body and a specified content type.
 //
@@ -800,9 +800,9 @@ func (c *Client) CreateFileStorageShareWithBody(ctx context.Context, serviceUuid
 	return c.Client.Do(req)
 }
 
-// CreateFileStorageShare Create share
+// CreateFileStorageShare Create an NFS share
 //
-// Creates a new service share by given {service_uuid}.
+// Creates an NFS share on the File Storage service identified by `{service-uuid}`. The share name and immutable absolute path must each be unique within the service, which can have at most 50 active shares. The system creates the backing directory. An empty `acl` array leaves the share without direct export access, although a nested share may remain visible through a parent export. When multiple parent or child rules match a client, the most permissive permission determines effective access.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -819,9 +819,9 @@ func (c *Client) CreateFileStorageShare(ctx context.Context, serviceUuid CreateF
 	return c.Client.Do(req)
 }
 
-// DeleteFileStorageShare Delete share
+// DeleteFileStorageShare Delete an NFS share
 //
-// Deletes existing share by given {service_uuid} and {share_name}.
+// Permanently deletes the share named `{share-name}` from the File Storage service identified by `{service-uuid}`, including its backing directory and all content below that path. Deletion is asynchronous: the share remains visible with `deleting` set to `true` until cleanup finishes. A share cannot be accepted for deletion while it contains another active share; delete nested shares first.
 //
 // Corresponds with DELETE /1.3/file-storage/{service-uuid}/shares/{share-name} (the `DeleteFileStorageShare` operationId).
 func (c *Client) DeleteFileStorageShare(ctx context.Context, serviceUuid DeleteFileStorageShareServiceUuid, shareName DeleteFileStorageShareShareName, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -836,9 +836,9 @@ func (c *Client) DeleteFileStorageShare(ctx context.Context, serviceUuid DeleteF
 	return c.Client.Do(req)
 }
 
-// GetFileStorageShare Get share details
+// GetFileStorageShare Get an NFS share
 //
-// Returns service share details by given {service_uuid} and {share_name}.
+// Returns the share named `{share-name}` from the File Storage service identified by `{service-uuid}`. Share names are unique within a service. A share undergoing asynchronous deletion remains addressable with `deleting` set to `true` until cleanup finishes.
 //
 // Corresponds with GET /1.3/file-storage/{service-uuid}/shares/{share-name} (the `GetFileStorageShare` operationId).
 func (c *Client) GetFileStorageShare(ctx context.Context, serviceUuid GetFileStorageShareServiceUuid, shareName GetFileStorageShareShareName, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -853,9 +853,9 @@ func (c *Client) GetFileStorageShare(ctx context.Context, serviceUuid GetFileSto
 	return c.Client.Do(req)
 }
 
-// ModifyFileStorageShareWithBody Modify share
+// ModifyFileStorageShareWithBody Modify an NFS share
 //
-// Modifies existing service share by given {service_uuid} and {share_name}.
+// Partially modifies the share named `{share-name}` on the File Storage service identified by `{service-uuid}`. Omitted fields remain unchanged and `null` is not accepted. A supplied `acl` array replaces the complete access-control collection; an empty array removes direct export access. The share path is immutable and cannot be supplied. A renamed share must remain unique within the service.
 //
 // Takes any type of body and a specified content type.
 //
@@ -872,9 +872,9 @@ func (c *Client) ModifyFileStorageShareWithBody(ctx context.Context, serviceUuid
 	return c.Client.Do(req)
 }
 
-// ModifyFileStorageShare Modify share
+// ModifyFileStorageShare Modify an NFS share
 //
-// Modifies existing service share by given {service_uuid} and {share_name}.
+// Partially modifies the share named `{share-name}` on the File Storage service identified by `{service-uuid}`. Omitted fields remain unchanged and `null` is not accepted. A supplied `acl` array replaces the complete access-control collection; an empty array removes direct export access. The share path is immutable and cannot be supplied. A renamed share must remain unique within the service.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -891,9 +891,9 @@ func (c *Client) ModifyFileStorageShare(ctx context.Context, serviceUuid ModifyF
 	return c.Client.Do(req)
 }
 
-// ListFileStorageAcls List ACLs
+// ListFileStorageAcls List share ACL entries
 //
-// Returns a list of available ACLs by given {service_uuid} and {share_name}.
+// Returns the access-control entries for the NFS export of share `{share-name}` on the File Storage service identified by `{service-uuid}`, ordered by target.
 //
 // Corresponds with GET /1.3/file-storage/{service-uuid}/shares/{share-name}/acl (the `ListFileStorageAcls` operationId).
 func (c *Client) ListFileStorageAcls(ctx context.Context, serviceUuid ListFileStorageAclsServiceUuid, shareName ListFileStorageAclsShareName, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -908,9 +908,9 @@ func (c *Client) ListFileStorageAcls(ctx context.Context, serviceUuid ListFileSt
 	return c.Client.Do(req)
 }
 
-// CreateFileStorageAclWithBody Create ACL
+// CreateFileStorageAclWithBody Create a share ACL entry
 //
-// Creates a new share ACL by given {service_uuid} and {share_name}.
+// Creates an access-control entry for the NFS export of share `{share-name}` on the File Storage service identified by `{service-uuid}`. The entry name and target must each be unique within the share. A target is an IP address, CIDR network prefix, or `*`; `ro` grants read-only access and `rw` grants read-write access. For nested shares, matching parent and child rules combine and the most permissive permission determines effective access.
 //
 // Takes any type of body and a specified content type.
 //
@@ -927,9 +927,9 @@ func (c *Client) CreateFileStorageAclWithBody(ctx context.Context, serviceUuid C
 	return c.Client.Do(req)
 }
 
-// CreateFileStorageAcl Create ACL
+// CreateFileStorageAcl Create a share ACL entry
 //
-// Creates a new share ACL by given {service_uuid} and {share_name}.
+// Creates an access-control entry for the NFS export of share `{share-name}` on the File Storage service identified by `{service-uuid}`. The entry name and target must each be unique within the share. A target is an IP address, CIDR network prefix, or `*`; `ro` grants read-only access and `rw` grants read-write access. For nested shares, matching parent and child rules combine and the most permissive permission determines effective access.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -946,9 +946,9 @@ func (c *Client) CreateFileStorageAcl(ctx context.Context, serviceUuid CreateFil
 	return c.Client.Do(req)
 }
 
-// DeleteFileStorageAcl Delete ACL
+// DeleteFileStorageAcl Delete a share ACL entry
 //
-// Deletes existing ACL by given {service_uuid}, {share_name} and {acl_name}.
+// Removes the access-control entry named `{acl-name}` from share `{share-name}` on the File Storage service identified by `{service-uuid}`. Removing the final entry leaves the share without direct NFS export access, although a nested share may remain visible through a parent export.
 //
 // Corresponds with DELETE /1.3/file-storage/{service-uuid}/shares/{share-name}/acl/{acl-name} (the `DeleteFileStorageAcl` operationId).
 func (c *Client) DeleteFileStorageAcl(ctx context.Context, serviceUuid DeleteFileStorageAclServiceUuid, shareName DeleteFileStorageAclShareName, aclName DeleteFileStorageAclAclName, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -963,9 +963,9 @@ func (c *Client) DeleteFileStorageAcl(ctx context.Context, serviceUuid DeleteFil
 	return c.Client.Do(req)
 }
 
-// GetFileStorageAcl Get ACL details
+// GetFileStorageAcl Get a share ACL entry
 //
-// Returns ACL details by given {service_uuid}, {share_name} and {acl_name}.
+// Returns the access-control entry named `{acl-name}` from share `{share-name}` on the File Storage service identified by `{service-uuid}`. ACL entry names are unique within a share.
 //
 // Corresponds with GET /1.3/file-storage/{service-uuid}/shares/{share-name}/acl/{acl-name} (the `GetFileStorageAcl` operationId).
 func (c *Client) GetFileStorageAcl(ctx context.Context, serviceUuid GetFileStorageAclServiceUuid, shareName GetFileStorageAclShareName, aclName GetFileStorageAclAclName, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -980,9 +980,9 @@ func (c *Client) GetFileStorageAcl(ctx context.Context, serviceUuid GetFileStora
 	return c.Client.Do(req)
 }
 
-// ModifyFileStorageAclWithBody Modify ACL
+// ModifyFileStorageAclWithBody Modify a share ACL entry
 //
-// Modifies existing ACL by given {service_uuid}, {share_name} and {acl_name}.
+// Partially modifies the access-control entry named `{acl-name}` on share `{share-name}` of the File Storage service identified by `{service-uuid}`. Omitted fields remain unchanged and `null` is not accepted. The resulting name and target must each remain unique within the share. A target is an IP address, CIDR network prefix, or `*`; permission is `ro` for read-only or `rw` for read-write access.
 //
 // Takes any type of body and a specified content type.
 //
@@ -999,9 +999,9 @@ func (c *Client) ModifyFileStorageAclWithBody(ctx context.Context, serviceUuid M
 	return c.Client.Do(req)
 }
 
-// ModifyFileStorageAcl Modify ACL
+// ModifyFileStorageAcl Modify a share ACL entry
 //
-// Modifies existing ACL by given {service_uuid}, {share_name} and {acl_name}.
+// Partially modifies the access-control entry named `{acl-name}` on share `{share-name}` of the File Storage service identified by `{service-uuid}`. Omitted fields remain unchanged and `null` is not accepted. The resulting name and target must each remain unique within the share. A target is an IP address, CIDR network prefix, or `*`; permission is `ro` for read-only or `rw` for read-write access.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -1073,6 +1073,18 @@ func NewListFileStoragesRequest(server string, params *ListFileStoragesParams) (
 		if params.Sort != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Label != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "label", *params.Label, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -2238,342 +2250,342 @@ func NewModifyFileStorageAclRequestWithBody(server string, serviceUuid ModifyFil
 // ClientWithResponsesInterface is the interface specification for the client with responses above.
 type FileStorageClientWithResponsesInterface interface {
 
-	// ListFileStoragesWithResponse List services
+	// ListFileStoragesWithResponse List File Storage services
 	//
-	// Returns a list of File Storage services.
+	// Returns File Storage services in the customer account. Results can be paginated, sorted by creation time, and filtered by one or more labels. When multiple `label` parameters are supplied, a service must match every filter.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /1.3/file-storage (the `ListFileStorages` operationId).
 	ListFileStoragesWithResponse(ctx context.Context, params *ListFileStoragesParams, reqEditors ...RequestEditorFn) (*ListFileStoragesResp, error)
 
-	// CreateFileStorageWithBodyWithResponse Create service
+	// CreateFileStorageWithBodyWithResponse Create a File Storage service
 	//
-	// Creates a new File Storage service.
+	// Creates a File Storage service that exposes shares over NFS. The service name must be unique within the customer account. Creation is asynchronous: the returned service initially has the pending operational state while its resources are provisioned.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /1.3/file-storage (the `CreateFileStorage` operationId).
 	CreateFileStorageWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateFileStorageResp, error)
 
-	// CreateFileStorageWithResponse Create service
+	// CreateFileStorageWithResponse Create a File Storage service
 	//
-	// Creates a new File Storage service.
+	// Creates a File Storage service that exposes shares over NFS. The service name must be unique within the customer account. Creation is asynchronous: the returned service initially has the pending operational state while its resources are provisioned.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /1.3/file-storage (the `CreateFileStorage` operationId).
 	CreateFileStorageWithResponse(ctx context.Context, body CreateFileStorageJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateFileStorageResp, error)
 
-	// DeleteFileStorageWithResponse Delete service
+	// DeleteFileStorageWithResponse Delete a File Storage service
 	//
-	// Deletes existing File Storage service by given {service_uuid}.
+	// Schedules the File Storage service identified by `{service-uuid}` for asynchronous deletion. The service enters its deletion lifecycle after this request and its storage resources are subsequently torn down.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /1.3/file-storage/{service-uuid} (the `DeleteFileStorage` operationId).
 	DeleteFileStorageWithResponse(ctx context.Context, serviceUuid DeleteFileStorageServiceUuid, reqEditors ...RequestEditorFn) (*DeleteFileStorageResp, error)
 
-	// GetFileStorageWithResponse Get service details
+	// GetFileStorageWithResponse Get File Storage service details
 	//
-	// Returns managed File Storage details by given {service_uuid}.
+	// Returns the desired configuration, lifecycle state, and latest available capacity metrics for the File Storage service identified by `{service-uuid}`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /1.3/file-storage/{service-uuid} (the `GetFileStorage` operationId).
 	GetFileStorageWithResponse(ctx context.Context, serviceUuid GetFileStorageServiceUuid, reqEditors ...RequestEditorFn) (*GetFileStorageResp, error)
 
-	// ModifyFileStorageWithBodyWithResponse Modify service
+	// ModifyFileStorageWithBodyWithResponse Modify File Storage service configuration
 	//
-	// Modifies existing File Storage service by given {service_uuid}.
+	// Partially modifies the mutable configuration of the File Storage service identified by `{service-uuid}` using JSON Merge Patch semantics. Omitted fields remain unchanged. A supplied `networks` or `labels` array replaces the complete collection; an empty array or `null` clears that collection. The service size can be increased but not reduced. The service zone, encryption setting, and shares cannot be modified by this operation.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /1.3/file-storage/{service-uuid} (the `ModifyFileStorage` operationId).
 	ModifyFileStorageWithBodyWithResponse(ctx context.Context, serviceUuid ModifyFileStorageServiceUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyFileStorageResp, error)
 
-	// ModifyFileStorageWithResponse Modify service
+	// ModifyFileStorageWithResponse Modify File Storage service configuration
 	//
-	// Modifies existing File Storage service by given {service_uuid}.
+	// Partially modifies the mutable configuration of the File Storage service identified by `{service-uuid}` using JSON Merge Patch semantics. Omitted fields remain unchanged. A supplied `networks` or `labels` array replaces the complete collection; an empty array or `null` clears that collection. The service size can be increased but not reduced. The service zone, encryption setting, and shares cannot be modified by this operation.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /1.3/file-storage/{service-uuid} (the `ModifyFileStorage` operationId).
 	ModifyFileStorageWithResponse(ctx context.Context, serviceUuid ModifyFileStorageServiceUuid, body ModifyFileStorageJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyFileStorageResp, error)
 
-	// ReplaceFileStorageWithBodyWithResponse Replace service
+	// ReplaceFileStorageWithBodyWithResponse Replace File Storage service configuration
 	//
-	// Replaces existing File Storage service by given {service_uuid}.
+	// Replaces the mutable configuration of the File Storage service identified by `{service-uuid}`. `name`, `configured_status`, and `size_gib` are required. The `networks` and `labels` collections are replaced in full; omitting either collection clears it. The service size can be increased but not reduced. The service zone, encryption setting, and shares are not changed by this operation.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /1.3/file-storage/{service-uuid} (the `ReplaceFileStorage` operationId).
 	ReplaceFileStorageWithBodyWithResponse(ctx context.Context, serviceUuid ReplaceFileStorageServiceUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReplaceFileStorageResp, error)
 
-	// ReplaceFileStorageWithResponse Replace service
+	// ReplaceFileStorageWithResponse Replace File Storage service configuration
 	//
-	// Replaces existing File Storage service by given {service_uuid}.
+	// Replaces the mutable configuration of the File Storage service identified by `{service-uuid}`. `name`, `configured_status`, and `size_gib` are required. The `networks` and `labels` collections are replaced in full; omitting either collection clears it. The service size can be increased but not reduced. The service zone, encryption setting, and shares are not changed by this operation.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /1.3/file-storage/{service-uuid} (the `ReplaceFileStorage` operationId).
 	ReplaceFileStorageWithResponse(ctx context.Context, serviceUuid ReplaceFileStorageServiceUuid, body ReplaceFileStorageJSONRequestBody, reqEditors ...RequestEditorFn) (*ReplaceFileStorageResp, error)
 
-	// GetFileStorageCurrentStateWithResponse Get service current state
+	// GetFileStorageCurrentStateWithResponse Get the applied File Storage service state
 	//
-	// Returns the current state of the File Storage service by given {service_uuid}.
+	// Returns the latest successfully reported state of the File Storage service identified by `{service-uuid}` after configuration has been applied to the primary storage instance. Newly requested changes can appear in the regular service response before they appear here. A service without an applied-state snapshot returns `404`; this normally occurs before it has reached the `running` operational state.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /1.3/file-storage/{service-uuid}/current-state (the `GetFileStorageCurrentState` operationId).
 	GetFileStorageCurrentStateWithResponse(ctx context.Context, serviceUuid GetFileStorageCurrentStateServiceUuid, reqEditors ...RequestEditorFn) (*GetFileStorageCurrentStateResp, error)
 
-	// ListFileStorageLabelsWithResponse List labels
+	// ListFileStorageLabelsWithResponse List service labels
 	//
-	// Returns a list of available service labels by given {service_uuid}.
+	// Returns the labels attached to the File Storage service identified by `{service-uuid}`. An empty service label collection is returned as an empty array.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /1.3/file-storage/{service-uuid}/labels (the `ListFileStorageLabels` operationId).
 	ListFileStorageLabelsWithResponse(ctx context.Context, serviceUuid ListFileStorageLabelsServiceUuid, reqEditors ...RequestEditorFn) (*ListFileStorageLabelsResp, error)
 
-	// CreateFileStorageLabelWithBodyWithResponse Create label
+	// CreateFileStorageLabelWithBodyWithResponse Create a service label
 	//
-	// Creates a new label by given {service_uuid}. Labels are used for service filtering.
+	// Creates a label on the File Storage service identified by `{service-uuid}`. A service can have at most 255 labels, and each key must be unique within the service regardless of case. Labels can filter the service list by key existence or an exact key-value match; repeated filters must all match.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /1.3/file-storage/{service-uuid}/labels (the `CreateFileStorageLabel` operationId).
 	CreateFileStorageLabelWithBodyWithResponse(ctx context.Context, serviceUuid CreateFileStorageLabelServiceUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateFileStorageLabelResp, error)
 
-	// CreateFileStorageLabelWithResponse Create label
+	// CreateFileStorageLabelWithResponse Create a service label
 	//
-	// Creates a new label by given {service_uuid}. Labels are used for service filtering.
+	// Creates a label on the File Storage service identified by `{service-uuid}`. A service can have at most 255 labels, and each key must be unique within the service regardless of case. Labels can filter the service list by key existence or an exact key-value match; repeated filters must all match.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /1.3/file-storage/{service-uuid}/labels (the `CreateFileStorageLabel` operationId).
 	CreateFileStorageLabelWithResponse(ctx context.Context, serviceUuid CreateFileStorageLabelServiceUuid, body CreateFileStorageLabelJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateFileStorageLabelResp, error)
 
-	// DeleteFileStorageLabelWithResponse Delete label
+	// DeleteFileStorageLabelWithResponse Delete a service label
 	//
-	// Deletes existing label by given {service_uuid} and {key}.
+	// Removes the label identified by `{label-key}` from the File Storage service identified by `{service-uuid}`. Future service-list label filters no longer match the removed key or key-value pair. Label-key lookup is case-insensitive.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /1.3/file-storage/{service-uuid}/labels/{label-key} (the `DeleteFileStorageLabel` operationId).
 	DeleteFileStorageLabelWithResponse(ctx context.Context, serviceUuid DeleteFileStorageLabelServiceUuid, labelKey DeleteFileStorageLabelLabelKey, reqEditors ...RequestEditorFn) (*DeleteFileStorageLabelResp, error)
 
-	// GetFileStorageLabelWithResponse Get label details
+	// GetFileStorageLabelWithResponse Get a service label
 	//
-	// Returns label details by given {service_uuid} and {key}.
+	// Returns the label identified by `{label-key}` from the File Storage service identified by `{service-uuid}`. Label keys are unique within a service and lookup is case-insensitive; the response contains the stored key casing.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /1.3/file-storage/{service-uuid}/labels/{label-key} (the `GetFileStorageLabel` operationId).
 	GetFileStorageLabelWithResponse(ctx context.Context, serviceUuid GetFileStorageLabelServiceUuid, labelKey GetFileStorageLabelLabelKey, reqEditors ...RequestEditorFn) (*GetFileStorageLabelResp, error)
 
-	// ModifyFileStorageLabelWithBodyWithResponse Modify label
+	// ModifyFileStorageLabelWithBodyWithResponse Modify a service label
 	//
-	// Modifies existing label by given {service_uuid} and {key}.
+	// Modifies the label identified by `{label-key}` on the File Storage service identified by `{service-uuid}`. Supply both `key` and `value`: the current implementation replaces an omitted field with an empty string rather than preserving it. Supplying `value` as `null` also stores an empty string and does not delete the label. The resulting key must remain unique within the service regardless of case.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /1.3/file-storage/{service-uuid}/labels/{label-key} (the `ModifyFileStorageLabel` operationId).
 	ModifyFileStorageLabelWithBodyWithResponse(ctx context.Context, serviceUuid ModifyFileStorageLabelServiceUuid, labelKey ModifyFileStorageLabelLabelKey, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyFileStorageLabelResp, error)
 
-	// ModifyFileStorageLabelWithResponse Modify label
+	// ModifyFileStorageLabelWithResponse Modify a service label
 	//
-	// Modifies existing label by given {service_uuid} and {key}.
+	// Modifies the label identified by `{label-key}` on the File Storage service identified by `{service-uuid}`. Supply both `key` and `value`: the current implementation replaces an omitted field with an empty string rather than preserving it. Supplying `value` as `null` also stores an empty string and does not delete the label. The resulting key must remain unique within the service regardless of case.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /1.3/file-storage/{service-uuid}/labels/{label-key} (the `ModifyFileStorageLabel` operationId).
 	ModifyFileStorageLabelWithResponse(ctx context.Context, serviceUuid ModifyFileStorageLabelServiceUuid, labelKey ModifyFileStorageLabelLabelKey, body ModifyFileStorageLabelJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyFileStorageLabelResp, error)
 
-	// ListFileStorageNetworksWithResponse List networks
+	// ListFileStorageNetworksWithResponse List attached networks
 	//
-	// Returns a list of available service networks by given {service_uuid}.
+	// Returns the private networks attached to the File Storage service identified by `{service-uuid}`. The list contains at most one attachment.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /1.3/file-storage/{service-uuid}/networks (the `ListFileStorageNetworks` operationId).
 	ListFileStorageNetworksWithResponse(ctx context.Context, serviceUuid ListFileStorageNetworksServiceUuid, reqEditors ...RequestEditorFn) (*ListFileStorageNetworksResp, error)
 
-	// CreateFileStorageNetworkWithBodyWithResponse Create network
+	// CreateFileStorageNetworkWithBodyWithResponse Attach a private network
 	//
-	// Creates a new service network by given {service_uuid}.
+	// Attaches a private network to the File Storage service identified by `{service-uuid}`. A service can have at most one attached network. The network must be accessible to the customer and in the same zone as the service, and its attachment name must be unique within the service. Only IPv4 is supported. When `ip_address` is omitted, a free address is allocated from the private network's IPv4 pool.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /1.3/file-storage/{service-uuid}/networks (the `CreateFileStorageNetwork` operationId).
 	CreateFileStorageNetworkWithBodyWithResponse(ctx context.Context, serviceUuid CreateFileStorageNetworkServiceUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateFileStorageNetworkResp, error)
 
-	// CreateFileStorageNetworkWithResponse Create network
+	// CreateFileStorageNetworkWithResponse Attach a private network
 	//
-	// Creates a new service network by given {service_uuid}.
+	// Attaches a private network to the File Storage service identified by `{service-uuid}`. A service can have at most one attached network. The network must be accessible to the customer and in the same zone as the service, and its attachment name must be unique within the service. Only IPv4 is supported. When `ip_address` is omitted, a free address is allocated from the private network's IPv4 pool.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /1.3/file-storage/{service-uuid}/networks (the `CreateFileStorageNetwork` operationId).
 	CreateFileStorageNetworkWithResponse(ctx context.Context, serviceUuid CreateFileStorageNetworkServiceUuid, body CreateFileStorageNetworkJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateFileStorageNetworkResp, error)
 
-	// DeleteFileStorageNetworkWithResponse Delete network
+	// DeleteFileStorageNetworkWithResponse Detach a private network
 	//
-	// Deletes existing network by given {service_uuid} and {network_name}.
+	// Detaches the private network attachment named `{network-name}` from the File Storage service identified by `{service-uuid}`. This removes the service's network interface during reconciliation but does not delete the underlying private network.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /1.3/file-storage/{service-uuid}/networks/{network-name} (the `DeleteFileStorageNetwork` operationId).
 	DeleteFileStorageNetworkWithResponse(ctx context.Context, serviceUuid DeleteFileStorageNetworkServiceUuid, networkName DeleteFileStorageNetworkNetworkName, reqEditors ...RequestEditorFn) (*DeleteFileStorageNetworkResp, error)
 
-	// GetFileStorageNetworkWithResponse Get network details
+	// GetFileStorageNetworkWithResponse Get an attached network
 	//
-	// Returns service network details by given {service_uuid} and {network_name}.
+	// Returns the private network attachment named `{network-name}` from the File Storage service identified by `{service-uuid}`. Network attachment names are scoped to a service.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /1.3/file-storage/{service-uuid}/networks/{network-name} (the `GetFileStorageNetwork` operationId).
 	GetFileStorageNetworkWithResponse(ctx context.Context, serviceUuid GetFileStorageNetworkServiceUuid, networkName GetFileStorageNetworkNetworkName, reqEditors ...RequestEditorFn) (*GetFileStorageNetworkResp, error)
 
-	// ModifyFileStorageNetworkWithBodyWithResponse Modify network
+	// ModifyFileStorageNetworkWithBodyWithResponse Modify an attached network
 	//
-	// Modifies existing service network by given {service_uuid} and {network_name}.
+	// Partially modifies the private network attachment named `{network-name}` on the File Storage service identified by `{service-uuid}`. Omitted fields remain unchanged, including `ip_address`; `null` is not accepted. When selecting a different private network, supply an address from that network. The attachment name must remain unique within the service, the selected private network must be accessible and in the service zone, and only IPv4 is supported.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /1.3/file-storage/{service-uuid}/networks/{network-name} (the `ModifyFileStorageNetwork` operationId).
 	ModifyFileStorageNetworkWithBodyWithResponse(ctx context.Context, serviceUuid ModifyFileStorageNetworkServiceUuid, networkName ModifyFileStorageNetworkNetworkName, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyFileStorageNetworkResp, error)
 
-	// ModifyFileStorageNetworkWithResponse Modify network
+	// ModifyFileStorageNetworkWithResponse Modify an attached network
 	//
-	// Modifies existing service network by given {service_uuid} and {network_name}.
+	// Partially modifies the private network attachment named `{network-name}` on the File Storage service identified by `{service-uuid}`. Omitted fields remain unchanged, including `ip_address`; `null` is not accepted. When selecting a different private network, supply an address from that network. The attachment name must remain unique within the service, the selected private network must be accessible and in the service zone, and only IPv4 is supported.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /1.3/file-storage/{service-uuid}/networks/{network-name} (the `ModifyFileStorageNetwork` operationId).
 	ModifyFileStorageNetworkWithResponse(ctx context.Context, serviceUuid ModifyFileStorageNetworkServiceUuid, networkName ModifyFileStorageNetworkNetworkName, body ModifyFileStorageNetworkJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyFileStorageNetworkResp, error)
 
-	// ListFileStorageSharesWithResponse List shares
+	// ListFileStorageSharesWithResponse List NFS shares
 	//
-	// Returns a list of available service shares by given {service_uuid}.
+	// Returns the shares on the File Storage service identified by `{service-uuid}`, ordered by path. A share undergoing asynchronous deletion remains in the list with `deleting` set to `true` until its backing directory and stored configuration have been removed.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /1.3/file-storage/{service-uuid}/shares (the `ListFileStorageShares` operationId).
 	ListFileStorageSharesWithResponse(ctx context.Context, serviceUuid ListFileStorageSharesServiceUuid, reqEditors ...RequestEditorFn) (*ListFileStorageSharesResp, error)
 
-	// CreateFileStorageShareWithBodyWithResponse Create share
+	// CreateFileStorageShareWithBodyWithResponse Create an NFS share
 	//
-	// Creates a new service share by given {service_uuid}.
+	// Creates an NFS share on the File Storage service identified by `{service-uuid}`. The share name and immutable absolute path must each be unique within the service, which can have at most 50 active shares. The system creates the backing directory. An empty `acl` array leaves the share without direct export access, although a nested share may remain visible through a parent export. When multiple parent or child rules match a client, the most permissive permission determines effective access.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /1.3/file-storage/{service-uuid}/shares (the `CreateFileStorageShare` operationId).
 	CreateFileStorageShareWithBodyWithResponse(ctx context.Context, serviceUuid CreateFileStorageShareServiceUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateFileStorageShareResp, error)
 
-	// CreateFileStorageShareWithResponse Create share
+	// CreateFileStorageShareWithResponse Create an NFS share
 	//
-	// Creates a new service share by given {service_uuid}.
+	// Creates an NFS share on the File Storage service identified by `{service-uuid}`. The share name and immutable absolute path must each be unique within the service, which can have at most 50 active shares. The system creates the backing directory. An empty `acl` array leaves the share without direct export access, although a nested share may remain visible through a parent export. When multiple parent or child rules match a client, the most permissive permission determines effective access.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /1.3/file-storage/{service-uuid}/shares (the `CreateFileStorageShare` operationId).
 	CreateFileStorageShareWithResponse(ctx context.Context, serviceUuid CreateFileStorageShareServiceUuid, body CreateFileStorageShareJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateFileStorageShareResp, error)
 
-	// DeleteFileStorageShareWithResponse Delete share
+	// DeleteFileStorageShareWithResponse Delete an NFS share
 	//
-	// Deletes existing share by given {service_uuid} and {share_name}.
+	// Permanently deletes the share named `{share-name}` from the File Storage service identified by `{service-uuid}`, including its backing directory and all content below that path. Deletion is asynchronous: the share remains visible with `deleting` set to `true` until cleanup finishes. A share cannot be accepted for deletion while it contains another active share; delete nested shares first.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /1.3/file-storage/{service-uuid}/shares/{share-name} (the `DeleteFileStorageShare` operationId).
 	DeleteFileStorageShareWithResponse(ctx context.Context, serviceUuid DeleteFileStorageShareServiceUuid, shareName DeleteFileStorageShareShareName, reqEditors ...RequestEditorFn) (*DeleteFileStorageShareResp, error)
 
-	// GetFileStorageShareWithResponse Get share details
+	// GetFileStorageShareWithResponse Get an NFS share
 	//
-	// Returns service share details by given {service_uuid} and {share_name}.
+	// Returns the share named `{share-name}` from the File Storage service identified by `{service-uuid}`. Share names are unique within a service. A share undergoing asynchronous deletion remains addressable with `deleting` set to `true` until cleanup finishes.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /1.3/file-storage/{service-uuid}/shares/{share-name} (the `GetFileStorageShare` operationId).
 	GetFileStorageShareWithResponse(ctx context.Context, serviceUuid GetFileStorageShareServiceUuid, shareName GetFileStorageShareShareName, reqEditors ...RequestEditorFn) (*GetFileStorageShareResp, error)
 
-	// ModifyFileStorageShareWithBodyWithResponse Modify share
+	// ModifyFileStorageShareWithBodyWithResponse Modify an NFS share
 	//
-	// Modifies existing service share by given {service_uuid} and {share_name}.
+	// Partially modifies the share named `{share-name}` on the File Storage service identified by `{service-uuid}`. Omitted fields remain unchanged and `null` is not accepted. A supplied `acl` array replaces the complete access-control collection; an empty array removes direct export access. The share path is immutable and cannot be supplied. A renamed share must remain unique within the service.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /1.3/file-storage/{service-uuid}/shares/{share-name} (the `ModifyFileStorageShare` operationId).
 	ModifyFileStorageShareWithBodyWithResponse(ctx context.Context, serviceUuid ModifyFileStorageShareServiceUuid, shareName ModifyFileStorageShareShareName, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyFileStorageShareResp, error)
 
-	// ModifyFileStorageShareWithResponse Modify share
+	// ModifyFileStorageShareWithResponse Modify an NFS share
 	//
-	// Modifies existing service share by given {service_uuid} and {share_name}.
+	// Partially modifies the share named `{share-name}` on the File Storage service identified by `{service-uuid}`. Omitted fields remain unchanged and `null` is not accepted. A supplied `acl` array replaces the complete access-control collection; an empty array removes direct export access. The share path is immutable and cannot be supplied. A renamed share must remain unique within the service.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /1.3/file-storage/{service-uuid}/shares/{share-name} (the `ModifyFileStorageShare` operationId).
 	ModifyFileStorageShareWithResponse(ctx context.Context, serviceUuid ModifyFileStorageShareServiceUuid, shareName ModifyFileStorageShareShareName, body ModifyFileStorageShareJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyFileStorageShareResp, error)
 
-	// ListFileStorageAclsWithResponse List ACLs
+	// ListFileStorageAclsWithResponse List share ACL entries
 	//
-	// Returns a list of available ACLs by given {service_uuid} and {share_name}.
+	// Returns the access-control entries for the NFS export of share `{share-name}` on the File Storage service identified by `{service-uuid}`, ordered by target.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /1.3/file-storage/{service-uuid}/shares/{share-name}/acl (the `ListFileStorageAcls` operationId).
 	ListFileStorageAclsWithResponse(ctx context.Context, serviceUuid ListFileStorageAclsServiceUuid, shareName ListFileStorageAclsShareName, reqEditors ...RequestEditorFn) (*ListFileStorageAclsResp, error)
 
-	// CreateFileStorageAclWithBodyWithResponse Create ACL
+	// CreateFileStorageAclWithBodyWithResponse Create a share ACL entry
 	//
-	// Creates a new share ACL by given {service_uuid} and {share_name}.
+	// Creates an access-control entry for the NFS export of share `{share-name}` on the File Storage service identified by `{service-uuid}`. The entry name and target must each be unique within the share. A target is an IP address, CIDR network prefix, or `*`; `ro` grants read-only access and `rw` grants read-write access. For nested shares, matching parent and child rules combine and the most permissive permission determines effective access.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /1.3/file-storage/{service-uuid}/shares/{share-name}/acl (the `CreateFileStorageAcl` operationId).
 	CreateFileStorageAclWithBodyWithResponse(ctx context.Context, serviceUuid CreateFileStorageAclServiceUuid, shareName CreateFileStorageAclShareName, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateFileStorageAclResp, error)
 
-	// CreateFileStorageAclWithResponse Create ACL
+	// CreateFileStorageAclWithResponse Create a share ACL entry
 	//
-	// Creates a new share ACL by given {service_uuid} and {share_name}.
+	// Creates an access-control entry for the NFS export of share `{share-name}` on the File Storage service identified by `{service-uuid}`. The entry name and target must each be unique within the share. A target is an IP address, CIDR network prefix, or `*`; `ro` grants read-only access and `rw` grants read-write access. For nested shares, matching parent and child rules combine and the most permissive permission determines effective access.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /1.3/file-storage/{service-uuid}/shares/{share-name}/acl (the `CreateFileStorageAcl` operationId).
 	CreateFileStorageAclWithResponse(ctx context.Context, serviceUuid CreateFileStorageAclServiceUuid, shareName CreateFileStorageAclShareName, body CreateFileStorageAclJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateFileStorageAclResp, error)
 
-	// DeleteFileStorageAclWithResponse Delete ACL
+	// DeleteFileStorageAclWithResponse Delete a share ACL entry
 	//
-	// Deletes existing ACL by given {service_uuid}, {share_name} and {acl_name}.
+	// Removes the access-control entry named `{acl-name}` from share `{share-name}` on the File Storage service identified by `{service-uuid}`. Removing the final entry leaves the share without direct NFS export access, although a nested share may remain visible through a parent export.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /1.3/file-storage/{service-uuid}/shares/{share-name}/acl/{acl-name} (the `DeleteFileStorageAcl` operationId).
 	DeleteFileStorageAclWithResponse(ctx context.Context, serviceUuid DeleteFileStorageAclServiceUuid, shareName DeleteFileStorageAclShareName, aclName DeleteFileStorageAclAclName, reqEditors ...RequestEditorFn) (*DeleteFileStorageAclResp, error)
 
-	// GetFileStorageAclWithResponse Get ACL details
+	// GetFileStorageAclWithResponse Get a share ACL entry
 	//
-	// Returns ACL details by given {service_uuid}, {share_name} and {acl_name}.
+	// Returns the access-control entry named `{acl-name}` from share `{share-name}` on the File Storage service identified by `{service-uuid}`. ACL entry names are unique within a share.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /1.3/file-storage/{service-uuid}/shares/{share-name}/acl/{acl-name} (the `GetFileStorageAcl` operationId).
 	GetFileStorageAclWithResponse(ctx context.Context, serviceUuid GetFileStorageAclServiceUuid, shareName GetFileStorageAclShareName, aclName GetFileStorageAclAclName, reqEditors ...RequestEditorFn) (*GetFileStorageAclResp, error)
 
-	// ModifyFileStorageAclWithBodyWithResponse Modify ACL
+	// ModifyFileStorageAclWithBodyWithResponse Modify a share ACL entry
 	//
-	// Modifies existing ACL by given {service_uuid}, {share_name} and {acl_name}.
+	// Partially modifies the access-control entry named `{acl-name}` on share `{share-name}` of the File Storage service identified by `{service-uuid}`. Omitted fields remain unchanged and `null` is not accepted. The resulting name and target must each remain unique within the share. A target is an IP address, CIDR network prefix, or `*`; permission is `ro` for read-only or `rw` for read-write access.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /1.3/file-storage/{service-uuid}/shares/{share-name}/acl/{acl-name} (the `ModifyFileStorageAcl` operationId).
 	ModifyFileStorageAclWithBodyWithResponse(ctx context.Context, serviceUuid ModifyFileStorageAclServiceUuid, shareName ModifyFileStorageAclShareName, aclName ModifyFileStorageAclAclName, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ModifyFileStorageAclResp, error)
 
-	// ModifyFileStorageAclWithResponse Modify ACL
+	// ModifyFileStorageAclWithResponse Modify a share ACL entry
 	//
-	// Modifies existing ACL by given {service_uuid}, {share_name} and {acl_name}.
+	// Partially modifies the access-control entry named `{acl-name}` on share `{share-name}` of the File Storage service identified by `{service-uuid}`. Omitted fields remain unchanged and `null` is not accepted. The resulting name and target must each remain unique within the share. A target is an IP address, CIDR network prefix, or `*`; permission is `ro` for read-only or `rw` for read-write access.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -2581,18 +2593,32 @@ type FileStorageClientWithResponsesInterface interface {
 	ModifyFileStorageAclWithResponse(ctx context.Context, serviceUuid ModifyFileStorageAclServiceUuid, shareName ModifyFileStorageAclShareName, aclName ModifyFileStorageAclAclName, body ModifyFileStorageAclJSONRequestBody, reqEditors ...RequestEditorFn) (*ModifyFileStorageAclResp, error)
 }
 
+// ListFileStoragesResp200Headers the declared response headers of an HTTP 200 response for ListFileStorages
+type ListFileStoragesResp200Headers struct {
+	UpCloudTotalCount int
+}
+
 type ListFileStoragesResp struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ListFileStorages200
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ListFileStorages400
 	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationproblemJSONDefault *ListFileStoragesDefault
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *ListFileStoragesResp200Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r ListFileStoragesResp) GetJSON200() *ListFileStorages200 {
 	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ListFileStoragesResp) GetApplicationproblemJSON400() *ListFileStorages400 {
+	return r.ApplicationproblemJSON400
 }
 
 // GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
@@ -2634,6 +2660,10 @@ type CreateFileStorageResp struct {
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *CreateFileStorage201
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *CreateFileStorage400
+	// ApplicationproblemJSON402 the response for an HTTP 402 `application/problem+json` response
+	ApplicationproblemJSON402 *CreateFileStorage402
 	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationproblemJSONDefault *CreateFileStorageDefault
 }
@@ -2641,6 +2671,16 @@ type CreateFileStorageResp struct {
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
 func (r CreateFileStorageResp) GetJSON201() *CreateFileStorage201 {
 	return r.JSON201
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r CreateFileStorageResp) GetApplicationproblemJSON400() *CreateFileStorage400 {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON402 returns the response for an HTTP 402 `application/problem+json` response
+func (r CreateFileStorageResp) GetApplicationproblemJSON402() *CreateFileStorage402 {
+	return r.ApplicationproblemJSON402
 }
 
 // GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
@@ -2680,8 +2720,15 @@ func (r CreateFileStorageResp) ContentType() string {
 type DeleteFileStorageResp struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *DeleteFileStorage404
 	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationproblemJSONDefault *DeleteFileStorageDefault
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DeleteFileStorageResp) GetApplicationproblemJSON404() *DeleteFileStorage404 {
+	return r.ApplicationproblemJSON404
 }
 
 // GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
@@ -2723,6 +2770,8 @@ type GetFileStorageResp struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *GetFileStorage200
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *GetFileStorage404
 	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationproblemJSONDefault *GetFileStorageDefault
 }
@@ -2730,6 +2779,11 @@ type GetFileStorageResp struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetFileStorageResp) GetJSON200() *GetFileStorage200 {
 	return r.JSON200
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetFileStorageResp) GetApplicationproblemJSON404() *GetFileStorage404 {
+	return r.ApplicationproblemJSON404
 }
 
 // GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
@@ -2771,6 +2825,12 @@ type ModifyFileStorageResp struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ModifyFileStorage200
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ModifyFileStorage400
+	// ApplicationproblemJSON402 the response for an HTTP 402 `application/problem+json` response
+	ApplicationproblemJSON402 *ModifyFileStorage402
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ModifyFileStorage404
 	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationproblemJSONDefault *ModifyFileStorageDefault
 }
@@ -2778,6 +2838,21 @@ type ModifyFileStorageResp struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r ModifyFileStorageResp) GetJSON200() *ModifyFileStorage200 {
 	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ModifyFileStorageResp) GetApplicationproblemJSON400() *ModifyFileStorage400 {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON402 returns the response for an HTTP 402 `application/problem+json` response
+func (r ModifyFileStorageResp) GetApplicationproblemJSON402() *ModifyFileStorage402 {
+	return r.ApplicationproblemJSON402
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ModifyFileStorageResp) GetApplicationproblemJSON404() *ModifyFileStorage404 {
+	return r.ApplicationproblemJSON404
 }
 
 // GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
@@ -2819,6 +2894,12 @@ type ReplaceFileStorageResp struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ReplaceFileStorage200
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ReplaceFileStorage400
+	// ApplicationproblemJSON402 the response for an HTTP 402 `application/problem+json` response
+	ApplicationproblemJSON402 *ReplaceFileStorage402
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ReplaceFileStorage404
 	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationproblemJSONDefault *ReplaceFileStorageDefault
 }
@@ -2826,6 +2907,21 @@ type ReplaceFileStorageResp struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r ReplaceFileStorageResp) GetJSON200() *ReplaceFileStorage200 {
 	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ReplaceFileStorageResp) GetApplicationproblemJSON400() *ReplaceFileStorage400 {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON402 returns the response for an HTTP 402 `application/problem+json` response
+func (r ReplaceFileStorageResp) GetApplicationproblemJSON402() *ReplaceFileStorage402 {
+	return r.ApplicationproblemJSON402
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ReplaceFileStorageResp) GetApplicationproblemJSON404() *ReplaceFileStorage404 {
+	return r.ApplicationproblemJSON404
 }
 
 // GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
@@ -2867,6 +2963,8 @@ type GetFileStorageCurrentStateResp struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *GetFileStorageCurrentState200
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *GetFileStorageCurrentState404
 	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationproblemJSONDefault *GetFileStorageCurrentStateDefault
 }
@@ -2874,6 +2972,11 @@ type GetFileStorageCurrentStateResp struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetFileStorageCurrentStateResp) GetJSON200() *GetFileStorageCurrentState200 {
 	return r.JSON200
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetFileStorageCurrentStateResp) GetApplicationproblemJSON404() *GetFileStorageCurrentState404 {
+	return r.ApplicationproblemJSON404
 }
 
 // GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
@@ -2915,6 +3018,8 @@ type ListFileStorageLabelsResp struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ListFileStorageLabels200
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ListFileStorageLabels404
 	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationproblemJSONDefault *ListFileStorageLabelsDefault
 }
@@ -2922,6 +3027,11 @@ type ListFileStorageLabelsResp struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r ListFileStorageLabelsResp) GetJSON200() *ListFileStorageLabels200 {
 	return r.JSON200
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ListFileStorageLabelsResp) GetApplicationproblemJSON404() *ListFileStorageLabels404 {
+	return r.ApplicationproblemJSON404
 }
 
 // GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
@@ -2963,6 +3073,12 @@ type CreateFileStorageLabelResp struct {
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *CreateFileStorageLabel201
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *CreateFileStorageLabel400
+	// ApplicationproblemJSON402 the response for an HTTP 402 `application/problem+json` response
+	ApplicationproblemJSON402 *CreateFileStorageLabel402
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *CreateFileStorageLabel404
 	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationproblemJSONDefault *CreateFileStorageLabelDefault
 }
@@ -2970,6 +3086,21 @@ type CreateFileStorageLabelResp struct {
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
 func (r CreateFileStorageLabelResp) GetJSON201() *CreateFileStorageLabel201 {
 	return r.JSON201
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r CreateFileStorageLabelResp) GetApplicationproblemJSON400() *CreateFileStorageLabel400 {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON402 returns the response for an HTTP 402 `application/problem+json` response
+func (r CreateFileStorageLabelResp) GetApplicationproblemJSON402() *CreateFileStorageLabel402 {
+	return r.ApplicationproblemJSON402
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r CreateFileStorageLabelResp) GetApplicationproblemJSON404() *CreateFileStorageLabel404 {
+	return r.ApplicationproblemJSON404
 }
 
 // GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
@@ -3009,8 +3140,15 @@ func (r CreateFileStorageLabelResp) ContentType() string {
 type DeleteFileStorageLabelResp struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *DeleteFileStorageLabel404
 	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationproblemJSONDefault *DeleteFileStorageLabelDefault
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DeleteFileStorageLabelResp) GetApplicationproblemJSON404() *DeleteFileStorageLabel404 {
+	return r.ApplicationproblemJSON404
 }
 
 // GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
@@ -3052,6 +3190,8 @@ type GetFileStorageLabelResp struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *GetFileStorageLabel200
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *GetFileStorageLabel404
 	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationproblemJSONDefault *GetFileStorageLabelDefault
 }
@@ -3059,6 +3199,11 @@ type GetFileStorageLabelResp struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetFileStorageLabelResp) GetJSON200() *GetFileStorageLabel200 {
 	return r.JSON200
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetFileStorageLabelResp) GetApplicationproblemJSON404() *GetFileStorageLabel404 {
+	return r.ApplicationproblemJSON404
 }
 
 // GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
@@ -3100,6 +3245,12 @@ type ModifyFileStorageLabelResp struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ModifyFileStorageLabel200
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ModifyFileStorageLabel400
+	// ApplicationproblemJSON402 the response for an HTTP 402 `application/problem+json` response
+	ApplicationproblemJSON402 *ModifyFileStorageLabel402
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ModifyFileStorageLabel404
 	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationproblemJSONDefault *ModifyFileStorageLabelDefault
 }
@@ -3107,6 +3258,21 @@ type ModifyFileStorageLabelResp struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r ModifyFileStorageLabelResp) GetJSON200() *ModifyFileStorageLabel200 {
 	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ModifyFileStorageLabelResp) GetApplicationproblemJSON400() *ModifyFileStorageLabel400 {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON402 returns the response for an HTTP 402 `application/problem+json` response
+func (r ModifyFileStorageLabelResp) GetApplicationproblemJSON402() *ModifyFileStorageLabel402 {
+	return r.ApplicationproblemJSON402
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ModifyFileStorageLabelResp) GetApplicationproblemJSON404() *ModifyFileStorageLabel404 {
+	return r.ApplicationproblemJSON404
 }
 
 // GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
@@ -3148,6 +3314,8 @@ type ListFileStorageNetworksResp struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ListFileStorageNetworks200
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ListFileStorageNetworks404
 	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationproblemJSONDefault *ListFileStorageNetworksDefault
 }
@@ -3155,6 +3323,11 @@ type ListFileStorageNetworksResp struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r ListFileStorageNetworksResp) GetJSON200() *ListFileStorageNetworks200 {
 	return r.JSON200
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ListFileStorageNetworksResp) GetApplicationproblemJSON404() *ListFileStorageNetworks404 {
+	return r.ApplicationproblemJSON404
 }
 
 // GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
@@ -3196,6 +3369,12 @@ type CreateFileStorageNetworkResp struct {
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *CreateFileStorageNetwork201
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *CreateFileStorageNetwork400
+	// ApplicationproblemJSON402 the response for an HTTP 402 `application/problem+json` response
+	ApplicationproblemJSON402 *CreateFileStorageNetwork402
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *CreateFileStorageNetwork404
 	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationproblemJSONDefault *CreateFileStorageNetworkDefault
 }
@@ -3203,6 +3382,21 @@ type CreateFileStorageNetworkResp struct {
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
 func (r CreateFileStorageNetworkResp) GetJSON201() *CreateFileStorageNetwork201 {
 	return r.JSON201
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r CreateFileStorageNetworkResp) GetApplicationproblemJSON400() *CreateFileStorageNetwork400 {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON402 returns the response for an HTTP 402 `application/problem+json` response
+func (r CreateFileStorageNetworkResp) GetApplicationproblemJSON402() *CreateFileStorageNetwork402 {
+	return r.ApplicationproblemJSON402
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r CreateFileStorageNetworkResp) GetApplicationproblemJSON404() *CreateFileStorageNetwork404 {
+	return r.ApplicationproblemJSON404
 }
 
 // GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
@@ -3242,8 +3436,15 @@ func (r CreateFileStorageNetworkResp) ContentType() string {
 type DeleteFileStorageNetworkResp struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *DeleteFileStorageNetwork404
 	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationproblemJSONDefault *DeleteFileStorageNetworkDefault
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DeleteFileStorageNetworkResp) GetApplicationproblemJSON404() *DeleteFileStorageNetwork404 {
+	return r.ApplicationproblemJSON404
 }
 
 // GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
@@ -3285,6 +3486,8 @@ type GetFileStorageNetworkResp struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *GetFileStorageNetwork200
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *GetFileStorageNetwork404
 	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationproblemJSONDefault *GetFileStorageNetworkDefault
 }
@@ -3292,6 +3495,11 @@ type GetFileStorageNetworkResp struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetFileStorageNetworkResp) GetJSON200() *GetFileStorageNetwork200 {
 	return r.JSON200
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetFileStorageNetworkResp) GetApplicationproblemJSON404() *GetFileStorageNetwork404 {
+	return r.ApplicationproblemJSON404
 }
 
 // GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
@@ -3333,6 +3541,12 @@ type ModifyFileStorageNetworkResp struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ModifyFileStorageNetwork200
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ModifyFileStorageNetwork400
+	// ApplicationproblemJSON402 the response for an HTTP 402 `application/problem+json` response
+	ApplicationproblemJSON402 *ModifyFileStorageNetwork402
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ModifyFileStorageNetwork404
 	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationproblemJSONDefault *ModifyFileStorageNetworkDefault
 }
@@ -3340,6 +3554,21 @@ type ModifyFileStorageNetworkResp struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r ModifyFileStorageNetworkResp) GetJSON200() *ModifyFileStorageNetwork200 {
 	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ModifyFileStorageNetworkResp) GetApplicationproblemJSON400() *ModifyFileStorageNetwork400 {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON402 returns the response for an HTTP 402 `application/problem+json` response
+func (r ModifyFileStorageNetworkResp) GetApplicationproblemJSON402() *ModifyFileStorageNetwork402 {
+	return r.ApplicationproblemJSON402
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ModifyFileStorageNetworkResp) GetApplicationproblemJSON404() *ModifyFileStorageNetwork404 {
+	return r.ApplicationproblemJSON404
 }
 
 // GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
@@ -3381,6 +3610,8 @@ type ListFileStorageSharesResp struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ListFileStorageShares200
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ListFileStorageShares404
 	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationproblemJSONDefault *ListFileStorageSharesDefault
 }
@@ -3388,6 +3619,11 @@ type ListFileStorageSharesResp struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r ListFileStorageSharesResp) GetJSON200() *ListFileStorageShares200 {
 	return r.JSON200
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ListFileStorageSharesResp) GetApplicationproblemJSON404() *ListFileStorageShares404 {
+	return r.ApplicationproblemJSON404
 }
 
 // GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
@@ -3429,6 +3665,12 @@ type CreateFileStorageShareResp struct {
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *CreateFileStorageShare201
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *CreateFileStorageShare400
+	// ApplicationproblemJSON402 the response for an HTTP 402 `application/problem+json` response
+	ApplicationproblemJSON402 *CreateFileStorageShare402
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *CreateFileStorageShare404
 	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationproblemJSONDefault *CreateFileStorageShareDefault
 }
@@ -3436,6 +3678,21 @@ type CreateFileStorageShareResp struct {
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
 func (r CreateFileStorageShareResp) GetJSON201() *CreateFileStorageShare201 {
 	return r.JSON201
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r CreateFileStorageShareResp) GetApplicationproblemJSON400() *CreateFileStorageShare400 {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON402 returns the response for an HTTP 402 `application/problem+json` response
+func (r CreateFileStorageShareResp) GetApplicationproblemJSON402() *CreateFileStorageShare402 {
+	return r.ApplicationproblemJSON402
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r CreateFileStorageShareResp) GetApplicationproblemJSON404() *CreateFileStorageShare404 {
+	return r.ApplicationproblemJSON404
 }
 
 // GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
@@ -3475,8 +3732,22 @@ func (r CreateFileStorageShareResp) ContentType() string {
 type DeleteFileStorageShareResp struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *DeleteFileStorageShare400
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *DeleteFileStorageShare404
 	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationproblemJSONDefault *DeleteFileStorageShareDefault
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r DeleteFileStorageShareResp) GetApplicationproblemJSON400() *DeleteFileStorageShare400 {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DeleteFileStorageShareResp) GetApplicationproblemJSON404() *DeleteFileStorageShare404 {
+	return r.ApplicationproblemJSON404
 }
 
 // GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
@@ -3518,6 +3789,8 @@ type GetFileStorageShareResp struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *GetFileStorageShare200
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *GetFileStorageShare404
 	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationproblemJSONDefault *GetFileStorageShareDefault
 }
@@ -3525,6 +3798,11 @@ type GetFileStorageShareResp struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetFileStorageShareResp) GetJSON200() *GetFileStorageShare200 {
 	return r.JSON200
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetFileStorageShareResp) GetApplicationproblemJSON404() *GetFileStorageShare404 {
+	return r.ApplicationproblemJSON404
 }
 
 // GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
@@ -3566,6 +3844,12 @@ type ModifyFileStorageShareResp struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ModifyFileStorageShare200
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ModifyFileStorageShare400
+	// ApplicationproblemJSON402 the response for an HTTP 402 `application/problem+json` response
+	ApplicationproblemJSON402 *ModifyFileStorageShare402
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ModifyFileStorageShare404
 	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationproblemJSONDefault *ModifyFileStorageShareDefault
 }
@@ -3573,6 +3857,21 @@ type ModifyFileStorageShareResp struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r ModifyFileStorageShareResp) GetJSON200() *ModifyFileStorageShare200 {
 	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ModifyFileStorageShareResp) GetApplicationproblemJSON400() *ModifyFileStorageShare400 {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON402 returns the response for an HTTP 402 `application/problem+json` response
+func (r ModifyFileStorageShareResp) GetApplicationproblemJSON402() *ModifyFileStorageShare402 {
+	return r.ApplicationproblemJSON402
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ModifyFileStorageShareResp) GetApplicationproblemJSON404() *ModifyFileStorageShare404 {
+	return r.ApplicationproblemJSON404
 }
 
 // GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
@@ -3614,6 +3913,8 @@ type ListFileStorageAclsResp struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ListFileStorageAcls200
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ListFileStorageAcls404
 	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationproblemJSONDefault *ListFileStorageAclsDefault
 }
@@ -3621,6 +3922,11 @@ type ListFileStorageAclsResp struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r ListFileStorageAclsResp) GetJSON200() *ListFileStorageAcls200 {
 	return r.JSON200
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ListFileStorageAclsResp) GetApplicationproblemJSON404() *ListFileStorageAcls404 {
+	return r.ApplicationproblemJSON404
 }
 
 // GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
@@ -3662,6 +3968,12 @@ type CreateFileStorageAclResp struct {
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *CreateFileStorageAcl201
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *CreateFileStorageAcl400
+	// ApplicationproblemJSON402 the response for an HTTP 402 `application/problem+json` response
+	ApplicationproblemJSON402 *CreateFileStorageAcl402
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *CreateFileStorageAcl404
 	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationproblemJSONDefault *CreateFileStorageAclDefault
 }
@@ -3669,6 +3981,21 @@ type CreateFileStorageAclResp struct {
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
 func (r CreateFileStorageAclResp) GetJSON201() *CreateFileStorageAcl201 {
 	return r.JSON201
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r CreateFileStorageAclResp) GetApplicationproblemJSON400() *CreateFileStorageAcl400 {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON402 returns the response for an HTTP 402 `application/problem+json` response
+func (r CreateFileStorageAclResp) GetApplicationproblemJSON402() *CreateFileStorageAcl402 {
+	return r.ApplicationproblemJSON402
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r CreateFileStorageAclResp) GetApplicationproblemJSON404() *CreateFileStorageAcl404 {
+	return r.ApplicationproblemJSON404
 }
 
 // GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
@@ -3708,8 +4035,15 @@ func (r CreateFileStorageAclResp) ContentType() string {
 type DeleteFileStorageAclResp struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *DeleteFileStorageAcl404
 	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationproblemJSONDefault *DeleteFileStorageAclDefault
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DeleteFileStorageAclResp) GetApplicationproblemJSON404() *DeleteFileStorageAcl404 {
+	return r.ApplicationproblemJSON404
 }
 
 // GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
@@ -3751,6 +4085,8 @@ type GetFileStorageAclResp struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *GetFileStorageAcl200
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *GetFileStorageAcl404
 	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationproblemJSONDefault *GetFileStorageAclDefault
 }
@@ -3758,6 +4094,11 @@ type GetFileStorageAclResp struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetFileStorageAclResp) GetJSON200() *GetFileStorageAcl200 {
 	return r.JSON200
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetFileStorageAclResp) GetApplicationproblemJSON404() *GetFileStorageAcl404 {
+	return r.ApplicationproblemJSON404
 }
 
 // GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
@@ -3799,6 +4140,12 @@ type ModifyFileStorageAclResp struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ModifyFileStorageAcl200
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ModifyFileStorageAcl400
+	// ApplicationproblemJSON402 the response for an HTTP 402 `application/problem+json` response
+	ApplicationproblemJSON402 *ModifyFileStorageAcl402
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ModifyFileStorageAcl404
 	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationproblemJSONDefault *ModifyFileStorageAclDefault
 }
@@ -3806,6 +4153,21 @@ type ModifyFileStorageAclResp struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r ModifyFileStorageAclResp) GetJSON200() *ModifyFileStorageAcl200 {
 	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ModifyFileStorageAclResp) GetApplicationproblemJSON400() *ModifyFileStorageAcl400 {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON402 returns the response for an HTTP 402 `application/problem+json` response
+func (r ModifyFileStorageAclResp) GetApplicationproblemJSON402() *ModifyFileStorageAcl402 {
+	return r.ApplicationproblemJSON402
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ModifyFileStorageAclResp) GetApplicationproblemJSON404() *ModifyFileStorageAcl404 {
+	return r.ApplicationproblemJSON404
 }
 
 // GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
@@ -3842,9 +4204,9 @@ func (r ModifyFileStorageAclResp) ContentType() string {
 	return ""
 }
 
-// ListFileStoragesWithResponse List services
+// ListFileStoragesWithResponse List File Storage services
 //
-// Returns a list of File Storage services.
+// Returns File Storage services in the customer account. Results can be paginated, sorted by creation time, and filtered by one or more labels. When multiple `label` parameters are supplied, a service must match every filter.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -3857,9 +4219,9 @@ func (c *ClientWithResponses) ListFileStoragesWithResponse(ctx context.Context, 
 	return ParseListFileStoragesResp(rsp)
 }
 
-// CreateFileStorageWithBodyWithResponse Create service
+// CreateFileStorageWithBodyWithResponse Create a File Storage service
 //
-// Creates a new File Storage service.
+// Creates a File Storage service that exposes shares over NFS. The service name must be unique within the customer account. Creation is asynchronous: the returned service initially has the pending operational state while its resources are provisioned.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -3872,9 +4234,9 @@ func (c *ClientWithResponses) CreateFileStorageWithBodyWithResponse(ctx context.
 	return ParseCreateFileStorageResp(rsp)
 }
 
-// CreateFileStorageWithResponse Create service
+// CreateFileStorageWithResponse Create a File Storage service
 //
-// Creates a new File Storage service.
+// Creates a File Storage service that exposes shares over NFS. The service name must be unique within the customer account. Creation is asynchronous: the returned service initially has the pending operational state while its resources are provisioned.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -3887,9 +4249,9 @@ func (c *ClientWithResponses) CreateFileStorageWithResponse(ctx context.Context,
 	return ParseCreateFileStorageResp(rsp)
 }
 
-// DeleteFileStorageWithResponse Delete service
+// DeleteFileStorageWithResponse Delete a File Storage service
 //
-// Deletes existing File Storage service by given {service_uuid}.
+// Schedules the File Storage service identified by `{service-uuid}` for asynchronous deletion. The service enters its deletion lifecycle after this request and its storage resources are subsequently torn down.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -3902,9 +4264,9 @@ func (c *ClientWithResponses) DeleteFileStorageWithResponse(ctx context.Context,
 	return ParseDeleteFileStorageResp(rsp)
 }
 
-// GetFileStorageWithResponse Get service details
+// GetFileStorageWithResponse Get File Storage service details
 //
-// Returns managed File Storage details by given {service_uuid}.
+// Returns the desired configuration, lifecycle state, and latest available capacity metrics for the File Storage service identified by `{service-uuid}`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -3917,9 +4279,9 @@ func (c *ClientWithResponses) GetFileStorageWithResponse(ctx context.Context, se
 	return ParseGetFileStorageResp(rsp)
 }
 
-// ModifyFileStorageWithBodyWithResponse Modify service
+// ModifyFileStorageWithBodyWithResponse Modify File Storage service configuration
 //
-// Modifies existing File Storage service by given {service_uuid}.
+// Partially modifies the mutable configuration of the File Storage service identified by `{service-uuid}` using JSON Merge Patch semantics. Omitted fields remain unchanged. A supplied `networks` or `labels` array replaces the complete collection; an empty array or `null` clears that collection. The service size can be increased but not reduced. The service zone, encryption setting, and shares cannot be modified by this operation.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -3932,9 +4294,9 @@ func (c *ClientWithResponses) ModifyFileStorageWithBodyWithResponse(ctx context.
 	return ParseModifyFileStorageResp(rsp)
 }
 
-// ModifyFileStorageWithResponse Modify service
+// ModifyFileStorageWithResponse Modify File Storage service configuration
 //
-// Modifies existing File Storage service by given {service_uuid}.
+// Partially modifies the mutable configuration of the File Storage service identified by `{service-uuid}` using JSON Merge Patch semantics. Omitted fields remain unchanged. A supplied `networks` or `labels` array replaces the complete collection; an empty array or `null` clears that collection. The service size can be increased but not reduced. The service zone, encryption setting, and shares cannot be modified by this operation.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -3947,9 +4309,9 @@ func (c *ClientWithResponses) ModifyFileStorageWithResponse(ctx context.Context,
 	return ParseModifyFileStorageResp(rsp)
 }
 
-// ReplaceFileStorageWithBodyWithResponse Replace service
+// ReplaceFileStorageWithBodyWithResponse Replace File Storage service configuration
 //
-// Replaces existing File Storage service by given {service_uuid}.
+// Replaces the mutable configuration of the File Storage service identified by `{service-uuid}`. `name`, `configured_status`, and `size_gib` are required. The `networks` and `labels` collections are replaced in full; omitting either collection clears it. The service size can be increased but not reduced. The service zone, encryption setting, and shares are not changed by this operation.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -3962,9 +4324,9 @@ func (c *ClientWithResponses) ReplaceFileStorageWithBodyWithResponse(ctx context
 	return ParseReplaceFileStorageResp(rsp)
 }
 
-// ReplaceFileStorageWithResponse Replace service
+// ReplaceFileStorageWithResponse Replace File Storage service configuration
 //
-// Replaces existing File Storage service by given {service_uuid}.
+// Replaces the mutable configuration of the File Storage service identified by `{service-uuid}`. `name`, `configured_status`, and `size_gib` are required. The `networks` and `labels` collections are replaced in full; omitting either collection clears it. The service size can be increased but not reduced. The service zone, encryption setting, and shares are not changed by this operation.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -3977,9 +4339,9 @@ func (c *ClientWithResponses) ReplaceFileStorageWithResponse(ctx context.Context
 	return ParseReplaceFileStorageResp(rsp)
 }
 
-// GetFileStorageCurrentStateWithResponse Get service current state
+// GetFileStorageCurrentStateWithResponse Get the applied File Storage service state
 //
-// Returns the current state of the File Storage service by given {service_uuid}.
+// Returns the latest successfully reported state of the File Storage service identified by `{service-uuid}` after configuration has been applied to the primary storage instance. Newly requested changes can appear in the regular service response before they appear here. A service without an applied-state snapshot returns `404`; this normally occurs before it has reached the `running` operational state.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -3992,9 +4354,9 @@ func (c *ClientWithResponses) GetFileStorageCurrentStateWithResponse(ctx context
 	return ParseGetFileStorageCurrentStateResp(rsp)
 }
 
-// ListFileStorageLabelsWithResponse List labels
+// ListFileStorageLabelsWithResponse List service labels
 //
-// Returns a list of available service labels by given {service_uuid}.
+// Returns the labels attached to the File Storage service identified by `{service-uuid}`. An empty service label collection is returned as an empty array.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -4007,9 +4369,9 @@ func (c *ClientWithResponses) ListFileStorageLabelsWithResponse(ctx context.Cont
 	return ParseListFileStorageLabelsResp(rsp)
 }
 
-// CreateFileStorageLabelWithBodyWithResponse Create label
+// CreateFileStorageLabelWithBodyWithResponse Create a service label
 //
-// Creates a new label by given {service_uuid}. Labels are used for service filtering.
+// Creates a label on the File Storage service identified by `{service-uuid}`. A service can have at most 255 labels, and each key must be unique within the service regardless of case. Labels can filter the service list by key existence or an exact key-value match; repeated filters must all match.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -4022,9 +4384,9 @@ func (c *ClientWithResponses) CreateFileStorageLabelWithBodyWithResponse(ctx con
 	return ParseCreateFileStorageLabelResp(rsp)
 }
 
-// CreateFileStorageLabelWithResponse Create label
+// CreateFileStorageLabelWithResponse Create a service label
 //
-// Creates a new label by given {service_uuid}. Labels are used for service filtering.
+// Creates a label on the File Storage service identified by `{service-uuid}`. A service can have at most 255 labels, and each key must be unique within the service regardless of case. Labels can filter the service list by key existence or an exact key-value match; repeated filters must all match.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -4037,9 +4399,9 @@ func (c *ClientWithResponses) CreateFileStorageLabelWithResponse(ctx context.Con
 	return ParseCreateFileStorageLabelResp(rsp)
 }
 
-// DeleteFileStorageLabelWithResponse Delete label
+// DeleteFileStorageLabelWithResponse Delete a service label
 //
-// Deletes existing label by given {service_uuid} and {key}.
+// Removes the label identified by `{label-key}` from the File Storage service identified by `{service-uuid}`. Future service-list label filters no longer match the removed key or key-value pair. Label-key lookup is case-insensitive.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -4052,9 +4414,9 @@ func (c *ClientWithResponses) DeleteFileStorageLabelWithResponse(ctx context.Con
 	return ParseDeleteFileStorageLabelResp(rsp)
 }
 
-// GetFileStorageLabelWithResponse Get label details
+// GetFileStorageLabelWithResponse Get a service label
 //
-// Returns label details by given {service_uuid} and {key}.
+// Returns the label identified by `{label-key}` from the File Storage service identified by `{service-uuid}`. Label keys are unique within a service and lookup is case-insensitive; the response contains the stored key casing.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -4067,9 +4429,9 @@ func (c *ClientWithResponses) GetFileStorageLabelWithResponse(ctx context.Contex
 	return ParseGetFileStorageLabelResp(rsp)
 }
 
-// ModifyFileStorageLabelWithBodyWithResponse Modify label
+// ModifyFileStorageLabelWithBodyWithResponse Modify a service label
 //
-// Modifies existing label by given {service_uuid} and {key}.
+// Modifies the label identified by `{label-key}` on the File Storage service identified by `{service-uuid}`. Supply both `key` and `value`: the current implementation replaces an omitted field with an empty string rather than preserving it. Supplying `value` as `null` also stores an empty string and does not delete the label. The resulting key must remain unique within the service regardless of case.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -4082,9 +4444,9 @@ func (c *ClientWithResponses) ModifyFileStorageLabelWithBodyWithResponse(ctx con
 	return ParseModifyFileStorageLabelResp(rsp)
 }
 
-// ModifyFileStorageLabelWithResponse Modify label
+// ModifyFileStorageLabelWithResponse Modify a service label
 //
-// Modifies existing label by given {service_uuid} and {key}.
+// Modifies the label identified by `{label-key}` on the File Storage service identified by `{service-uuid}`. Supply both `key` and `value`: the current implementation replaces an omitted field with an empty string rather than preserving it. Supplying `value` as `null` also stores an empty string and does not delete the label. The resulting key must remain unique within the service regardless of case.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -4097,9 +4459,9 @@ func (c *ClientWithResponses) ModifyFileStorageLabelWithResponse(ctx context.Con
 	return ParseModifyFileStorageLabelResp(rsp)
 }
 
-// ListFileStorageNetworksWithResponse List networks
+// ListFileStorageNetworksWithResponse List attached networks
 //
-// Returns a list of available service networks by given {service_uuid}.
+// Returns the private networks attached to the File Storage service identified by `{service-uuid}`. The list contains at most one attachment.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -4112,9 +4474,9 @@ func (c *ClientWithResponses) ListFileStorageNetworksWithResponse(ctx context.Co
 	return ParseListFileStorageNetworksResp(rsp)
 }
 
-// CreateFileStorageNetworkWithBodyWithResponse Create network
+// CreateFileStorageNetworkWithBodyWithResponse Attach a private network
 //
-// Creates a new service network by given {service_uuid}.
+// Attaches a private network to the File Storage service identified by `{service-uuid}`. A service can have at most one attached network. The network must be accessible to the customer and in the same zone as the service, and its attachment name must be unique within the service. Only IPv4 is supported. When `ip_address` is omitted, a free address is allocated from the private network's IPv4 pool.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -4127,9 +4489,9 @@ func (c *ClientWithResponses) CreateFileStorageNetworkWithBodyWithResponse(ctx c
 	return ParseCreateFileStorageNetworkResp(rsp)
 }
 
-// CreateFileStorageNetworkWithResponse Create network
+// CreateFileStorageNetworkWithResponse Attach a private network
 //
-// Creates a new service network by given {service_uuid}.
+// Attaches a private network to the File Storage service identified by `{service-uuid}`. A service can have at most one attached network. The network must be accessible to the customer and in the same zone as the service, and its attachment name must be unique within the service. Only IPv4 is supported. When `ip_address` is omitted, a free address is allocated from the private network's IPv4 pool.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -4142,9 +4504,9 @@ func (c *ClientWithResponses) CreateFileStorageNetworkWithResponse(ctx context.C
 	return ParseCreateFileStorageNetworkResp(rsp)
 }
 
-// DeleteFileStorageNetworkWithResponse Delete network
+// DeleteFileStorageNetworkWithResponse Detach a private network
 //
-// Deletes existing network by given {service_uuid} and {network_name}.
+// Detaches the private network attachment named `{network-name}` from the File Storage service identified by `{service-uuid}`. This removes the service's network interface during reconciliation but does not delete the underlying private network.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -4157,9 +4519,9 @@ func (c *ClientWithResponses) DeleteFileStorageNetworkWithResponse(ctx context.C
 	return ParseDeleteFileStorageNetworkResp(rsp)
 }
 
-// GetFileStorageNetworkWithResponse Get network details
+// GetFileStorageNetworkWithResponse Get an attached network
 //
-// Returns service network details by given {service_uuid} and {network_name}.
+// Returns the private network attachment named `{network-name}` from the File Storage service identified by `{service-uuid}`. Network attachment names are scoped to a service.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -4172,9 +4534,9 @@ func (c *ClientWithResponses) GetFileStorageNetworkWithResponse(ctx context.Cont
 	return ParseGetFileStorageNetworkResp(rsp)
 }
 
-// ModifyFileStorageNetworkWithBodyWithResponse Modify network
+// ModifyFileStorageNetworkWithBodyWithResponse Modify an attached network
 //
-// Modifies existing service network by given {service_uuid} and {network_name}.
+// Partially modifies the private network attachment named `{network-name}` on the File Storage service identified by `{service-uuid}`. Omitted fields remain unchanged, including `ip_address`; `null` is not accepted. When selecting a different private network, supply an address from that network. The attachment name must remain unique within the service, the selected private network must be accessible and in the service zone, and only IPv4 is supported.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -4187,9 +4549,9 @@ func (c *ClientWithResponses) ModifyFileStorageNetworkWithBodyWithResponse(ctx c
 	return ParseModifyFileStorageNetworkResp(rsp)
 }
 
-// ModifyFileStorageNetworkWithResponse Modify network
+// ModifyFileStorageNetworkWithResponse Modify an attached network
 //
-// Modifies existing service network by given {service_uuid} and {network_name}.
+// Partially modifies the private network attachment named `{network-name}` on the File Storage service identified by `{service-uuid}`. Omitted fields remain unchanged, including `ip_address`; `null` is not accepted. When selecting a different private network, supply an address from that network. The attachment name must remain unique within the service, the selected private network must be accessible and in the service zone, and only IPv4 is supported.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -4202,9 +4564,9 @@ func (c *ClientWithResponses) ModifyFileStorageNetworkWithResponse(ctx context.C
 	return ParseModifyFileStorageNetworkResp(rsp)
 }
 
-// ListFileStorageSharesWithResponse List shares
+// ListFileStorageSharesWithResponse List NFS shares
 //
-// Returns a list of available service shares by given {service_uuid}.
+// Returns the shares on the File Storage service identified by `{service-uuid}`, ordered by path. A share undergoing asynchronous deletion remains in the list with `deleting` set to `true` until its backing directory and stored configuration have been removed.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -4217,9 +4579,9 @@ func (c *ClientWithResponses) ListFileStorageSharesWithResponse(ctx context.Cont
 	return ParseListFileStorageSharesResp(rsp)
 }
 
-// CreateFileStorageShareWithBodyWithResponse Create share
+// CreateFileStorageShareWithBodyWithResponse Create an NFS share
 //
-// Creates a new service share by given {service_uuid}.
+// Creates an NFS share on the File Storage service identified by `{service-uuid}`. The share name and immutable absolute path must each be unique within the service, which can have at most 50 active shares. The system creates the backing directory. An empty `acl` array leaves the share without direct export access, although a nested share may remain visible through a parent export. When multiple parent or child rules match a client, the most permissive permission determines effective access.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -4232,9 +4594,9 @@ func (c *ClientWithResponses) CreateFileStorageShareWithBodyWithResponse(ctx con
 	return ParseCreateFileStorageShareResp(rsp)
 }
 
-// CreateFileStorageShareWithResponse Create share
+// CreateFileStorageShareWithResponse Create an NFS share
 //
-// Creates a new service share by given {service_uuid}.
+// Creates an NFS share on the File Storage service identified by `{service-uuid}`. The share name and immutable absolute path must each be unique within the service, which can have at most 50 active shares. The system creates the backing directory. An empty `acl` array leaves the share without direct export access, although a nested share may remain visible through a parent export. When multiple parent or child rules match a client, the most permissive permission determines effective access.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -4247,9 +4609,9 @@ func (c *ClientWithResponses) CreateFileStorageShareWithResponse(ctx context.Con
 	return ParseCreateFileStorageShareResp(rsp)
 }
 
-// DeleteFileStorageShareWithResponse Delete share
+// DeleteFileStorageShareWithResponse Delete an NFS share
 //
-// Deletes existing share by given {service_uuid} and {share_name}.
+// Permanently deletes the share named `{share-name}` from the File Storage service identified by `{service-uuid}`, including its backing directory and all content below that path. Deletion is asynchronous: the share remains visible with `deleting` set to `true` until cleanup finishes. A share cannot be accepted for deletion while it contains another active share; delete nested shares first.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -4262,9 +4624,9 @@ func (c *ClientWithResponses) DeleteFileStorageShareWithResponse(ctx context.Con
 	return ParseDeleteFileStorageShareResp(rsp)
 }
 
-// GetFileStorageShareWithResponse Get share details
+// GetFileStorageShareWithResponse Get an NFS share
 //
-// Returns service share details by given {service_uuid} and {share_name}.
+// Returns the share named `{share-name}` from the File Storage service identified by `{service-uuid}`. Share names are unique within a service. A share undergoing asynchronous deletion remains addressable with `deleting` set to `true` until cleanup finishes.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -4277,9 +4639,9 @@ func (c *ClientWithResponses) GetFileStorageShareWithResponse(ctx context.Contex
 	return ParseGetFileStorageShareResp(rsp)
 }
 
-// ModifyFileStorageShareWithBodyWithResponse Modify share
+// ModifyFileStorageShareWithBodyWithResponse Modify an NFS share
 //
-// Modifies existing service share by given {service_uuid} and {share_name}.
+// Partially modifies the share named `{share-name}` on the File Storage service identified by `{service-uuid}`. Omitted fields remain unchanged and `null` is not accepted. A supplied `acl` array replaces the complete access-control collection; an empty array removes direct export access. The share path is immutable and cannot be supplied. A renamed share must remain unique within the service.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -4292,9 +4654,9 @@ func (c *ClientWithResponses) ModifyFileStorageShareWithBodyWithResponse(ctx con
 	return ParseModifyFileStorageShareResp(rsp)
 }
 
-// ModifyFileStorageShareWithResponse Modify share
+// ModifyFileStorageShareWithResponse Modify an NFS share
 //
-// Modifies existing service share by given {service_uuid} and {share_name}.
+// Partially modifies the share named `{share-name}` on the File Storage service identified by `{service-uuid}`. Omitted fields remain unchanged and `null` is not accepted. A supplied `acl` array replaces the complete access-control collection; an empty array removes direct export access. The share path is immutable and cannot be supplied. A renamed share must remain unique within the service.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -4307,9 +4669,9 @@ func (c *ClientWithResponses) ModifyFileStorageShareWithResponse(ctx context.Con
 	return ParseModifyFileStorageShareResp(rsp)
 }
 
-// ListFileStorageAclsWithResponse List ACLs
+// ListFileStorageAclsWithResponse List share ACL entries
 //
-// Returns a list of available ACLs by given {service_uuid} and {share_name}.
+// Returns the access-control entries for the NFS export of share `{share-name}` on the File Storage service identified by `{service-uuid}`, ordered by target.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -4322,9 +4684,9 @@ func (c *ClientWithResponses) ListFileStorageAclsWithResponse(ctx context.Contex
 	return ParseListFileStorageAclsResp(rsp)
 }
 
-// CreateFileStorageAclWithBodyWithResponse Create ACL
+// CreateFileStorageAclWithBodyWithResponse Create a share ACL entry
 //
-// Creates a new share ACL by given {service_uuid} and {share_name}.
+// Creates an access-control entry for the NFS export of share `{share-name}` on the File Storage service identified by `{service-uuid}`. The entry name and target must each be unique within the share. A target is an IP address, CIDR network prefix, or `*`; `ro` grants read-only access and `rw` grants read-write access. For nested shares, matching parent and child rules combine and the most permissive permission determines effective access.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -4337,9 +4699,9 @@ func (c *ClientWithResponses) CreateFileStorageAclWithBodyWithResponse(ctx conte
 	return ParseCreateFileStorageAclResp(rsp)
 }
 
-// CreateFileStorageAclWithResponse Create ACL
+// CreateFileStorageAclWithResponse Create a share ACL entry
 //
-// Creates a new share ACL by given {service_uuid} and {share_name}.
+// Creates an access-control entry for the NFS export of share `{share-name}` on the File Storage service identified by `{service-uuid}`. The entry name and target must each be unique within the share. A target is an IP address, CIDR network prefix, or `*`; `ro` grants read-only access and `rw` grants read-write access. For nested shares, matching parent and child rules combine and the most permissive permission determines effective access.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -4352,9 +4714,9 @@ func (c *ClientWithResponses) CreateFileStorageAclWithResponse(ctx context.Conte
 	return ParseCreateFileStorageAclResp(rsp)
 }
 
-// DeleteFileStorageAclWithResponse Delete ACL
+// DeleteFileStorageAclWithResponse Delete a share ACL entry
 //
-// Deletes existing ACL by given {service_uuid}, {share_name} and {acl_name}.
+// Removes the access-control entry named `{acl-name}` from share `{share-name}` on the File Storage service identified by `{service-uuid}`. Removing the final entry leaves the share without direct NFS export access, although a nested share may remain visible through a parent export.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -4367,9 +4729,9 @@ func (c *ClientWithResponses) DeleteFileStorageAclWithResponse(ctx context.Conte
 	return ParseDeleteFileStorageAclResp(rsp)
 }
 
-// GetFileStorageAclWithResponse Get ACL details
+// GetFileStorageAclWithResponse Get a share ACL entry
 //
-// Returns ACL details by given {service_uuid}, {share_name} and {acl_name}.
+// Returns the access-control entry named `{acl-name}` from share `{share-name}` on the File Storage service identified by `{service-uuid}`. ACL entry names are unique within a share.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -4382,9 +4744,9 @@ func (c *ClientWithResponses) GetFileStorageAclWithResponse(ctx context.Context,
 	return ParseGetFileStorageAclResp(rsp)
 }
 
-// ModifyFileStorageAclWithBodyWithResponse Modify ACL
+// ModifyFileStorageAclWithBodyWithResponse Modify a share ACL entry
 //
-// Modifies existing ACL by given {service_uuid}, {share_name} and {acl_name}.
+// Partially modifies the access-control entry named `{acl-name}` on share `{share-name}` of the File Storage service identified by `{service-uuid}`. Omitted fields remain unchanged and `null` is not accepted. The resulting name and target must each remain unique within the share. A target is an IP address, CIDR network prefix, or `*`; permission is `ro` for read-only or `rw` for read-write access.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -4397,9 +4759,9 @@ func (c *ClientWithResponses) ModifyFileStorageAclWithBodyWithResponse(ctx conte
 	return ParseModifyFileStorageAclResp(rsp)
 }
 
-// ModifyFileStorageAclWithResponse Modify ACL
+// ModifyFileStorageAclWithResponse Modify a share ACL entry
 //
-// Modifies existing ACL by given {service_uuid}, {share_name} and {acl_name}.
+// Partially modifies the access-control entry named `{acl-name}` on share `{share-name}` of the File Storage service identified by `{service-uuid}`. Omitted fields remain unchanged and `null` is not accepted. The resulting name and target must each remain unique within the share. A target is an IP address, CIDR network prefix, or `*`; permission is `ro` for read-only or `rw` for read-write access.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -4433,6 +4795,13 @@ func ParseListFileStoragesResp(rsp *http.Response) (*ListFileStoragesResp, error
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ListFileStorages400
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest ListFileStoragesDefault
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -4440,6 +4809,19 @@ func ParseListFileStoragesResp(rsp *http.Response) (*ListFileStoragesResp, error
 		}
 		response.ApplicationproblemJSONDefault = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers ListFileStoragesResp200Headers
+		if values := rsp.Header.Values("UpCloud-Total-Count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "UpCloud-Total-Count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.UpCloudTotalCount = value
+		}
+		response.Headers200 = &headers
 	}
 
 	return response, nil
@@ -4465,6 +4847,20 @@ func ParseCreateFileStorageResp(rsp *http.Response) (*CreateFileStorageResp, err
 			return nil, err
 		}
 		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest CreateFileStorage400
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest CreateFileStorage402
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest CreateFileStorageDefault
@@ -4494,6 +4890,13 @@ func ParseDeleteFileStorageResp(rsp *http.Response) (*DeleteFileStorageResp, err
 	switch {
 	case rsp.StatusCode == 204:
 		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest DeleteFileStorage404
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest DeleteFileStorageDefault
@@ -4528,6 +4931,13 @@ func ParseGetFileStorageResp(rsp *http.Response) (*GetFileStorageResp, error) {
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest GetFileStorage404
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest GetFileStorageDefault
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -4560,6 +4970,27 @@ func ParseModifyFileStorageResp(rsp *http.Response) (*ModifyFileStorageResp, err
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ModifyFileStorage400
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ModifyFileStorage402
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ModifyFileStorage404
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest ModifyFileStorageDefault
@@ -4594,6 +5025,27 @@ func ParseReplaceFileStorageResp(rsp *http.Response) (*ReplaceFileStorageResp, e
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ReplaceFileStorage400
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ReplaceFileStorage402
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ReplaceFileStorage404
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest ReplaceFileStorageDefault
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -4626,6 +5078,13 @@ func ParseGetFileStorageCurrentStateResp(rsp *http.Response) (*GetFileStorageCur
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest GetFileStorageCurrentState404
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest GetFileStorageCurrentStateDefault
@@ -4660,6 +5119,13 @@ func ParseListFileStorageLabelsResp(rsp *http.Response) (*ListFileStorageLabelsR
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ListFileStorageLabels404
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest ListFileStorageLabelsDefault
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -4693,6 +5159,27 @@ func ParseCreateFileStorageLabelResp(rsp *http.Response) (*CreateFileStorageLabe
 		}
 		response.JSON201 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest CreateFileStorageLabel400
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest CreateFileStorageLabel402
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CreateFileStorageLabel404
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest CreateFileStorageLabelDefault
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -4721,6 +5208,13 @@ func ParseDeleteFileStorageLabelResp(rsp *http.Response) (*DeleteFileStorageLabe
 	switch {
 	case rsp.StatusCode == 204:
 		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest DeleteFileStorageLabel404
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest DeleteFileStorageLabelDefault
@@ -4755,6 +5249,13 @@ func ParseGetFileStorageLabelResp(rsp *http.Response) (*GetFileStorageLabelResp,
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest GetFileStorageLabel404
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest GetFileStorageLabelDefault
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -4787,6 +5288,27 @@ func ParseModifyFileStorageLabelResp(rsp *http.Response) (*ModifyFileStorageLabe
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ModifyFileStorageLabel400
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ModifyFileStorageLabel402
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ModifyFileStorageLabel404
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest ModifyFileStorageLabelDefault
@@ -4821,6 +5343,13 @@ func ParseListFileStorageNetworksResp(rsp *http.Response) (*ListFileStorageNetwo
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ListFileStorageNetworks404
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest ListFileStorageNetworksDefault
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -4854,6 +5383,27 @@ func ParseCreateFileStorageNetworkResp(rsp *http.Response) (*CreateFileStorageNe
 		}
 		response.JSON201 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest CreateFileStorageNetwork400
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest CreateFileStorageNetwork402
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CreateFileStorageNetwork404
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest CreateFileStorageNetworkDefault
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -4882,6 +5432,13 @@ func ParseDeleteFileStorageNetworkResp(rsp *http.Response) (*DeleteFileStorageNe
 	switch {
 	case rsp.StatusCode == 204:
 		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest DeleteFileStorageNetwork404
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest DeleteFileStorageNetworkDefault
@@ -4916,6 +5473,13 @@ func ParseGetFileStorageNetworkResp(rsp *http.Response) (*GetFileStorageNetworkR
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest GetFileStorageNetwork404
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest GetFileStorageNetworkDefault
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -4948,6 +5512,27 @@ func ParseModifyFileStorageNetworkResp(rsp *http.Response) (*ModifyFileStorageNe
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ModifyFileStorageNetwork400
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ModifyFileStorageNetwork402
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ModifyFileStorageNetwork404
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest ModifyFileStorageNetworkDefault
@@ -4982,6 +5567,13 @@ func ParseListFileStorageSharesResp(rsp *http.Response) (*ListFileStorageSharesR
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ListFileStorageShares404
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest ListFileStorageSharesDefault
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -5015,6 +5607,27 @@ func ParseCreateFileStorageShareResp(rsp *http.Response) (*CreateFileStorageShar
 		}
 		response.JSON201 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest CreateFileStorageShare400
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest CreateFileStorageShare402
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CreateFileStorageShare404
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest CreateFileStorageShareDefault
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -5043,6 +5656,20 @@ func ParseDeleteFileStorageShareResp(rsp *http.Response) (*DeleteFileStorageShar
 	switch {
 	case rsp.StatusCode == 204:
 		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest DeleteFileStorageShare400
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest DeleteFileStorageShare404
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest DeleteFileStorageShareDefault
@@ -5077,6 +5704,13 @@ func ParseGetFileStorageShareResp(rsp *http.Response) (*GetFileStorageShareResp,
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest GetFileStorageShare404
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest GetFileStorageShareDefault
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -5109,6 +5743,27 @@ func ParseModifyFileStorageShareResp(rsp *http.Response) (*ModifyFileStorageShar
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ModifyFileStorageShare400
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ModifyFileStorageShare402
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ModifyFileStorageShare404
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest ModifyFileStorageShareDefault
@@ -5143,6 +5798,13 @@ func ParseListFileStorageAclsResp(rsp *http.Response) (*ListFileStorageAclsResp,
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ListFileStorageAcls404
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest ListFileStorageAclsDefault
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -5176,6 +5838,27 @@ func ParseCreateFileStorageAclResp(rsp *http.Response) (*CreateFileStorageAclRes
 		}
 		response.JSON201 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest CreateFileStorageAcl400
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest CreateFileStorageAcl402
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CreateFileStorageAcl404
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest CreateFileStorageAclDefault
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -5204,6 +5887,13 @@ func ParseDeleteFileStorageAclResp(rsp *http.Response) (*DeleteFileStorageAclRes
 	switch {
 	case rsp.StatusCode == 204:
 		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest DeleteFileStorageAcl404
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest DeleteFileStorageAclDefault
@@ -5238,6 +5928,13 @@ func ParseGetFileStorageAclResp(rsp *http.Response) (*GetFileStorageAclResp, err
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest GetFileStorageAcl404
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest GetFileStorageAclDefault
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -5270,6 +5967,27 @@ func ParseModifyFileStorageAclResp(rsp *http.Response) (*ModifyFileStorageAclRes
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ModifyFileStorageAcl400
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ModifyFileStorageAcl402
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ModifyFileStorageAcl404
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest ModifyFileStorageAclDefault

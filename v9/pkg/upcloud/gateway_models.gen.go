@@ -40,42 +40,81 @@ func (e GatewayConnectionType) Valid() bool {
 	}
 }
 
-// Defines values for GatewayDiffieHellmanGroupNumber.
+// Defines values for GatewayDhGroupNumber.
 const (
-	GatewayDiffieHellmanGroupNumberN14 GatewayDiffieHellmanGroupNumber = 14
-	GatewayDiffieHellmanGroupNumberN15 GatewayDiffieHellmanGroupNumber = 15
-	GatewayDiffieHellmanGroupNumberN16 GatewayDiffieHellmanGroupNumber = 16
-	GatewayDiffieHellmanGroupNumberN18 GatewayDiffieHellmanGroupNumber = 18
-	GatewayDiffieHellmanGroupNumberN19 GatewayDiffieHellmanGroupNumber = 19
-	GatewayDiffieHellmanGroupNumberN2  GatewayDiffieHellmanGroupNumber = 2
-	GatewayDiffieHellmanGroupNumberN20 GatewayDiffieHellmanGroupNumber = 20
-	GatewayDiffieHellmanGroupNumberN21 GatewayDiffieHellmanGroupNumber = 21
-	GatewayDiffieHellmanGroupNumberN24 GatewayDiffieHellmanGroupNumber = 24
-	GatewayDiffieHellmanGroupNumberN5  GatewayDiffieHellmanGroupNumber = 5
+	GatewayDhGroupNumberN14 GatewayDhGroupNumber = 14
+	GatewayDhGroupNumberN15 GatewayDhGroupNumber = 15
+	GatewayDhGroupNumberN16 GatewayDhGroupNumber = 16
+	GatewayDhGroupNumberN18 GatewayDhGroupNumber = 18
+	GatewayDhGroupNumberN19 GatewayDhGroupNumber = 19
+	GatewayDhGroupNumberN2  GatewayDhGroupNumber = 2
+	GatewayDhGroupNumberN20 GatewayDhGroupNumber = 20
+	GatewayDhGroupNumberN21 GatewayDhGroupNumber = 21
+	GatewayDhGroupNumberN24 GatewayDhGroupNumber = 24
+	GatewayDhGroupNumberN5  GatewayDhGroupNumber = 5
 )
 
-// Valid indicates whether the value is a known member of the GatewayDiffieHellmanGroupNumber enum.
-func (e GatewayDiffieHellmanGroupNumber) Valid() bool {
+// Valid indicates whether the value is a known member of the GatewayDhGroupNumber enum.
+func (e GatewayDhGroupNumber) Valid() bool {
 	switch e {
-	case GatewayDiffieHellmanGroupNumberN14:
+	case GatewayDhGroupNumberN14:
 		return true
-	case GatewayDiffieHellmanGroupNumberN15:
+	case GatewayDhGroupNumberN15:
 		return true
-	case GatewayDiffieHellmanGroupNumberN16:
+	case GatewayDhGroupNumberN16:
 		return true
-	case GatewayDiffieHellmanGroupNumberN18:
+	case GatewayDhGroupNumberN18:
 		return true
-	case GatewayDiffieHellmanGroupNumberN19:
+	case GatewayDhGroupNumberN19:
 		return true
-	case GatewayDiffieHellmanGroupNumberN2:
+	case GatewayDhGroupNumberN2:
 		return true
-	case GatewayDiffieHellmanGroupNumberN20:
+	case GatewayDhGroupNumberN20:
 		return true
-	case GatewayDiffieHellmanGroupNumberN21:
+	case GatewayDhGroupNumberN21:
 		return true
-	case GatewayDiffieHellmanGroupNumberN24:
+	case GatewayDhGroupNumberN24:
 		return true
-	case GatewayDiffieHellmanGroupNumberN5:
+	case GatewayDhGroupNumberN5:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GatewayIpsecAlgorithm.
+const (
+	GatewayIpsecAlgorithmAes128       GatewayIpsecAlgorithm = "aes128"
+	GatewayIpsecAlgorithmAes128gcm128 GatewayIpsecAlgorithm = "aes128gcm128"
+	GatewayIpsecAlgorithmAes128gcm16  GatewayIpsecAlgorithm = "aes128gcm16"
+	GatewayIpsecAlgorithmAes192       GatewayIpsecAlgorithm = "aes192"
+	GatewayIpsecAlgorithmAes192gcm128 GatewayIpsecAlgorithm = "aes192gcm128"
+	GatewayIpsecAlgorithmAes192gcm16  GatewayIpsecAlgorithm = "aes192gcm16"
+	GatewayIpsecAlgorithmAes256       GatewayIpsecAlgorithm = "aes256"
+	GatewayIpsecAlgorithmAes256gcm128 GatewayIpsecAlgorithm = "aes256gcm128"
+	GatewayIpsecAlgorithmAes256gcm16  GatewayIpsecAlgorithm = "aes256gcm16"
+)
+
+// Valid indicates whether the value is a known member of the GatewayIpsecAlgorithm enum.
+func (e GatewayIpsecAlgorithm) Valid() bool {
+	switch e {
+	case GatewayIpsecAlgorithmAes128:
+		return true
+	case GatewayIpsecAlgorithmAes128gcm128:
+		return true
+	case GatewayIpsecAlgorithmAes128gcm16:
+		return true
+	case GatewayIpsecAlgorithmAes192:
+		return true
+	case GatewayIpsecAlgorithmAes192gcm128:
+		return true
+	case GatewayIpsecAlgorithmAes192gcm16:
+		return true
+	case GatewayIpsecAlgorithmAes256:
+		return true
+	case GatewayIpsecAlgorithmAes256gcm128:
+		return true
+	case GatewayIpsecAlgorithmAes256gcm16:
 		return true
 	default:
 		return false
@@ -97,123 +136,153 @@ func (e GatewayIpsecAuthenticationType) Valid() bool {
 	}
 }
 
-// Defines values for GatewayIpsecIkeSaMetricsDetailsResponseChildSasState.
+// Defines values for GatewayIpsecIntegrityAlgorithm.
 const (
-	GatewayIpsecIkeSaMetricsDetailsResponseChildSasStateCreated     GatewayIpsecIkeSaMetricsDetailsResponseChildSasState = "created"
-	GatewayIpsecIkeSaMetricsDetailsResponseChildSasStateDeleted     GatewayIpsecIkeSaMetricsDetailsResponseChildSasState = "deleted"
-	GatewayIpsecIkeSaMetricsDetailsResponseChildSasStateDeleting    GatewayIpsecIkeSaMetricsDetailsResponseChildSasState = "deleting"
-	GatewayIpsecIkeSaMetricsDetailsResponseChildSasStateDestroying  GatewayIpsecIkeSaMetricsDetailsResponseChildSasState = "destroying"
-	GatewayIpsecIkeSaMetricsDetailsResponseChildSasStateInstalled   GatewayIpsecIkeSaMetricsDetailsResponseChildSasState = "installed"
-	GatewayIpsecIkeSaMetricsDetailsResponseChildSasStateInstalling  GatewayIpsecIkeSaMetricsDetailsResponseChildSasState = "installing"
-	GatewayIpsecIkeSaMetricsDetailsResponseChildSasStateRekeyed     GatewayIpsecIkeSaMetricsDetailsResponseChildSasState = "rekeyed"
-	GatewayIpsecIkeSaMetricsDetailsResponseChildSasStateRekeying    GatewayIpsecIkeSaMetricsDetailsResponseChildSasState = "rekeying"
-	GatewayIpsecIkeSaMetricsDetailsResponseChildSasStateRetrying    GatewayIpsecIkeSaMetricsDetailsResponseChildSasState = "retrying"
-	GatewayIpsecIkeSaMetricsDetailsResponseChildSasStateRouted      GatewayIpsecIkeSaMetricsDetailsResponseChildSasState = "routed"
-	GatewayIpsecIkeSaMetricsDetailsResponseChildSasStateUnavailable GatewayIpsecIkeSaMetricsDetailsResponseChildSasState = "unavailable"
-	GatewayIpsecIkeSaMetricsDetailsResponseChildSasStateUnknown     GatewayIpsecIkeSaMetricsDetailsResponseChildSasState = "unknown"
-	GatewayIpsecIkeSaMetricsDetailsResponseChildSasStateUpdating    GatewayIpsecIkeSaMetricsDetailsResponseChildSasState = "updating"
+	GatewayIpsecIntegrityAlgorithmAes128gmac GatewayIpsecIntegrityAlgorithm = "aes128gmac"
+	GatewayIpsecIntegrityAlgorithmAes256gmac GatewayIpsecIntegrityAlgorithm = "aes256gmac"
+	GatewayIpsecIntegrityAlgorithmSha1       GatewayIpsecIntegrityAlgorithm = "sha1"
+	GatewayIpsecIntegrityAlgorithmSha256     GatewayIpsecIntegrityAlgorithm = "sha256"
+	GatewayIpsecIntegrityAlgorithmSha384     GatewayIpsecIntegrityAlgorithm = "sha384"
+	GatewayIpsecIntegrityAlgorithmSha512     GatewayIpsecIntegrityAlgorithm = "sha512"
 )
 
-// Valid indicates whether the value is a known member of the GatewayIpsecIkeSaMetricsDetailsResponseChildSasState enum.
-func (e GatewayIpsecIkeSaMetricsDetailsResponseChildSasState) Valid() bool {
+// Valid indicates whether the value is a known member of the GatewayIpsecIntegrityAlgorithm enum.
+func (e GatewayIpsecIntegrityAlgorithm) Valid() bool {
 	switch e {
-	case GatewayIpsecIkeSaMetricsDetailsResponseChildSasStateCreated:
+	case GatewayIpsecIntegrityAlgorithmAes128gmac:
 		return true
-	case GatewayIpsecIkeSaMetricsDetailsResponseChildSasStateDeleted:
+	case GatewayIpsecIntegrityAlgorithmAes256gmac:
 		return true
-	case GatewayIpsecIkeSaMetricsDetailsResponseChildSasStateDeleting:
+	case GatewayIpsecIntegrityAlgorithmSha1:
 		return true
-	case GatewayIpsecIkeSaMetricsDetailsResponseChildSasStateDestroying:
+	case GatewayIpsecIntegrityAlgorithmSha256:
 		return true
-	case GatewayIpsecIkeSaMetricsDetailsResponseChildSasStateInstalled:
+	case GatewayIpsecIntegrityAlgorithmSha384:
 		return true
-	case GatewayIpsecIkeSaMetricsDetailsResponseChildSasStateInstalling:
-		return true
-	case GatewayIpsecIkeSaMetricsDetailsResponseChildSasStateRekeyed:
-		return true
-	case GatewayIpsecIkeSaMetricsDetailsResponseChildSasStateRekeying:
-		return true
-	case GatewayIpsecIkeSaMetricsDetailsResponseChildSasStateRetrying:
-		return true
-	case GatewayIpsecIkeSaMetricsDetailsResponseChildSasStateRouted:
-		return true
-	case GatewayIpsecIkeSaMetricsDetailsResponseChildSasStateUnavailable:
-		return true
-	case GatewayIpsecIkeSaMetricsDetailsResponseChildSasStateUnknown:
-		return true
-	case GatewayIpsecIkeSaMetricsDetailsResponseChildSasStateUpdating:
+	case GatewayIpsecIntegrityAlgorithmSha512:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for GatewayIpsecIkeSaMetricsDetailsResponseInternalState.
+// Defines values for GatewayIpsecMetricsIkeSADetailsResponseChildSasState.
 const (
-	GatewayIpsecIkeSaMetricsDetailsResponseInternalStateConnecting    GatewayIpsecIkeSaMetricsDetailsResponseInternalState = "connecting"
-	GatewayIpsecIkeSaMetricsDetailsResponseInternalStateCreated       GatewayIpsecIkeSaMetricsDetailsResponseInternalState = "created"
-	GatewayIpsecIkeSaMetricsDetailsResponseInternalStateDeleting      GatewayIpsecIkeSaMetricsDetailsResponseInternalState = "deleting"
-	GatewayIpsecIkeSaMetricsDetailsResponseInternalStateDestroying    GatewayIpsecIkeSaMetricsDetailsResponseInternalState = "destroying"
-	GatewayIpsecIkeSaMetricsDetailsResponseInternalStateEstablished   GatewayIpsecIkeSaMetricsDetailsResponseInternalState = "established"
-	GatewayIpsecIkeSaMetricsDetailsResponseInternalStatePassive       GatewayIpsecIkeSaMetricsDetailsResponseInternalState = "passive"
-	GatewayIpsecIkeSaMetricsDetailsResponseInternalStateRekeyed       GatewayIpsecIkeSaMetricsDetailsResponseInternalState = "rekeyed"
-	GatewayIpsecIkeSaMetricsDetailsResponseInternalStateRekeying      GatewayIpsecIkeSaMetricsDetailsResponseInternalState = "rekeying"
-	GatewayIpsecIkeSaMetricsDetailsResponseInternalStateUnavailable   GatewayIpsecIkeSaMetricsDetailsResponseInternalState = "unavailable"
-	GatewayIpsecIkeSaMetricsDetailsResponseInternalStateUninitialized GatewayIpsecIkeSaMetricsDetailsResponseInternalState = "uninitialized"
-	GatewayIpsecIkeSaMetricsDetailsResponseInternalStateUnknown       GatewayIpsecIkeSaMetricsDetailsResponseInternalState = "unknown"
+	GatewayIpsecMetricsIkeSADetailsResponseChildSasStateCreated     GatewayIpsecMetricsIkeSADetailsResponseChildSasState = "created"
+	GatewayIpsecMetricsIkeSADetailsResponseChildSasStateDeleted     GatewayIpsecMetricsIkeSADetailsResponseChildSasState = "deleted"
+	GatewayIpsecMetricsIkeSADetailsResponseChildSasStateDeleting    GatewayIpsecMetricsIkeSADetailsResponseChildSasState = "deleting"
+	GatewayIpsecMetricsIkeSADetailsResponseChildSasStateDestroying  GatewayIpsecMetricsIkeSADetailsResponseChildSasState = "destroying"
+	GatewayIpsecMetricsIkeSADetailsResponseChildSasStateInstalled   GatewayIpsecMetricsIkeSADetailsResponseChildSasState = "installed"
+	GatewayIpsecMetricsIkeSADetailsResponseChildSasStateInstalling  GatewayIpsecMetricsIkeSADetailsResponseChildSasState = "installing"
+	GatewayIpsecMetricsIkeSADetailsResponseChildSasStateRekeyed     GatewayIpsecMetricsIkeSADetailsResponseChildSasState = "rekeyed"
+	GatewayIpsecMetricsIkeSADetailsResponseChildSasStateRekeying    GatewayIpsecMetricsIkeSADetailsResponseChildSasState = "rekeying"
+	GatewayIpsecMetricsIkeSADetailsResponseChildSasStateRetrying    GatewayIpsecMetricsIkeSADetailsResponseChildSasState = "retrying"
+	GatewayIpsecMetricsIkeSADetailsResponseChildSasStateRouted      GatewayIpsecMetricsIkeSADetailsResponseChildSasState = "routed"
+	GatewayIpsecMetricsIkeSADetailsResponseChildSasStateUnavailable GatewayIpsecMetricsIkeSADetailsResponseChildSasState = "unavailable"
+	GatewayIpsecMetricsIkeSADetailsResponseChildSasStateUnknown     GatewayIpsecMetricsIkeSADetailsResponseChildSasState = "unknown"
+	GatewayIpsecMetricsIkeSADetailsResponseChildSasStateUpdating    GatewayIpsecMetricsIkeSADetailsResponseChildSasState = "updating"
 )
 
-// Valid indicates whether the value is a known member of the GatewayIpsecIkeSaMetricsDetailsResponseInternalState enum.
-func (e GatewayIpsecIkeSaMetricsDetailsResponseInternalState) Valid() bool {
+// Valid indicates whether the value is a known member of the GatewayIpsecMetricsIkeSADetailsResponseChildSasState enum.
+func (e GatewayIpsecMetricsIkeSADetailsResponseChildSasState) Valid() bool {
 	switch e {
-	case GatewayIpsecIkeSaMetricsDetailsResponseInternalStateConnecting:
+	case GatewayIpsecMetricsIkeSADetailsResponseChildSasStateCreated:
 		return true
-	case GatewayIpsecIkeSaMetricsDetailsResponseInternalStateCreated:
+	case GatewayIpsecMetricsIkeSADetailsResponseChildSasStateDeleted:
 		return true
-	case GatewayIpsecIkeSaMetricsDetailsResponseInternalStateDeleting:
+	case GatewayIpsecMetricsIkeSADetailsResponseChildSasStateDeleting:
 		return true
-	case GatewayIpsecIkeSaMetricsDetailsResponseInternalStateDestroying:
+	case GatewayIpsecMetricsIkeSADetailsResponseChildSasStateDestroying:
 		return true
-	case GatewayIpsecIkeSaMetricsDetailsResponseInternalStateEstablished:
+	case GatewayIpsecMetricsIkeSADetailsResponseChildSasStateInstalled:
 		return true
-	case GatewayIpsecIkeSaMetricsDetailsResponseInternalStatePassive:
+	case GatewayIpsecMetricsIkeSADetailsResponseChildSasStateInstalling:
 		return true
-	case GatewayIpsecIkeSaMetricsDetailsResponseInternalStateRekeyed:
+	case GatewayIpsecMetricsIkeSADetailsResponseChildSasStateRekeyed:
 		return true
-	case GatewayIpsecIkeSaMetricsDetailsResponseInternalStateRekeying:
+	case GatewayIpsecMetricsIkeSADetailsResponseChildSasStateRekeying:
 		return true
-	case GatewayIpsecIkeSaMetricsDetailsResponseInternalStateUnavailable:
+	case GatewayIpsecMetricsIkeSADetailsResponseChildSasStateRetrying:
 		return true
-	case GatewayIpsecIkeSaMetricsDetailsResponseInternalStateUninitialized:
+	case GatewayIpsecMetricsIkeSADetailsResponseChildSasStateRouted:
 		return true
-	case GatewayIpsecIkeSaMetricsDetailsResponseInternalStateUnknown:
+	case GatewayIpsecMetricsIkeSADetailsResponseChildSasStateUnavailable:
+		return true
+	case GatewayIpsecMetricsIkeSADetailsResponseChildSasStateUnknown:
+		return true
+	case GatewayIpsecMetricsIkeSADetailsResponseChildSasStateUpdating:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for GatewayIpsecIkeSaMetricsDetailsResponseOperationalState.
+// Defines values for GatewayIpsecMetricsIkeSADetailsResponseInternalState.
 const (
-	GatewayIpsecIkeSaMetricsDetailsResponseOperationalStateConnecting  GatewayIpsecIkeSaMetricsDetailsResponseOperationalState = "connecting"
-	GatewayIpsecIkeSaMetricsDetailsResponseOperationalStateDestroying  GatewayIpsecIkeSaMetricsDetailsResponseOperationalState = "destroying"
-	GatewayIpsecIkeSaMetricsDetailsResponseOperationalStateEstablished GatewayIpsecIkeSaMetricsDetailsResponseOperationalState = "established"
-	GatewayIpsecIkeSaMetricsDetailsResponseOperationalStateIdle        GatewayIpsecIkeSaMetricsDetailsResponseOperationalState = "idle"
-	GatewayIpsecIkeSaMetricsDetailsResponseOperationalStateUnknown     GatewayIpsecIkeSaMetricsDetailsResponseOperationalState = "unknown"
+	GatewayIpsecMetricsIkeSADetailsResponseInternalStateConnecting    GatewayIpsecMetricsIkeSADetailsResponseInternalState = "connecting"
+	GatewayIpsecMetricsIkeSADetailsResponseInternalStateCreated       GatewayIpsecMetricsIkeSADetailsResponseInternalState = "created"
+	GatewayIpsecMetricsIkeSADetailsResponseInternalStateDeleting      GatewayIpsecMetricsIkeSADetailsResponseInternalState = "deleting"
+	GatewayIpsecMetricsIkeSADetailsResponseInternalStateDestroying    GatewayIpsecMetricsIkeSADetailsResponseInternalState = "destroying"
+	GatewayIpsecMetricsIkeSADetailsResponseInternalStateEstablished   GatewayIpsecMetricsIkeSADetailsResponseInternalState = "established"
+	GatewayIpsecMetricsIkeSADetailsResponseInternalStatePassive       GatewayIpsecMetricsIkeSADetailsResponseInternalState = "passive"
+	GatewayIpsecMetricsIkeSADetailsResponseInternalStateRekeyed       GatewayIpsecMetricsIkeSADetailsResponseInternalState = "rekeyed"
+	GatewayIpsecMetricsIkeSADetailsResponseInternalStateRekeying      GatewayIpsecMetricsIkeSADetailsResponseInternalState = "rekeying"
+	GatewayIpsecMetricsIkeSADetailsResponseInternalStateUnavailable   GatewayIpsecMetricsIkeSADetailsResponseInternalState = "unavailable"
+	GatewayIpsecMetricsIkeSADetailsResponseInternalStateUninitialized GatewayIpsecMetricsIkeSADetailsResponseInternalState = "uninitialized"
+	GatewayIpsecMetricsIkeSADetailsResponseInternalStateUnknown       GatewayIpsecMetricsIkeSADetailsResponseInternalState = "unknown"
 )
 
-// Valid indicates whether the value is a known member of the GatewayIpsecIkeSaMetricsDetailsResponseOperationalState enum.
-func (e GatewayIpsecIkeSaMetricsDetailsResponseOperationalState) Valid() bool {
+// Valid indicates whether the value is a known member of the GatewayIpsecMetricsIkeSADetailsResponseInternalState enum.
+func (e GatewayIpsecMetricsIkeSADetailsResponseInternalState) Valid() bool {
 	switch e {
-	case GatewayIpsecIkeSaMetricsDetailsResponseOperationalStateConnecting:
+	case GatewayIpsecMetricsIkeSADetailsResponseInternalStateConnecting:
 		return true
-	case GatewayIpsecIkeSaMetricsDetailsResponseOperationalStateDestroying:
+	case GatewayIpsecMetricsIkeSADetailsResponseInternalStateCreated:
 		return true
-	case GatewayIpsecIkeSaMetricsDetailsResponseOperationalStateEstablished:
+	case GatewayIpsecMetricsIkeSADetailsResponseInternalStateDeleting:
 		return true
-	case GatewayIpsecIkeSaMetricsDetailsResponseOperationalStateIdle:
+	case GatewayIpsecMetricsIkeSADetailsResponseInternalStateDestroying:
 		return true
-	case GatewayIpsecIkeSaMetricsDetailsResponseOperationalStateUnknown:
+	case GatewayIpsecMetricsIkeSADetailsResponseInternalStateEstablished:
+		return true
+	case GatewayIpsecMetricsIkeSADetailsResponseInternalStatePassive:
+		return true
+	case GatewayIpsecMetricsIkeSADetailsResponseInternalStateRekeyed:
+		return true
+	case GatewayIpsecMetricsIkeSADetailsResponseInternalStateRekeying:
+		return true
+	case GatewayIpsecMetricsIkeSADetailsResponseInternalStateUnavailable:
+		return true
+	case GatewayIpsecMetricsIkeSADetailsResponseInternalStateUninitialized:
+		return true
+	case GatewayIpsecMetricsIkeSADetailsResponseInternalStateUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GatewayIpsecMetricsIkeSADetailsResponseOperationalState.
+const (
+	GatewayIpsecMetricsIkeSADetailsResponseOperationalStateConnecting  GatewayIpsecMetricsIkeSADetailsResponseOperationalState = "connecting"
+	GatewayIpsecMetricsIkeSADetailsResponseOperationalStateDestroying  GatewayIpsecMetricsIkeSADetailsResponseOperationalState = "destroying"
+	GatewayIpsecMetricsIkeSADetailsResponseOperationalStateEstablished GatewayIpsecMetricsIkeSADetailsResponseOperationalState = "established"
+	GatewayIpsecMetricsIkeSADetailsResponseOperationalStateIdle        GatewayIpsecMetricsIkeSADetailsResponseOperationalState = "idle"
+	GatewayIpsecMetricsIkeSADetailsResponseOperationalStateUnknown     GatewayIpsecMetricsIkeSADetailsResponseOperationalState = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the GatewayIpsecMetricsIkeSADetailsResponseOperationalState enum.
+func (e GatewayIpsecMetricsIkeSADetailsResponseOperationalState) Valid() bool {
+	switch e {
+	case GatewayIpsecMetricsIkeSADetailsResponseOperationalStateConnecting:
+		return true
+	case GatewayIpsecMetricsIkeSADetailsResponseOperationalStateDestroying:
+		return true
+	case GatewayIpsecMetricsIkeSADetailsResponseOperationalStateEstablished:
+		return true
+	case GatewayIpsecMetricsIkeSADetailsResponseOperationalStateIdle:
+		return true
+	case GatewayIpsecMetricsIkeSADetailsResponseOperationalStateUnknown:
 		return true
 	default:
 		return false
@@ -286,15 +355,15 @@ func (e GatewayServiceFeatures) Valid() bool {
 	}
 }
 
-// Defines values for GatewayServiceLogSessionTypes.
+// Defines values for GatewayServiceLogSessionType.
 const (
-	GatewayServiceLogSessionTypesVpn GatewayServiceLogSessionTypes = "vpn"
+	GatewayServiceLogSessionTypeVpn GatewayServiceLogSessionType = "vpn"
 )
 
-// Valid indicates whether the value is a known member of the GatewayServiceLogSessionTypes enum.
-func (e GatewayServiceLogSessionTypes) Valid() bool {
+// Valid indicates whether the value is a known member of the GatewayServiceLogSessionType enum.
+func (e GatewayServiceLogSessionType) Valid() bool {
 	switch e {
-	case GatewayServiceLogSessionTypesVpn:
+	case GatewayServiceLogSessionTypeVpn:
 		return true
 	default:
 		return false
@@ -358,75 +427,6 @@ func (e GatewayServiceOperationalState) Valid() bool {
 	case GatewayServiceOperationalStateSetupService:
 		return true
 	case GatewayServiceOperationalStateStopped:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for GatewaySupportedIntegrityAlgorithms.
-const (
-	GatewaySupportedIntegrityAlgorithmsAes128gmac GatewaySupportedIntegrityAlgorithms = "aes128gmac"
-	GatewaySupportedIntegrityAlgorithmsAes256gmac GatewaySupportedIntegrityAlgorithms = "aes256gmac"
-	GatewaySupportedIntegrityAlgorithmsSha1       GatewaySupportedIntegrityAlgorithms = "sha1"
-	GatewaySupportedIntegrityAlgorithmsSha256     GatewaySupportedIntegrityAlgorithms = "sha256"
-	GatewaySupportedIntegrityAlgorithmsSha384     GatewaySupportedIntegrityAlgorithms = "sha384"
-	GatewaySupportedIntegrityAlgorithmsSha512     GatewaySupportedIntegrityAlgorithms = "sha512"
-)
-
-// Valid indicates whether the value is a known member of the GatewaySupportedIntegrityAlgorithms enum.
-func (e GatewaySupportedIntegrityAlgorithms) Valid() bool {
-	switch e {
-	case GatewaySupportedIntegrityAlgorithmsAes128gmac:
-		return true
-	case GatewaySupportedIntegrityAlgorithmsAes256gmac:
-		return true
-	case GatewaySupportedIntegrityAlgorithmsSha1:
-		return true
-	case GatewaySupportedIntegrityAlgorithmsSha256:
-		return true
-	case GatewaySupportedIntegrityAlgorithmsSha384:
-		return true
-	case GatewaySupportedIntegrityAlgorithmsSha512:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for GatewaySupportedProposalAlgorithms.
-const (
-	GatewaySupportedProposalAlgorithmsAes128       GatewaySupportedProposalAlgorithms = "aes128"
-	GatewaySupportedProposalAlgorithmsAes128gcm128 GatewaySupportedProposalAlgorithms = "aes128gcm128"
-	GatewaySupportedProposalAlgorithmsAes128gcm16  GatewaySupportedProposalAlgorithms = "aes128gcm16"
-	GatewaySupportedProposalAlgorithmsAes192       GatewaySupportedProposalAlgorithms = "aes192"
-	GatewaySupportedProposalAlgorithmsAes192gcm128 GatewaySupportedProposalAlgorithms = "aes192gcm128"
-	GatewaySupportedProposalAlgorithmsAes192gcm16  GatewaySupportedProposalAlgorithms = "aes192gcm16"
-	GatewaySupportedProposalAlgorithmsAes256       GatewaySupportedProposalAlgorithms = "aes256"
-	GatewaySupportedProposalAlgorithmsAes256gcm128 GatewaySupportedProposalAlgorithms = "aes256gcm128"
-	GatewaySupportedProposalAlgorithmsAes256gcm16  GatewaySupportedProposalAlgorithms = "aes256gcm16"
-)
-
-// Valid indicates whether the value is a known member of the GatewaySupportedProposalAlgorithms enum.
-func (e GatewaySupportedProposalAlgorithms) Valid() bool {
-	switch e {
-	case GatewaySupportedProposalAlgorithmsAes128:
-		return true
-	case GatewaySupportedProposalAlgorithmsAes128gcm128:
-		return true
-	case GatewaySupportedProposalAlgorithmsAes128gcm16:
-		return true
-	case GatewaySupportedProposalAlgorithmsAes192:
-		return true
-	case GatewaySupportedProposalAlgorithmsAes192gcm128:
-		return true
-	case GatewaySupportedProposalAlgorithmsAes192gcm16:
-		return true
-	case GatewaySupportedProposalAlgorithmsAes256:
-		return true
-	case GatewaySupportedProposalAlgorithmsAes256gcm128:
-		return true
-	case GatewaySupportedProposalAlgorithmsAes256gcm16:
 		return true
 	default:
 		return false
@@ -696,10 +696,10 @@ type GatewayConnectionRouteType string
 // Examples: ipsec
 type GatewayConnectionType string
 
-// GatewayDiffieHellmanGroupNumber Diffie-Hellman group number
+// GatewayDhGroupNumber Diffie-Hellman group number
 //
 // Examples: 2, 5, 14
-type GatewayDiffieHellmanGroupNumber int64
+type GatewayDhGroupNumber int64
 
 // GatewayErrorResponse Schema for error responses from the API.
 //
@@ -713,7 +713,17 @@ type GatewayErrorResponse struct {
 	// InvalidParams List of invalid parameters in the request.
 	//
 	// Examples: []
-	InvalidParams *[]any `json:"invalid_params,omitempty"`
+	InvalidParams *[]struct {
+		// Name Path to the field with invalid parameter.
+		//
+		// Examples: zone, networks.0.ip_address
+		Name string `json:"name"`
+
+		// Reason Human-readable error message.
+		//
+		// Examples: Zone is not valid.
+		Reason string `json:"reason"`
+	} `json:"invalid_params,omitempty"`
 
 	// Status HTTP status code associated with the error.
 	//
@@ -730,6 +740,11 @@ type GatewayErrorResponse struct {
 	// Examples: example
 	Type string `json:"type"`
 }
+
+// GatewayIpsecAlgorithm List of supported IPsec proposal algorithms
+//
+// Examples: aes128gcm16
+type GatewayIpsecAlgorithm string
 
 // GatewayIpsecAuthenticationType IPsec authentication type
 //
@@ -768,32 +783,32 @@ type GatewayIpsecDetailsResponse struct {
 	// Phase1Algorithms Phase 1 proposal algorithms
 	//
 	// Examples: ["aes128","aes256","aes128gcm128","aes256gcm128"]
-	Phase1Algorithms *[]GatewaySupportedProposalAlgorithms `json:"phase1_algorithms,omitempty"`
+	Phase1Algorithms *[]GatewayIpsecAlgorithm `json:"phase1_algorithms,omitempty"`
 
 	// Phase1DhGroupNumbers Phase 1 Diffie-Hellman group numbers
 	//
 	// Examples: [16,18,19]
-	Phase1DhGroupNumbers *[]GatewayDiffieHellmanGroupNumber `json:"phase1_dh_group_numbers,omitempty"`
+	Phase1DhGroupNumbers *[]GatewayDhGroupNumber `json:"phase1_dh_group_numbers,omitempty"`
 
 	// Phase1IntegrityAlgorithms Phase 1 integrity algorithms
 	//
 	// Examples: ["sha256","sha384","sha512"]
-	Phase1IntegrityAlgorithms *[]GatewaySupportedIntegrityAlgorithms `json:"phase1_integrity_algorithms,omitempty"`
+	Phase1IntegrityAlgorithms *[]GatewayIpsecIntegrityAlgorithm `json:"phase1_integrity_algorithms,omitempty"`
 
 	// Phase2Algorithms Phase 2 security association algorithms
 	//
 	// Examples: ["aes128","aes256","aes128gcm128","aes256gcm128"]
-	Phase2Algorithms *[]GatewaySupportedProposalAlgorithms `json:"phase2_algorithms,omitempty"`
+	Phase2Algorithms *[]GatewayIpsecAlgorithm `json:"phase2_algorithms,omitempty"`
 
 	// Phase2DhGroupNumbers Phase 2 Diffie-Hellman group numbers
 	//
 	// Examples: [14,16,18,19]
-	Phase2DhGroupNumbers *[]GatewayDiffieHellmanGroupNumber `json:"phase2_dh_group_numbers,omitempty"`
+	Phase2DhGroupNumbers *[]GatewayDhGroupNumber `json:"phase2_dh_group_numbers,omitempty"`
 
 	// Phase2IntegrityAlgorithms Phase 2 integrity algorithms
 	//
 	// Examples: ["sha256","sha384","sha512"]
-	Phase2IntegrityAlgorithms *[]GatewaySupportedIntegrityAlgorithms `json:"phase2_integrity_algorithms,omitempty"`
+	Phase2IntegrityAlgorithms *[]GatewayIpsecIntegrityAlgorithm `json:"phase2_integrity_algorithms,omitempty"`
 
 	// RekeyTime IKE SA rekey time in seconds
 	//
@@ -803,8 +818,23 @@ type GatewayIpsecDetailsResponse struct {
 
 // GatewayIpsecIkeSaMetricsDetailsResponse Response schema for IPsec IKE SA metrics details.
 //
-// Examples: {"child_sas":[],"created_at":"2025-03-26T12:34:56Z","established":0,"heuristic_state":"none","initator":true,"internal_state":"uninitialized","local_host":"203.0.113.10","local_id":"203.0.113.10","name":"gateway-service","operational_state":"idle","reauth_time":0,"rekey_time":0,"remote_host":"203.0.113.10","remote_id":"203.0.113.10","tunnel_id":0,"unique_id":"gateway-service","updated_at":"2025-03-26T12:34:56Z","version":0}
+// Examples: {"ike_sas":[]}
 type GatewayIpsecIkeSaMetricsDetailsResponse struct {
+	// IkeSas List of IKE SAs
+	//
+	// Examples: []
+	IkeSas nullable.Nullable[[]GatewayIpsecMetricsIkeSADetailsResponse] `json:"ike_sas,omitempty"`
+}
+
+// GatewayIpsecIntegrityAlgorithm List of supported IPsec integrity algorithms
+//
+// Examples: sha1
+type GatewayIpsecIntegrityAlgorithm string
+
+// GatewayIpsecMetricsIkeSADetailsResponse Response schema for IPsec IKE SA metrics details.
+//
+// Examples: {"child_sas":[],"created_at":"2025-03-26T12:34:56Z","established":0,"heuristic_state":"none","initator":true,"internal_state":"uninitialized","local_host":"203.0.113.10","local_id":"203.0.113.10","name":"gateway-service","operational_state":"idle","reauth_time":0,"rekey_time":0,"remote_host":"203.0.113.10","remote_id":"203.0.113.10","tunnel_id":0,"unique_id":"gateway-service","updated_at":"2025-03-26T12:34:56Z","version":0}
+type GatewayIpsecMetricsIkeSADetailsResponse struct {
 	// ChildSas Examples: []
 	ChildSas *[]struct {
 		BytesIn  *int64 `json:"bytes_in,omitempty"`
@@ -828,7 +858,7 @@ type GatewayIpsecIkeSaMetricsDetailsResponse struct {
 		SpiOut                *string   `json:"spi_out,omitempty"`
 
 		// State Operational state of the child SA
-		State    *GatewayIpsecIkeSaMetricsDetailsResponseChildSasState `json:"state,omitempty"`
+		State    *GatewayIpsecMetricsIkeSADetailsResponseChildSasState `json:"state,omitempty"`
 		TunnelId *int64                                                `json:"tunnel_id,omitempty"`
 
 		// UniqueId Unique ID of the child SA
@@ -893,7 +923,7 @@ type GatewayIpsecIkeSaMetricsDetailsResponse struct {
 	// InternalState Internal state of the IKE SA
 	//
 	// Examples: uninitialized
-	InternalState *GatewayIpsecIkeSaMetricsDetailsResponseInternalState `json:"internal_state,omitempty"`
+	InternalState *GatewayIpsecMetricsIkeSADetailsResponseInternalState `json:"internal_state,omitempty"`
 
 	// LocalHost Local host IP address
 	//
@@ -913,7 +943,7 @@ type GatewayIpsecIkeSaMetricsDetailsResponse struct {
 	// OperationalState Operational state of the IKE SA
 	//
 	// Examples: idle
-	OperationalState *GatewayIpsecIkeSaMetricsDetailsResponseOperationalState `json:"operational_state,omitempty"`
+	OperationalState *GatewayIpsecMetricsIkeSADetailsResponseOperationalState `json:"operational_state,omitempty"`
 
 	// ReauthTime Examples: 0
 	ReauthTime *int64 `json:"reauth_time,omitempty"`
@@ -952,28 +982,18 @@ type GatewayIpsecIkeSaMetricsDetailsResponse struct {
 	Version *int64 `json:"version,omitempty"`
 }
 
-// GatewayIpsecIkeSaMetricsDetailsResponseChildSasState Operational state of the child SA
-type GatewayIpsecIkeSaMetricsDetailsResponseChildSasState string
+// GatewayIpsecMetricsIkeSADetailsResponseChildSasState Operational state of the child SA
+type GatewayIpsecMetricsIkeSADetailsResponseChildSasState string
 
-// GatewayIpsecIkeSaMetricsDetailsResponseInternalState Internal state of the IKE SA
+// GatewayIpsecMetricsIkeSADetailsResponseInternalState Internal state of the IKE SA
 //
 // Examples: uninitialized
-type GatewayIpsecIkeSaMetricsDetailsResponseInternalState string
+type GatewayIpsecMetricsIkeSADetailsResponseInternalState string
 
-// GatewayIpsecIkeSaMetricsDetailsResponseOperationalState Operational state of the IKE SA
+// GatewayIpsecMetricsIkeSADetailsResponseOperationalState Operational state of the IKE SA
 //
 // Examples: idle
-type GatewayIpsecIkeSaMetricsDetailsResponseOperationalState string
-
-// GatewayIpsecMetricsDetailsResponse Response schema for IPsec IKE SA metrics details.
-//
-// Examples: {"ike_sas":[]}
-type GatewayIpsecMetricsDetailsResponse struct {
-	// IkeSas List of IKE SAs
-	//
-	// Examples: []
-	IkeSas nullable.Nullable[[]GatewayIpsecIkeSaMetricsDetailsResponse] `json:"ike_sas,omitempty"`
-}
+type GatewayIpsecMetricsIkeSADetailsResponseOperationalState string
 
 // GatewayLabelCreateRequest Gateway label
 //
@@ -987,7 +1007,7 @@ type GatewayLabelCreateRequest struct {
 	// Value The value of a label.
 	//
 	// Examples: production, backend, web-app, backup, engineering
-	Value GatewayLabelValue `json:"value"`
+	Value nullable.Nullable[GatewayLabelValue] `json:"value"`
 }
 
 // GatewayLabelDetailsResponse Gateway label
@@ -1022,7 +1042,7 @@ type GatewayLabelModifyRequest struct {
 	// Value The value of a label.
 	//
 	// Examples: production, backend, web-app, backup, engineering
-	Value *GatewayLabelValue `json:"value,omitempty"`
+	Value nullable.Nullable[GatewayLabelValue] `json:"value,omitempty"`
 }
 
 // GatewayLabelValue The value of a label.
@@ -1331,7 +1351,7 @@ type GatewayServiceLogSessionCreateRequest struct {
 	// SessionType Service log session types
 	//
 	// Examples: vpn
-	SessionType GatewayServiceLogSessionTypes `json:"session_type"`
+	SessionType GatewayServiceLogSessionType `json:"session_type"`
 }
 
 // GatewayServiceLogSessionCreateResponse Response schema for service log session creation.
@@ -1357,10 +1377,10 @@ type GatewayServiceLogSessionDetailsResponse struct {
 	Token GatewayUuid `json:"token"`
 }
 
-// GatewayServiceLogSessionTypes Service log session types
+// GatewayServiceLogSessionType Service log session types
 //
 // Examples: vpn
-type GatewayServiceLogSessionTypes string
+type GatewayServiceLogSessionType string
 
 // GatewayServiceMetricsResponse Response schema for service metrics.
 //
@@ -1372,7 +1392,7 @@ type GatewayServiceMetricsResponse struct {
 	// IpsecMetrics Response schema for IPsec IKE SA metrics details.
 	//
 	// Examples: {"ike_sas":[]}
-	IpsecMetrics *GatewayIpsecMetricsDetailsResponse `json:"ipsec_metrics,omitempty"`
+	IpsecMetrics *GatewayIpsecIkeSaMetricsDetailsResponse `json:"ipsec_metrics,omitempty"`
 }
 
 // GatewayServiceModifyRequest Request to modify a gateway service
@@ -1453,16 +1473,6 @@ type GatewayServiceReplaceRequest struct {
 	Plan *string `json:"plan,omitempty"`
 }
 
-// GatewaySupportedIntegrityAlgorithms List of supported IPsec integrity algorithms
-//
-// Examples: sha1
-type GatewaySupportedIntegrityAlgorithms string
-
-// GatewaySupportedProposalAlgorithms List of supported IPsec proposal algorithms
-//
-// Examples: aes128gcm16
-type GatewaySupportedProposalAlgorithms string
-
 // GatewayTunnelCreateRequest Network gateway VPN connection tunnel
 //
 // Examples: {"internal_peer_ping_interval":0,"ipsec":{"authentication":{"psk":"MySecretPsk123","type":"psk"},"phase1_algorithms":[],"phase1_dh_group_numbers":[],"phase1_integrity_algorithms":[],"phase2_algorithms":[],"phase2_dh_group_numbers":[],"phase2_integrity_algorithms":[]},"local_address":{"name":"gateway-service"},"name":"gateway-service","remote_address":{"address":"203.0.113.10"},"tunnel_internal_ip":"10.0.0.1"}
@@ -1510,32 +1520,32 @@ type GatewayTunnelCreateRequest struct {
 		// Phase1Algorithms Phase 1 proposal algorithms
 		//
 		// Examples: ["aes128","aes256","aes128gcm128","aes256gcm128"]
-		Phase1Algorithms *[]GatewaySupportedProposalAlgorithms `json:"phase1_algorithms,omitempty"`
+		Phase1Algorithms *[]GatewayIpsecAlgorithm `json:"phase1_algorithms,omitempty"`
 
 		// Phase1DhGroupNumbers Phase 1 Diffie-Hellman group numbers
 		//
 		// Examples: [16,18,19]
-		Phase1DhGroupNumbers *[]GatewayDiffieHellmanGroupNumber `json:"phase1_dh_group_numbers,omitempty"`
+		Phase1DhGroupNumbers *[]GatewayDhGroupNumber `json:"phase1_dh_group_numbers,omitempty"`
 
 		// Phase1IntegrityAlgorithms Phase 1 integrity algorithms
 		//
 		// Examples: ["sha256","sha384","sha512"]
-		Phase1IntegrityAlgorithms *[]GatewaySupportedIntegrityAlgorithms `json:"phase1_integrity_algorithms,omitempty"`
+		Phase1IntegrityAlgorithms *[]GatewayIpsecIntegrityAlgorithm `json:"phase1_integrity_algorithms,omitempty"`
 
 		// Phase2Algorithms Phase 2 security association algorithms
 		//
 		// Examples: ["aes128","aes256","aes128gcm128","aes256gcm128"]
-		Phase2Algorithms *[]GatewaySupportedProposalAlgorithms `json:"phase2_algorithms,omitempty"`
+		Phase2Algorithms *[]GatewayIpsecAlgorithm `json:"phase2_algorithms,omitempty"`
 
 		// Phase2DhGroupNumbers Phase 2 Diffie-Hellman group numbers
 		//
 		// Examples: [14,16,18,19]
-		Phase2DhGroupNumbers *[]GatewayDiffieHellmanGroupNumber `json:"phase2_dh_group_numbers,omitempty"`
+		Phase2DhGroupNumbers *[]GatewayDhGroupNumber `json:"phase2_dh_group_numbers,omitempty"`
 
 		// Phase2IntegrityAlgorithms Phase 2 integrity algorithms
 		//
 		// Examples: ["sha256","sha384","sha512"]
-		Phase2IntegrityAlgorithms *[]GatewaySupportedIntegrityAlgorithms `json:"phase2_integrity_algorithms,omitempty"`
+		Phase2IntegrityAlgorithms *[]GatewayIpsecIntegrityAlgorithm `json:"phase2_integrity_algorithms,omitempty"`
 
 		// RekeyTime IKE SA rekey time in seconds
 		//
@@ -1622,7 +1632,7 @@ type GatewayTunnelDetailsResponse struct {
 	// TunnelInternalIp Response schema for gateway tunnel internal IP details.
 	//
 	// Examples: {"hasParseError":true}
-	TunnelInternalIp *GatewayTunnelInternalIpDetailsResponse `json:"tunnel_internal_ip,omitempty"`
+	TunnelInternalIp *GatewayTunnelInternalIPDetailsResponse `json:"tunnel_internal_ip,omitempty"`
 
 	// TunnelUp Indicates whether the tunnel is up
 	//
@@ -1640,10 +1650,10 @@ type GatewayTunnelDetailsResponse struct {
 	Uuid *GatewayUuid `json:"uuid,omitempty"`
 }
 
-// GatewayTunnelInternalIpDetailsResponse Response schema for gateway tunnel internal IP details.
+// GatewayTunnelInternalIPDetailsResponse Response schema for gateway tunnel internal IP details.
 //
 // Examples: {"hasParseError":true}
-type GatewayTunnelInternalIpDetailsResponse struct {
+type GatewayTunnelInternalIPDetailsResponse struct {
 	// HasParseError Indicates if there is a parse error with the tunnel internal IP
 	//
 	// Examples: true, false
@@ -1705,32 +1715,32 @@ type GatewayTunnelModifyRequest struct {
 		// Phase1Algorithms Phase 1 algorithms
 		//
 		// Examples: []
-		Phase1Algorithms *[]GatewaySupportedProposalAlgorithms `json:"phase1_algorithms,omitempty"`
+		Phase1Algorithms *[]GatewayIpsecAlgorithm `json:"phase1_algorithms,omitempty"`
 
 		// Phase1DhGroupNumbers Phase 1 Diffie-Hellman group numbers
 		//
 		// Examples: [16,18,19]
-		Phase1DhGroupNumbers *[]GatewayDiffieHellmanGroupNumber `json:"phase1_dh_group_numbers,omitempty"`
+		Phase1DhGroupNumbers *[]GatewayDhGroupNumber `json:"phase1_dh_group_numbers,omitempty"`
 
 		// Phase1IntegrityAlgorithms Phase 1 integrity algorithms
 		//
 		// Examples: ["sha256","sha384","sha512"]
-		Phase1IntegrityAlgorithms *[]GatewaySupportedIntegrityAlgorithms `json:"phase1_integrity_algorithms,omitempty"`
+		Phase1IntegrityAlgorithms *[]GatewayIpsecIntegrityAlgorithm `json:"phase1_integrity_algorithms,omitempty"`
 
 		// Phase2Algorithms Phase 2 algorithms
 		//
 		// Examples: []
-		Phase2Algorithms *[]GatewaySupportedProposalAlgorithms `json:"phase2_algorithms,omitempty"`
+		Phase2Algorithms *[]GatewayIpsecAlgorithm `json:"phase2_algorithms,omitempty"`
 
 		// Phase2DhGroupNumbers Phase 2 Diffie-Hellman group numbers
 		//
 		// Examples: [14,16,18,19]
-		Phase2DhGroupNumbers *[]GatewayDiffieHellmanGroupNumber `json:"phase2_dh_group_numbers,omitempty"`
+		Phase2DhGroupNumbers *[]GatewayDhGroupNumber `json:"phase2_dh_group_numbers,omitempty"`
 
 		// Phase2IntegrityAlgorithms Phase 2 integrity algorithms
 		//
 		// Examples: ["sha256","sha384","sha512"]
-		Phase2IntegrityAlgorithms *[]GatewaySupportedIntegrityAlgorithms `json:"phase2_integrity_algorithms,omitempty"`
+		Phase2IntegrityAlgorithms *[]GatewayIpsecIntegrityAlgorithm `json:"phase2_integrity_algorithms,omitempty"`
 
 		// RekeyTime IKE SA rekey time in seconds
 		//
