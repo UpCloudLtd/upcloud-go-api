@@ -8,6 +8,8 @@ It will be merged into the root `CHANGELOG.md` when v9 becomes stable and lands 
 
 ## [Unreleased]
 
+## [9.0.0-alpha.0.0.117.0] - 2026-12-01
+
 ### Changed
 
 - go: minimum Go version is 1.26.11.
@@ -22,7 +24,6 @@ It will be merged into the root `CHANGELOG.md` when v9 becomes stable and lands 
 
 ## [9.0.0-alpha.0.0.108.0] - 2026-10-05
 
-<!-- markdownlint-disable-next-line MD024 -->
 ### Changed
 
 - Initial v9 alpha release.

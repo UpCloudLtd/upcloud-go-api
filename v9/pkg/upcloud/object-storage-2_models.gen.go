@@ -200,6 +200,69 @@ func (e ObjectStorage2ErrorResponseType) Valid() bool {
 	}
 }
 
+// Defines values for ObjectStorage2JobInputCreateType.
+const (
+	ObjectStorage2JobInputCreateTypeCopy ObjectStorage2JobInputCreateType = "copy"
+	ObjectStorage2JobInputCreateTypeSync ObjectStorage2JobInputCreateType = "sync"
+)
+
+// Valid indicates whether the value is a known member of the ObjectStorage2JobInputCreateType enum.
+func (e ObjectStorage2JobInputCreateType) Valid() bool {
+	switch e {
+	case ObjectStorage2JobInputCreateTypeCopy:
+		return true
+	case ObjectStorage2JobInputCreateTypeSync:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ObjectStorage2JobResponseInputType.
+const (
+	ObjectStorage2JobResponseInputTypeCopy ObjectStorage2JobResponseInputType = "copy"
+)
+
+// Valid indicates whether the value is a known member of the ObjectStorage2JobResponseInputType enum.
+func (e ObjectStorage2JobResponseInputType) Valid() bool {
+	switch e {
+	case ObjectStorage2JobResponseInputTypeCopy:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ObjectStorage2JobResponseOperationalState.
+const (
+	ObjectStorage2JobResponseOperationalStateCanceled    ObjectStorage2JobResponseOperationalState = "canceled"
+	ObjectStorage2JobResponseOperationalStateCompleted   ObjectStorage2JobResponseOperationalState = "completed"
+	ObjectStorage2JobResponseOperationalStateConfiguring ObjectStorage2JobResponseOperationalState = "configuring"
+	ObjectStorage2JobResponseOperationalStateFailed      ObjectStorage2JobResponseOperationalState = "failed"
+	ObjectStorage2JobResponseOperationalStatePending     ObjectStorage2JobResponseOperationalState = "pending"
+	ObjectStorage2JobResponseOperationalStateRunning     ObjectStorage2JobResponseOperationalState = "running"
+)
+
+// Valid indicates whether the value is a known member of the ObjectStorage2JobResponseOperationalState enum.
+func (e ObjectStorage2JobResponseOperationalState) Valid() bool {
+	switch e {
+	case ObjectStorage2JobResponseOperationalStateCanceled:
+		return true
+	case ObjectStorage2JobResponseOperationalStateCompleted:
+		return true
+	case ObjectStorage2JobResponseOperationalStateConfiguring:
+		return true
+	case ObjectStorage2JobResponseOperationalStateFailed:
+		return true
+	case ObjectStorage2JobResponseOperationalStatePending:
+		return true
+	case ObjectStorage2JobResponseOperationalStateRunning:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ObjectStorage2NetworkFamily.
 const (
 	ObjectStorage2NetworkFamilyIPv4 ObjectStorage2NetworkFamily = "IPv4"
@@ -425,6 +488,24 @@ func (e ObjectStorage2ServiceDomainsDomainsType) Valid() bool {
 	case ObjectStorage2ServiceDomainsDomainsTypePrivate:
 		return true
 	case ObjectStorage2ServiceDomainsDomainsTypePublic:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ObjectStorage2UpcloneQueryParamSort.
+const (
+	ObjectStorage2UpcloneQueryParamSortCreatedAt      ObjectStorage2UpcloneQueryParamSort = "created_at"
+	ObjectStorage2UpcloneQueryParamSortMinusCreatedAt ObjectStorage2UpcloneQueryParamSort = "-created_at"
+)
+
+// Valid indicates whether the value is a known member of the ObjectStorage2UpcloneQueryParamSort enum.
+func (e ObjectStorage2UpcloneQueryParamSort) Valid() bool {
+	switch e {
+	case ObjectStorage2UpcloneQueryParamSortCreatedAt:
+		return true
+	case ObjectStorage2UpcloneQueryParamSortMinusCreatedAt:
 		return true
 	default:
 		return false
@@ -767,6 +848,136 @@ type ObjectStorage2InlinePolicyResponse struct {
 	Name *string `json:"name,omitempty"`
 }
 
+// ObjectStorage2JobInputCreate Request to create a job.
+//
+// Examples: {"source":{"access_key_id":"AKIAEXAMPLE123","bucket":"my-bucket","endpoint_url":"https://s3.example.com","secret_access_key":"exampleSecretKey123"},"target":{"access_key_id":"UCEXAMPLE456","bucket":"my-bucket","endpoint_url":"https://example.upcloudobjects.com","secret_access_key":"exampleTargetSecret456"},"type":"copy"}
+type ObjectStorage2JobInputCreate struct {
+	// Source Object storage definition for the job source or target.
+	Source ObjectStorage2JobInputItemCreate `json:"source"`
+
+	// Target Object storage definition for the job source or target.
+	Target ObjectStorage2JobInputItemCreate `json:"target"`
+
+	// Type The type of the job.
+	//
+	// Examples: copy
+	Type ObjectStorage2JobInputCreateType `json:"type"`
+}
+
+// ObjectStorage2JobInputCreateType The type of the job.
+//
+// Examples: copy
+type ObjectStorage2JobInputCreateType string
+
+// ObjectStorage2JobInputItemCreate Object storage definition for the job source or target.
+type ObjectStorage2JobInputItemCreate struct {
+	// AccessKeyId Storage access key id.
+	AccessKeyId string `json:"access_key_id"`
+
+	// Bucket The job is created for this bucket if provided. If empty or missing, the job is created for the entire object storage.
+	Bucket *string `json:"bucket,omitempty"`
+
+	// EndpointUrl Endpoint URL. For the source it can belong to any S3-compatible object storage, for the target it must be an UpCloud managed object storage URL.
+	EndpointUrl string `json:"endpoint_url"`
+
+	// SecretAccessKey Storage secret access key.
+	SecretAccessKey string `json:"secret_access_key"`
+}
+
+// ObjectStorage2JobInputItemResponse Source or target object storage of a job. The secret access key is never returned.
+type ObjectStorage2JobInputItemResponse struct {
+	// AccessKeyId Storage access key id.
+	//
+	// Examples: AKIAIOSFODNN6EXAMPLE
+	AccessKeyId string `json:"access_key_id"`
+
+	// Bucket The job is created for this bucket. If empty or missing, the job is created for the entire object storage.
+	//
+	// Examples: my-bucket
+	Bucket *string `json:"bucket,omitempty"`
+
+	// EndpointUrl Endpoint URL of the object storage.
+	//
+	// Examples: https://example.upcloudobjects.com
+	EndpointUrl string `json:"endpoint_url"`
+}
+
+// ObjectStorage2JobListResponse List of jobs.
+type ObjectStorage2JobListResponse = []ObjectStorage2JobResponse
+
+// ObjectStorage2JobOutputResponse Progress of a job.
+type ObjectStorage2JobOutputResponse struct {
+	// Bytes Bytes transferred so far.
+	//
+	// Examples: 209715200
+	Bytes *int64 `json:"bytes,omitempty"`
+
+	// Error Error message if the job has failed or has errors.
+	//
+	// Examples:
+	Error *string `json:"error,omitempty"`
+
+	// TotalBytes Total bytes to transfer.
+	//
+	// Examples: 209715200
+	TotalBytes *int64 `json:"total_bytes,omitempty"`
+
+	// TransferTime Transfer time in seconds.
+	//
+	// Examples: 2.278435087
+	TransferTime *string `json:"transfer_time,omitempty"`
+}
+
+// ObjectStorage2JobResponse A job used to sync an S3-compatible object storage with an UpCloud managed object storage.
+type ObjectStorage2JobResponse struct {
+	// CreatedAt Creation time of the job.
+	//
+	// Examples: 2026-01-01T12:00:00Z
+	CreatedAt time.Time `json:"created_at"`
+
+	// Input The input of the job.
+	Input struct {
+		// Source Source or target object storage of a job. The secret access key is never returned.
+		Source ObjectStorage2JobInputItemResponse `json:"source"`
+
+		// Target Source or target object storage of a job. The secret access key is never returned.
+		Target ObjectStorage2JobInputItemResponse `json:"target"`
+
+		// Type Type of the job.
+		//
+		// Examples: copy
+		Type ObjectStorage2JobResponseInputType `json:"type"`
+	} `json:"input"`
+
+	// OperationalState The job operational state indicates the job's current operational, effective state. Managed by the system. `pending`: newly created job. `configuring`: the job enqueued for configuration. `running`: the job is running. `completed`: the job successfully completed. `failed`: the job failed. `canceled`: the job canceled by the user.
+	//
+	// Examples: running
+	OperationalState ObjectStorage2JobResponseOperationalState `json:"operational_state"`
+
+	// Output Progress of a job.
+	Output *ObjectStorage2JobOutputResponse `json:"output,omitempty"`
+
+	// UpdatedAt Last update time of the job.
+	//
+	// Examples: 2026-01-01T12:05:00Z
+	UpdatedAt time.Time `json:"updated_at"`
+
+	// Uuid The unique identifier of the job.
+	//
+	// Examples: 01234567-89ab-cdef-0123-456789abcdef
+	Uuid openapi_types.UUID `json:"uuid"`
+}
+
+// ObjectStorage2JobResponseInputType Type of the job.
+//
+// Examples: copy
+type ObjectStorage2JobResponseInputType string
+
+// ObjectStorage2JobResponseOperationalState The job operational state indicates the job's current operational, effective state. Managed by the system. `pending`: newly created job. `configuring`: the job enqueued for configuration. `running`: the job is running. `completed`: the job successfully completed. `failed`: the job failed. `canceled`: the job canceled by the user.
+//
+// Examples: running
+type ObjectStorage2JobResponseOperationalState string
+
 // ObjectStorage2LabelCreate Schema for creating a label with a key-value pair.
 //
 // Examples: {"key":"foo","value":"bar"}
@@ -1097,6 +1308,11 @@ type ObjectStorage2QueryParamSort string
 //
 // Examples: 2024-01-01T00:00:00Z, 2024-12-31T23:59:59Z
 type ObjectStorage2QueryParamTimestamp = time.Time
+
+// ObjectStorage2QueryParamValidateOnly Schema for a query parameter that makes the request only validated. The presence of the parameter is enough.
+//
+// Examples:
+type ObjectStorage2QueryParamValidateOnly = string
 
 // ObjectStorage2RegionDetailResponse Response schema for detailed information about a specific region.
 //
@@ -1616,6 +1832,56 @@ type ObjectStorage2TagResponse struct {
 // Examples: production, backend, web-app, backup, engineering, public
 type ObjectStorage2TagValue = string
 
+// ObjectStorage2UpcloneErrorResponse Error response following RFC 9457 (application/problem+json).
+type ObjectStorage2UpcloneErrorResponse struct {
+	// CorrelationId Identifier of the request that caused the problem.
+	CorrelationId *string `json:"correlation_id,omitempty"`
+
+	// Detail Human-readable description specific to this occurrence of the problem.
+	//
+	// Examples: The offset must be a non-negative integer.
+	Detail *string `json:"detail,omitempty"`
+
+	// InvalidParams Parts of the request that caused the problem.
+	InvalidParams *[]struct {
+		// Name Name of the invalid parameter or field.
+		Name string `json:"name"`
+
+		// Reason Why the value was invalid.
+		Reason string `json:"reason"`
+	} `json:"invalid_params,omitempty"`
+
+	// Status HTTP status code.
+	//
+	// Examples: 400
+	Status int32 `json:"status"`
+
+	// Title Human-readable description of the problem.
+	//
+	// Examples: Validation error.
+	Title string `json:"title"`
+
+	// Type URI to a page describing the problem. Omitted when no error code is available.
+	//
+	// Examples: https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST
+	Type *string `json:"type,omitempty"`
+}
+
+// ObjectStorage2UpcloneQueryParamLimit Schema for a query parameter specifying the maximum number of entries to return (limit).
+//
+// Examples: 10, 25, 50, 100
+type ObjectStorage2UpcloneQueryParamLimit = int
+
+// ObjectStorage2UpcloneQueryParamOffset Schema for a query parameter specifying the offset for pagination.
+//
+// Examples: 0, 10, 20, 50
+type ObjectStorage2UpcloneQueryParamOffset = int
+
+// ObjectStorage2UpcloneQueryParamSort Schema for a query parameter specifying the sort field and direction. Prefix with '-' for descending order.
+//
+// Examples: -created_at, created_at
+type ObjectStorage2UpcloneQueryParamSort string
+
 // ObjectStorage2UserCreate Schema for creating a new user.
 //
 // Examples: {"username":"example_user"}
@@ -1653,6 +1919,11 @@ type ObjectStorage2UserDetailResponse struct {
 //
 // Examples: [{"access_keys":[{"access_key_id":"AKIA63F41D01345BB477","created_at":"2023-05-07T20:52:19.705405Z","last_used_at":"2023-05-07T20:52:17Z","status":"Active"}],"arn":"urn:ecs:iam::123bbb5c6a4240409e07f7d89fe28891:user/example_user","created_at":"2023-05-07T15:55:24.655776Z","policies":[{"arn":"urn:ecs:iam:::policy/ECSS3FullAccess","name":"ECSS3FullAccess"},{"arn":"urn:ecs:iam:::policy/IAMFullAccess","name":"IAMFullAccess"}],"username":"example_user"}]
 type ObjectStorage2UserListResponse = []ObjectStorage2UserDetailResponse
+
+// ObjectStorage2Uuid The unique identifier.
+//
+// Examples: 01234567-89ab-cdef-0123-456789abcdef, fedcba98-7654-3210-fedc-ba9876543210
+type ObjectStorage2Uuid = openapi_types.UUID
 
 // ObjectStorage2AssumeObjectStorageRolePolicyRoleName A resource name.
 //
@@ -1713,6 +1984,21 @@ type ObjectStorage2AttachObjectStorageUserToGroupServiceUuid = ObjectStorage2Ser
 //
 // Examples: my-object-storage, fi-hel1, example-service, test-bucket, backup-storage
 type ObjectStorage2AttachObjectStorageUserToGroupUsername = ObjectStorage2Name
+
+// ObjectStorage2CancelJobJobName The unique identifier.
+//
+// Examples: 01234567-89ab-cdef-0123-456789abcdef, fedcba98-7654-3210-fedc-ba9876543210
+type ObjectStorage2CancelJobJobName = ObjectStorage2Uuid
+
+// ObjectStorage2CancelJobValidateOnly Schema for a query parameter that makes the request only validated. The presence of the parameter is enough.
+//
+// Examples:
+type ObjectStorage2CancelJobValidateOnly = ObjectStorage2QueryParamValidateOnly
+
+// ObjectStorage2CreateJobValidateOnly Schema for a query parameter that makes the request only validated. The presence of the parameter is enough.
+//
+// Examples:
+type ObjectStorage2CreateJobValidateOnly = ObjectStorage2QueryParamValidateOnly
 
 // ObjectStorage2CreateObjectStorageAccessKeyServiceUuid The unique identifier for the service.
 //
@@ -2094,6 +2380,11 @@ type ObjectStorage2DetachObjectStorageUserPolicyServiceUuid = ObjectStorage2Serv
 // Examples: my-object-storage, fi-hel1, example-service, test-bucket, backup-storage
 type ObjectStorage2DetachObjectStorageUserPolicyUsername = ObjectStorage2Name
 
+// ObjectStorage2GetJobJobName The unique identifier.
+//
+// Examples: 01234567-89ab-cdef-0123-456789abcdef, fedcba98-7654-3210-fedc-ba9876543210
+type ObjectStorage2GetJobJobName = ObjectStorage2Uuid
+
 // ObjectStorage2GetObjectStorageAccessKeyDetailsAccessKeyId The public identifier for an access key.
 //
 // Examples: UCK1234567890ABCDEF, UCK9876543210FEDCBA
@@ -2283,6 +2574,21 @@ type ObjectStorage2GetObjectStorageUserTagsUsername = ObjectStorage2Name
 //
 // Examples: my-object-storage, fi-hel1, example-service, test-bucket, backup-storage
 type ObjectStorage2GetObjectStorageUserUsername = ObjectStorage2Name
+
+// ObjectStorage2ListJobsLimit Schema for a query parameter specifying the maximum number of entries to return (limit).
+//
+// Examples: 10, 25, 50, 100
+type ObjectStorage2ListJobsLimit = ObjectStorage2UpcloneQueryParamLimit
+
+// ObjectStorage2ListJobsOffset Schema for a query parameter specifying the offset for pagination.
+//
+// Examples: 0, 10, 20, 50
+type ObjectStorage2ListJobsOffset = ObjectStorage2UpcloneQueryParamOffset
+
+// ObjectStorage2ListJobsSort Schema for a query parameter specifying the sort field and direction. Prefix with '-' for descending order.
+//
+// Examples: -created_at, created_at
+type ObjectStorage2ListJobsSort = ObjectStorage2UpcloneQueryParamSort
 
 // ObjectStorage2ListObjectStorageAccessKeysServiceUuid The unique identifier for the service.
 //
@@ -2639,6 +2945,30 @@ type ObjectStorage2AttachObjectStorageUserPolicyDefault = ObjectStorage2ErrorRes
 // Examples: {"correlation_id":"01K1ZM92JWR9YMWTCMV6JPSQ0J","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type ObjectStorage2AttachObjectStorageUserToGroupDefault = ObjectStorage2ErrorResponse
 
+// ObjectStorage2CancelJob200 A job used to sync an S3-compatible object storage with an UpCloud managed object storage.
+type ObjectStorage2CancelJob200 = ObjectStorage2JobResponse
+
+// ObjectStorage2CancelJob400 Error response following RFC 9457 (application/problem+json).
+type ObjectStorage2CancelJob400 = ObjectStorage2UpcloneErrorResponse
+
+// ObjectStorage2CancelJob404 Error response following RFC 9457 (application/problem+json).
+type ObjectStorage2CancelJob404 = ObjectStorage2UpcloneErrorResponse
+
+// ObjectStorage2CancelJobDefault Error response following RFC 9457 (application/problem+json).
+type ObjectStorage2CancelJobDefault = ObjectStorage2UpcloneErrorResponse
+
+// ObjectStorage2CreateJob201 A job used to sync an S3-compatible object storage with an UpCloud managed object storage.
+type ObjectStorage2CreateJob201 = ObjectStorage2JobResponse
+
+// ObjectStorage2CreateJob400 Error response following RFC 9457 (application/problem+json).
+type ObjectStorage2CreateJob400 = ObjectStorage2UpcloneErrorResponse
+
+// ObjectStorage2CreateJob402 Error response following RFC 9457 (application/problem+json).
+type ObjectStorage2CreateJob402 = ObjectStorage2UpcloneErrorResponse
+
+// ObjectStorage2CreateJobDefault Error response following RFC 9457 (application/problem+json).
+type ObjectStorage2CreateJobDefault = ObjectStorage2UpcloneErrorResponse
+
 // ObjectStorage2CreateObjectStorageAccessKey201 Response schema for creating an access key.
 //
 // Examples: {"access_key_id":"UCK1234567890ABCDEF","created_at":"2024-01-15T10:30:00Z","secret_access_key":"uCkS3cr3tK3y1234567890abcdefghijklmnopqrstuvwxyz","status":"Active"}
@@ -2902,6 +3232,18 @@ type ObjectStorage2DetachObjectStoragePolicyFromRoleDefault = ObjectStorage2Erro
 // Examples: {"correlation_id":"01K1ZM92JWR9YMWTCMV6JPSQ0J","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type ObjectStorage2DetachObjectStorageUserPolicyDefault = ObjectStorage2ErrorResponse
 
+// ObjectStorage2GetJob200 A job used to sync an S3-compatible object storage with an UpCloud managed object storage.
+type ObjectStorage2GetJob200 = ObjectStorage2JobResponse
+
+// ObjectStorage2GetJob400 Error response following RFC 9457 (application/problem+json).
+type ObjectStorage2GetJob400 = ObjectStorage2UpcloneErrorResponse
+
+// ObjectStorage2GetJob404 Error response following RFC 9457 (application/problem+json).
+type ObjectStorage2GetJob404 = ObjectStorage2UpcloneErrorResponse
+
+// ObjectStorage2GetJobDefault Error response following RFC 9457 (application/problem+json).
+type ObjectStorage2GetJobDefault = ObjectStorage2UpcloneErrorResponse
+
 // ObjectStorage2GetObjectStorageAccessKeyDetails200 Response schema for access key details.
 //
 // Examples: {"access_key_id":"UCK1234567890ABCDEF","created_at":"2024-01-15T10:30:00Z","last_used_at":"2024-01-20T14:22:15Z","secret_access_key":"","status":"Active"}
@@ -3074,6 +3416,15 @@ type ObjectStorage2GetObjectStorageUserTags200 = ObjectStorage2TagListResponse
 //
 // Examples: {"correlation_id":"01K1ZM92JWR9YMWTCMV6JPSQ0J","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_RESOURCE_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type ObjectStorage2GetObjectStorageUserTagsDefault = ObjectStorage2ErrorResponse
+
+// ObjectStorage2ListJobs200 List of jobs.
+type ObjectStorage2ListJobs200 = ObjectStorage2JobListResponse
+
+// ObjectStorage2ListJobs400 Error response following RFC 9457 (application/problem+json).
+type ObjectStorage2ListJobs400 = ObjectStorage2UpcloneErrorResponse
+
+// ObjectStorage2ListJobsDefault Error response following RFC 9457 (application/problem+json).
+type ObjectStorage2ListJobsDefault = ObjectStorage2UpcloneErrorResponse
 
 // ObjectStorage2ListObjectStorageAccessKeys200 Response schema for listing access keys.
 //
@@ -3401,6 +3752,11 @@ type ObjectStorage2AttachObjectStoragePolicyToRole = ObjectStorage2PolicyAttachm
 // Examples: {"name":"test-policy"}
 type ObjectStorage2AttachObjectStorageUserPolicy = ObjectStorage2PolicyAttachmentCreate
 
+// ObjectStorage2CreateJob Request to create a job.
+//
+// Examples: {"source":{"access_key_id":"AKIAEXAMPLE123","bucket":"my-bucket","endpoint_url":"https://s3.example.com","secret_access_key":"exampleSecretKey123"},"target":{"access_key_id":"UCEXAMPLE456","bucket":"my-bucket","endpoint_url":"https://example.upcloudobjects.com","secret_access_key":"exampleTargetSecret456"},"type":"copy"}
+type ObjectStorage2CreateJob = ObjectStorage2JobInputCreate
+
 // ObjectStorage2CreateObjectStorage Schema for creating a service, including name, region, status, networks, domains, labels, and properties.
 //
 // Examples: {"configured_status":"started","name":"example-service","networks":[{"family":"IPv4","name":"example-public-network","type":"public"},{"family":"IPv4","name":"example-private-network","type":"private","uuid":"03aa7245-2ff9-49c8-9f0e-7ca0270d71a4"}],"region":"example"}
@@ -3534,6 +3890,30 @@ type ListObjectStoragesParams struct {
 	Sort *ObjectStorage2ListObjectStoragesSort `form:"sort,omitempty" json:"sort,omitempty"`
 }
 
+// ListJobsParams defines parameters for ListJobs.
+type ListJobsParams struct {
+	// Limit Number of entries to receive at most.
+	Limit *ObjectStorage2ListJobsLimit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Offset Number of entries to skip.
+	Offset *ObjectStorage2ListJobsOffset `form:"offset,omitempty" json:"offset,omitempty"`
+
+	// Sort Sort field. Prefix with '-' for descending order.
+	Sort *ObjectStorage2ListJobsSort `form:"sort,omitempty" json:"sort,omitempty"`
+}
+
+// CreateJobParams defines parameters for CreateJob.
+type CreateJobParams struct {
+	// ValidateOnly Only validate the request without applying any changes.
+	ValidateOnly *ObjectStorage2CreateJobValidateOnly `form:"validate_only,omitempty" json:"validate_only,omitempty"`
+}
+
+// CancelJobParams defines parameters for CancelJob.
+type CancelJobParams struct {
+	// ValidateOnly Only validate the request without applying any changes.
+	ValidateOnly *ObjectStorage2CancelJobValidateOnly `form:"validate_only,omitempty" json:"validate_only,omitempty"`
+}
+
 // DeleteObjectStorageParams defines parameters for DeleteObjectStorage.
 type DeleteObjectStorageParams struct {
 	// Force If the parameter is provided, the deletion process starts even if the service is not empty.
@@ -3572,6 +3952,9 @@ type ListObjectStorageMetricsSeriesParams struct {
 
 // CreateObjectStorageJSONRequestBody defines body for CreateObjectStorage for application/json ContentType.
 type CreateObjectStorageJSONRequestBody = ObjectStorage2ServiceCreate
+
+// CreateJobJSONRequestBody defines body for CreateJob for application/json ContentType.
+type CreateJobJSONRequestBody = ObjectStorage2JobInputCreate
 
 // ModifyObjectStorageJSONRequestBody defines body for ModifyObjectStorage for application/json ContentType.
 type ModifyObjectStorageJSONRequestBody = ObjectStorage2ServiceModify

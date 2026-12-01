@@ -104,10 +104,10 @@ func (e FirewallRulesetRuleProtocol) Valid() bool {
 	}
 }
 
-// CreateFirewallRuleset Create firewall ruleset
+// FirewallRulesetCreate Create firewall ruleset
 //
 // Examples: {"default_dns_rules_enabled":false,"enabled":false,"name":"example_firewall_ruleset","stateful":true}
-type CreateFirewallRuleset struct {
+type FirewallRulesetCreate struct {
 	DefaultDnsRulesEnabled *bool `json:"default_dns_rules_enabled,omitempty"`
 
 	// Description Description of the firewall ruleset
@@ -115,22 +115,11 @@ type CreateFirewallRuleset struct {
 	Enabled     *bool   `json:"enabled,omitempty"`
 
 	// Labels Labels
-	Labels *[]FirewallRulesetCreateLabel `json:"labels,omitempty"`
+	Labels *[]FirewallRulesetLabelCreate `json:"labels,omitempty"`
 
 	// Name Name of the firewall ruleset
 	Name     string `json:"name"`
 	Stateful *bool  `json:"stateful,omitempty"`
-}
-
-// FirewallRulesetCreateLabel UpCloud firewall ruleset Label
-//
-// Examples: {"key":"dev","value":"dev-1"}, {"key":"staging","value":"stg-1"}
-type FirewallRulesetCreateLabel struct {
-	// Key Key
-	Key string `json:"key"`
-
-	// Value Value
-	Value string `json:"value"`
 }
 
 // FirewallRulesetDetailResponse Response schema for firewall ruleset details, including UUID, name, description, stateful, enabled, labels and serverUUID.
@@ -145,7 +134,7 @@ type FirewallRulesetDetailResponse struct {
 	Enabled     *bool   `json:"enabled,omitempty"`
 
 	// Labels Labels
-	Labels *[]FirewallRulesetCreateLabel `json:"labels,omitempty"`
+	Labels *[]FirewallRulesetLabelCreate `json:"labels,omitempty"`
 
 	// Name Name of the firewall ruleset
 	Name *string `json:"name,omitempty"`
@@ -208,46 +197,6 @@ type FirewallRulesetErrorResponse struct {
 	Type string `json:"type"`
 }
 
-// FirewallRulesetFirewallMultipleRuleCreate Examples: [{"action":"accept","direction":"in","enabled":false,"family":"IPv4","protocol":"tcp"},{"action":"drop","direction":"out","family":"IPv6"}]
-type FirewallRulesetFirewallMultipleRuleCreate struct {
-	Rules []FirewallRulesetFirewallRuleCreate `json:"rules"`
-}
-
-// FirewallRulesetFirewallRuleCreate Examples: {"action":"accept","direction":"in","enabled":false,"family":"IPv4","protocol":"tcp"}, {"action":"drop","direction":"out","family":"IPv6"}
-type FirewallRulesetFirewallRuleCreate struct {
-	// Action Rule action.
-	Action FirewallRulesetRuleAction `json:"action"`
-
-	// Comment Comments
-	Comment                 *string `json:"comment,omitempty"`
-	DestinationAddressCidr  *string `json:"destination_address_cidr,omitempty"`
-	DestinationAddressEnd   *string `json:"destination_address_end,omitempty"`
-	DestinationAddressStart *string `json:"destination_address_start,omitempty"`
-	DestinationPortEnd      *int64  `json:"destination_port_end,omitempty"`
-	DestinationPortStart    *int64  `json:"destination_port_start,omitempty"`
-
-	// Direction Rule direction.
-	Direction FirewallRulesetRuleDirection `json:"direction"`
-
-	// Enabled Enabled
-	Enabled *bool `json:"enabled,omitempty"`
-
-	// Family Rule family.
-	Family FirewallRulesetRuleFamily `json:"family"`
-
-	// IcmpType ICMP type.
-	IcmpType *FirewallRulesetIcmpType `json:"icmp_type,omitempty"`
-	Position *int64                   `json:"position,omitempty"`
-
-	// Protocol Rule protocol.
-	Protocol           *FirewallRulesetRuleProtocol `json:"protocol,omitempty"`
-	SourceAddressCidr  *string                      `json:"source_address_cidr,omitempty"`
-	SourceAddressEnd   *string                      `json:"source_address_end,omitempty"`
-	SourceAddressStart *string                      `json:"source_address_start,omitempty"`
-	SourcePortEnd      *int64                       `json:"source_port_end,omitempty"`
-	SourcePortStart    *int64                       `json:"source_port_start,omitempty"`
-}
-
 // FirewallRulesetFirewallRuleListResponse Response schema for a list of firewall ruleset rules.
 //
 // Examples: {"rules":[{"action":"accept","direction":"in","enabled":false,"family":"IPv4","protocol":"tcp","uuid":"16e7d7fc-9a90-4f42-83f5-ea0396f1592b"}]}
@@ -255,44 +204,19 @@ type FirewallRulesetFirewallRuleListResponse struct {
 	Rules []FirewallRulesetRuleDetailResponse `json:"rules"`
 }
 
-// FirewallRulesetFirewallRuleModify Examples: {"action":"accept","direction":"in","enabled":false,"family":"IPv4","protocol":"tcp"}, {"action":"drop","direction":"out","family":"IPv6"}
-type FirewallRulesetFirewallRuleModify struct {
-	// Action Rule action.
-	Action *FirewallRulesetRuleAction `json:"action,omitempty"`
-
-	// Comment Comments
-	Comment                 *string `json:"comment,omitempty"`
-	DestinationAddressCidr  *string `json:"destination_address_cidr,omitempty"`
-	DestinationAddressEnd   *string `json:"destination_address_end,omitempty"`
-	DestinationAddressStart *string `json:"destination_address_start,omitempty"`
-	DestinationPortEnd      *int64  `json:"destination_port_end,omitempty"`
-	DestinationPortStart    *int64  `json:"destination_port_start,omitempty"`
-
-	// Direction Rule direction.
-	Direction *FirewallRulesetRuleDirection `json:"direction,omitempty"`
-
-	// Enabled Enabled
-	Enabled *bool `json:"enabled,omitempty"`
-
-	// Family Rule family.
-	Family *FirewallRulesetRuleFamily `json:"family,omitempty"`
-
-	// IcmpType ICMP type.
-	IcmpType *FirewallRulesetIcmpType `json:"icmp_type,omitempty"`
-	Position *int64                   `json:"position,omitempty"`
-
-	// Protocol Rule protocol.
-	Protocol             *FirewallRulesetRuleProtocol `json:"protocol,omitempty"`
-	SourceAddressCidr    *string                      `json:"source_address_cidr,omitempty"`
-	SourceAddressEnd     *string                      `json:"source_address_end,omitempty"`
-	SourceAddressStart   *string                      `json:"source_address_start,omitempty"`
-	SourcePortEnd        *int64                       `json:"source_port_end,omitempty"`
-	SourcePortStart      *int64                       `json:"source_port_start,omitempty"`
-	AdditionalProperties map[string]any               `json:"-"`
-}
-
 // FirewallRulesetIcmpType ICMP type.
 type FirewallRulesetIcmpType = int64
+
+// FirewallRulesetLabelCreate UpCloud firewall ruleset Label
+//
+// Examples: {"key":"dev","value":"dev-1"}, {"key":"staging","value":"stg-1"}
+type FirewallRulesetLabelCreate struct {
+	// Key Key
+	Key string `json:"key"`
+
+	// Value Value
+	Value string `json:"value"`
+}
 
 // FirewallRulesetLabelDetailResponse Schema for label details including key-value pairs.
 //
@@ -324,7 +248,7 @@ type FirewallRulesetLabelModify struct {
 	// Value Schema for a label value property, allowing a string or null with specific character constraints.
 	//
 	// Examples: production, backend, web-app, backup, engineering
-	Value *FirewallRulesetLabelValue `json:"value,omitempty"`
+	Value nullable.Nullable[FirewallRulesetLabelValue] `json:"value,omitempty"`
 }
 
 // FirewallRulesetLabelValue Schema for a label value property, allowing a string or null with specific character constraints.
@@ -350,10 +274,15 @@ type FirewallRulesetModify struct {
 	Enabled *bool `json:"enabled,omitempty"`
 
 	// Labels Labels
-	Labels *[]FirewallRulesetCreateLabel `json:"labels,omitempty"`
+	Labels *[]FirewallRulesetLabelCreate `json:"labels,omitempty"`
 
 	// Name Name of the ruleset
 	Name *string `json:"name,omitempty"`
+}
+
+// FirewallRulesetMultipleRuleCreate Examples: [{"action":"accept","direction":"in","enabled":false,"family":"IPv4","protocol":"tcp"},{"action":"drop","direction":"out","family":"IPv6"}]
+type FirewallRulesetMultipleRuleCreate struct {
+	Rules []FirewallRulesetRuleCreate `json:"rules"`
 }
 
 // FirewallRulesetQueryParamLimit Schema for a query parameter specifying the maximum number of entries to return (limit).
@@ -374,11 +303,10 @@ type FirewallRulesetQueryParamSort = string
 // FirewallRulesetRuleAction Rule action.
 type FirewallRulesetRuleAction string
 
-// FirewallRulesetRuleDetailResponse Response schema for firewall ruleset rule details.
-//
-// Examples: {"action":"accept","direction":"in","enabled":false,"family":"IPv4","protocol":"tcp","uuid":"16e7d7fc-9a90-4f42-83f5-ea0396f1592b"}
-type FirewallRulesetRuleDetailResponse struct {
-	Action any `json:"action"`
+// FirewallRulesetRuleCreate Examples: {"action":"accept","direction":"in","enabled":false,"family":"IPv4","protocol":"tcp"}, {"action":"drop","direction":"out","family":"IPv6"}
+type FirewallRulesetRuleCreate struct {
+	// Action Rule action.
+	Action FirewallRulesetRuleAction `json:"action"`
 
 	// Comment Comments
 	Comment                 *string `json:"comment,omitempty"`
@@ -387,19 +315,62 @@ type FirewallRulesetRuleDetailResponse struct {
 	DestinationAddressStart *string `json:"destination_address_start,omitempty"`
 	DestinationPortEnd      *int64  `json:"destination_port_end,omitempty"`
 	DestinationPortStart    *int64  `json:"destination_port_start,omitempty"`
-	Direction               any     `json:"direction"`
+
+	// Direction Rule direction.
+	Direction FirewallRulesetRuleDirection `json:"direction"`
 
 	// Enabled Enabled
-	Enabled            *bool   `json:"enabled,omitempty"`
-	Family             any     `json:"family"`
-	IcmpType           *int64  `json:"icmp_type,omitempty"`
-	Position           *int64  `json:"position,omitempty"`
-	Protocol           any     `json:"protocol,omitempty"`
-	SourceAddressCidr  *string `json:"source_address_cidr,omitempty"`
-	SourceAddressEnd   *string `json:"source_address_end,omitempty"`
-	SourceAddressStart *string `json:"source_address_start,omitempty"`
-	SourcePortEnd      *int64  `json:"source_port_end,omitempty"`
-	SourcePortStart    *int64  `json:"source_port_start,omitempty"`
+	Enabled *bool `json:"enabled,omitempty"`
+
+	// Family Rule family.
+	Family FirewallRulesetRuleFamily `json:"family"`
+
+	// IcmpType ICMP type.
+	IcmpType *FirewallRulesetIcmpType `json:"icmp_type,omitempty"`
+	Position *int64                   `json:"position,omitempty"`
+
+	// Protocol Rule protocol. "all" matches every protocol; an empty value means the same and is stored and returned as "all".
+	Protocol           *FirewallRulesetRuleProtocol `json:"protocol,omitempty"`
+	SourceAddressCidr  *string                      `json:"source_address_cidr,omitempty"`
+	SourceAddressEnd   *string                      `json:"source_address_end,omitempty"`
+	SourceAddressStart *string                      `json:"source_address_start,omitempty"`
+	SourcePortEnd      *int64                       `json:"source_port_end,omitempty"`
+	SourcePortStart    *int64                       `json:"source_port_start,omitempty"`
+}
+
+// FirewallRulesetRuleDetailResponse Response schema for firewall ruleset rule details.
+//
+// Examples: {"action":"accept","direction":"in","enabled":false,"family":"IPv4","protocol":"tcp","uuid":"16e7d7fc-9a90-4f42-83f5-ea0396f1592b"}
+type FirewallRulesetRuleDetailResponse struct {
+	// Action Rule action.
+	Action FirewallRulesetRuleAction `json:"action"`
+
+	// Comment Comments
+	Comment                 *string `json:"comment,omitempty"`
+	DestinationAddressCidr  *string `json:"destination_address_cidr,omitempty"`
+	DestinationAddressEnd   *string `json:"destination_address_end,omitempty"`
+	DestinationAddressStart *string `json:"destination_address_start,omitempty"`
+	DestinationPortEnd      *int64  `json:"destination_port_end,omitempty"`
+	DestinationPortStart    *int64  `json:"destination_port_start,omitempty"`
+
+	// Direction Rule direction.
+	Direction FirewallRulesetRuleDirection `json:"direction"`
+
+	// Enabled Enabled
+	Enabled *bool `json:"enabled,omitempty"`
+
+	// Family Rule family.
+	Family   FirewallRulesetRuleFamily `json:"family"`
+	IcmpType *int64                    `json:"icmp_type,omitempty"`
+	Position *int64                    `json:"position,omitempty"`
+
+	// Protocol Rule protocol. "all" matches every protocol; an empty value means the same and is stored and returned as "all".
+	Protocol           *FirewallRulesetRuleProtocol `json:"protocol,omitempty"`
+	SourceAddressCidr  *string                      `json:"source_address_cidr,omitempty"`
+	SourceAddressEnd   *string                      `json:"source_address_end,omitempty"`
+	SourceAddressStart *string                      `json:"source_address_start,omitempty"`
+	SourcePortEnd      *int64                       `json:"source_port_end,omitempty"`
+	SourcePortStart    *int64                       `json:"source_port_start,omitempty"`
 
 	// Uuid The unique identifier for the server.
 	//
@@ -413,7 +384,43 @@ type FirewallRulesetRuleDirection string
 // FirewallRulesetRuleFamily Rule family.
 type FirewallRulesetRuleFamily string
 
-// FirewallRulesetRuleProtocol Rule protocol.
+// FirewallRulesetRuleModify Examples: {"action":"accept","direction":"in","enabled":false,"family":"IPv4","protocol":"tcp"}, {"action":"drop","direction":"out","family":"IPv6"}
+type FirewallRulesetRuleModify struct {
+	// Action Rule action.
+	Action *FirewallRulesetRuleAction `json:"action,omitempty"`
+
+	// Comment Comments
+	Comment                 *string `json:"comment,omitempty"`
+	DestinationAddressCidr  *string `json:"destination_address_cidr,omitempty"`
+	DestinationAddressEnd   *string `json:"destination_address_end,omitempty"`
+	DestinationAddressStart *string `json:"destination_address_start,omitempty"`
+	DestinationPortEnd      *int64  `json:"destination_port_end,omitempty"`
+	DestinationPortStart    *int64  `json:"destination_port_start,omitempty"`
+
+	// Direction Rule direction.
+	Direction *FirewallRulesetRuleDirection `json:"direction,omitempty"`
+
+	// Enabled Enabled
+	Enabled *bool `json:"enabled,omitempty"`
+
+	// Family Rule family.
+	Family *FirewallRulesetRuleFamily `json:"family,omitempty"`
+
+	// IcmpType ICMP type.
+	IcmpType *FirewallRulesetIcmpType `json:"icmp_type,omitempty"`
+	Position *int64                   `json:"position,omitempty"`
+
+	// Protocol Rule protocol. "all" matches every protocol; an empty value means the same and is stored and returned as "all".
+	Protocol             *FirewallRulesetRuleProtocol `json:"protocol,omitempty"`
+	SourceAddressCidr    *string                      `json:"source_address_cidr,omitempty"`
+	SourceAddressEnd     *string                      `json:"source_address_end,omitempty"`
+	SourceAddressStart   *string                      `json:"source_address_start,omitempty"`
+	SourcePortEnd        *int64                       `json:"source_port_end,omitempty"`
+	SourcePortStart      *int64                       `json:"source_port_start,omitempty"`
+	AdditionalProperties map[string]any               `json:"-"`
+}
+
+// FirewallRulesetRuleProtocol Rule protocol. "all" matches every protocol; an empty value means the same and is stored and returned as "all".
 type FirewallRulesetRuleProtocol string
 
 // FirewallRulesetServerFirewallDetailResponse Server firewall detail response.
@@ -1135,21 +1142,21 @@ type RestoreFirewallRuleset200 = FirewallRulesetDetailResponse
 // Examples: {"correlation_id":"01K1ZM92JWR9YMWTCMV6JPSQ0J","invalid_params":[{"name":"configured_status","reason":"Value must be one of \"started\", \"stopped\"."}],"status":400,"title":"Validation error.","type":"https://developers.upcloud.com/1.3/errors#ERROR_INVALID_REQUEST"}, {"correlation_id":"01K1ZJC6MSN91RQS3JMEESGG92","status":404,"title":"The resource you requested does not exist.","type":"https://developers.upcloud.com/1.3/errors#ERROR_NOT_FOUND"}, {"correlation_id":"01HEPYJ027RF0H29CKHWHCH7RE","status":500,"title":"Your request could not be fulfilled due to a technical issue.","type":"https://developers.upcloud.com/1.3/errors#ERROR_GENERAL_FAILURE"}
 type RestoreFirewallRulesetDefault = FirewallRulesetErrorResponse
 
-// CreateFirewallRulesetRequestBody Create firewall ruleset
+// CreateFirewallRuleset Create firewall ruleset
 //
 // Examples: {"default_dns_rules_enabled":false,"enabled":false,"name":"example_firewall_ruleset","stateful":true}
-type CreateFirewallRulesetRequestBody = CreateFirewallRuleset
+type CreateFirewallRuleset = FirewallRulesetCreate
 
 // CreateFirewallRulesetLabel UpCloud firewall ruleset Label
 //
 // Examples: {"key":"dev","value":"dev-1"}, {"key":"staging","value":"stg-1"}
-type CreateFirewallRulesetLabel = FirewallRulesetCreateLabel
+type CreateFirewallRulesetLabel = FirewallRulesetLabelCreate
 
 // CreateFirewallRulesetRule Examples: {"action":"accept","direction":"in","enabled":false,"family":"IPv4","protocol":"tcp"}, {"action":"drop","direction":"out","family":"IPv6"}
-type CreateFirewallRulesetRule = FirewallRulesetFirewallRuleCreate
+type CreateFirewallRulesetRule = FirewallRulesetRuleCreate
 
 // CreateMultipleFirewallRulesetRule Examples: [{"action":"accept","direction":"in","enabled":false,"family":"IPv4","protocol":"tcp"},{"action":"drop","direction":"out","family":"IPv6"}]
-type CreateMultipleFirewallRulesetRule = FirewallRulesetFirewallMultipleRuleCreate
+type CreateMultipleFirewallRulesetRule = FirewallRulesetMultipleRuleCreate
 
 // FirewallRulesetCreateMultipleServerFirewallRules Creates multiple server firewall rules.
 //
@@ -1170,7 +1177,7 @@ type ModifyFirewallRuleset = FirewallRulesetModify
 type ModifyFirewallRulesetLabel = FirewallRulesetLabelModify
 
 // ModifyFirewallRulesetRule Examples: {"action":"accept","direction":"in","enabled":false,"family":"IPv4","protocol":"tcp"}, {"action":"drop","direction":"out","family":"IPv6"}
-type ModifyFirewallRulesetRule = FirewallRulesetFirewallRuleModify
+type ModifyFirewallRulesetRule = FirewallRulesetRuleModify
 
 // ListFirewallRulesetsParams defines parameters for ListFirewallRulesets.
 type ListFirewallRulesetsParams struct {
@@ -1209,7 +1216,7 @@ type ListFirewallRulesetRulesParams struct {
 }
 
 // CreateFirewallRulesetJSONRequestBody defines body for CreateFirewallRuleset for application/json ContentType.
-type CreateFirewallRulesetJSONRequestBody = CreateFirewallRuleset
+type CreateFirewallRulesetJSONRequestBody = FirewallRulesetCreate
 
 // CreateServerFirewallRuleJSONRequestBody defines body for CreateServerFirewallRule for application/json ContentType.
 type CreateServerFirewallRuleJSONRequestBody = FirewallRulesetServerFirewallRuleCreate
@@ -1221,39 +1228,39 @@ type CreateMultipleServerFirewallRulesJSONRequestBody = FirewallRulesetServerMul
 type ModifyFirewallRulesetJSONRequestBody = FirewallRulesetModify
 
 // CreateFirewallRulesetLabelJSONRequestBody defines body for CreateFirewallRulesetLabel for application/json ContentType.
-type CreateFirewallRulesetLabelJSONRequestBody = FirewallRulesetCreateLabel
+type CreateFirewallRulesetLabelJSONRequestBody = FirewallRulesetLabelCreate
 
 // ModifyFirewallRulesetLabelJSONRequestBody defines body for ModifyFirewallRulesetLabel for application/json ContentType.
 type ModifyFirewallRulesetLabelJSONRequestBody = FirewallRulesetLabelModify
 
 // CreateFirewallRulesetRuleJSONRequestBody defines body for CreateFirewallRulesetRule for application/json ContentType.
-type CreateFirewallRulesetRuleJSONRequestBody = FirewallRulesetFirewallRuleCreate
+type CreateFirewallRulesetRuleJSONRequestBody = FirewallRulesetRuleCreate
 
 // CreateMultipleFirewallRulesetRuleJSONRequestBody defines body for CreateMultipleFirewallRulesetRule for application/json ContentType.
-type CreateMultipleFirewallRulesetRuleJSONRequestBody = FirewallRulesetFirewallMultipleRuleCreate
+type CreateMultipleFirewallRulesetRuleJSONRequestBody = FirewallRulesetMultipleRuleCreate
 
 // ModifyFirewallRulesetRuleJSONRequestBody defines body for ModifyFirewallRulesetRule for application/json ContentType.
-type ModifyFirewallRulesetRuleJSONRequestBody = FirewallRulesetFirewallRuleModify
+type ModifyFirewallRulesetRuleJSONRequestBody = FirewallRulesetRuleModify
 
-// Getter for additional properties for FirewallRulesetFirewallRuleModify. Returns the specified
+// Getter for additional properties for FirewallRulesetRuleModify. Returns the specified
 // element and whether it was found
-func (a FirewallRulesetFirewallRuleModify) Get(fieldName string) (value any, found bool) {
+func (a FirewallRulesetRuleModify) Get(fieldName string) (value any, found bool) {
 	if a.AdditionalProperties != nil {
 		value, found = a.AdditionalProperties[fieldName]
 	}
 	return
 }
 
-// Setter for additional properties for FirewallRulesetFirewallRuleModify
-func (a *FirewallRulesetFirewallRuleModify) Set(fieldName string, value any) {
+// Setter for additional properties for FirewallRulesetRuleModify
+func (a *FirewallRulesetRuleModify) Set(fieldName string, value any) {
 	if a.AdditionalProperties == nil {
 		a.AdditionalProperties = make(map[string]any)
 	}
 	a.AdditionalProperties[fieldName] = value
 }
 
-// Override default JSON handling for FirewallRulesetFirewallRuleModify to handle AdditionalProperties
-func (a *FirewallRulesetFirewallRuleModify) UnmarshalJSON(b []byte) error {
+// Override default JSON handling for FirewallRulesetRuleModify to handle AdditionalProperties
+func (a *FirewallRulesetRuleModify) UnmarshalJSON(b []byte) error {
 	object := make(map[string]json.RawMessage)
 	err := runtime.JSONUnmarshal(b, &object)
 	if err != nil {
@@ -1418,8 +1425,8 @@ func (a *FirewallRulesetFirewallRuleModify) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// Override default JSON handling for FirewallRulesetFirewallRuleModify to handle AdditionalProperties
-func (a FirewallRulesetFirewallRuleModify) MarshalJSON() ([]byte, error) {
+// Override default JSON handling for FirewallRulesetRuleModify to handle AdditionalProperties
+func (a FirewallRulesetRuleModify) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
 

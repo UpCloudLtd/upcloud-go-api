@@ -5647,6 +5647,8 @@ type AddServerInterfaceIpAddressResp struct {
 	JSON404 *AddServerInterfaceIpAddress404
 	// JSON409 the response for an HTTP 409 `application/json` response
 	JSON409 *AddServerInterfaceIpAddress409
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *AddServerInterfaceIpAddress503
 	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationproblemJSONDefault *AddServerInterfaceIpAddressDefault
 }
@@ -5674,6 +5676,11 @@ func (r AddServerInterfaceIpAddressResp) GetJSON404() *AddServerInterfaceIpAddre
 // GetJSON409 returns the response for an HTTP 409 `application/json` response
 func (r AddServerInterfaceIpAddressResp) GetJSON409() *AddServerInterfaceIpAddress409 {
 	return r.JSON409
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r AddServerInterfaceIpAddressResp) GetJSON503() *AddServerInterfaceIpAddress503 {
+	return r.JSON503
 }
 
 // GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
@@ -5721,6 +5728,8 @@ type DeleteServerInterfaceIpAddressResp struct {
 	JSON404 *DeleteServerInterfaceIpAddress404
 	// JSON409 the response for an HTTP 409 `application/json` response
 	JSON409 *DeleteServerInterfaceIpAddress409
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *DeleteServerInterfaceIpAddress503
 	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationproblemJSONDefault *DeleteServerInterfaceIpAddressDefault
 }
@@ -5743,6 +5752,11 @@ func (r DeleteServerInterfaceIpAddressResp) GetJSON404() *DeleteServerInterfaceI
 // GetJSON409 returns the response for an HTTP 409 `application/json` response
 func (r DeleteServerInterfaceIpAddressResp) GetJSON409() *DeleteServerInterfaceIpAddress409 {
 	return r.JSON409
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r DeleteServerInterfaceIpAddressResp) GetJSON503() *DeleteServerInterfaceIpAddress503 {
+	return r.JSON503
 }
 
 // GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
@@ -6089,6 +6103,8 @@ type StartServerResp struct {
 	JSON404 *StartServer404
 	// JSON409 the response for an HTTP 409 `application/json` response
 	JSON409 *StartServer409
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *StartServer503
 	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationproblemJSONDefault *StartServerDefault
 }
@@ -6116,6 +6132,11 @@ func (r StartServerResp) GetJSON404() *StartServer404 {
 // GetJSON409 returns the response for an HTTP 409 `application/json` response
 func (r StartServerResp) GetJSON409() *StartServer409 {
 	return r.JSON409
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r StartServerResp) GetJSON503() *StartServer503 {
+	return r.JSON503
 }
 
 // GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
@@ -9164,6 +9185,13 @@ func ParseAddServerInterfaceIpAddressResp(rsp *http.Response) (*AddServerInterfa
 		}
 		response.JSON409 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest AddServerInterfaceIpAddress503
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest AddServerInterfaceIpAddressDefault
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -9220,6 +9248,13 @@ func ParseDeleteServerInterfaceIpAddressResp(rsp *http.Response) (*DeleteServerI
 			return nil, err
 		}
 		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest DeleteServerInterfaceIpAddress503
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest DeleteServerInterfaceIpAddressDefault
@@ -9518,6 +9553,13 @@ func ParseStartServerResp(rsp *http.Response) (*StartServerResp, error) {
 			return nil, err
 		}
 		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest StartServer503
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest StartServerDefault

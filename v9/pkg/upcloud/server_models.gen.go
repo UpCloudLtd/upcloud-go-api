@@ -7,6 +7,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"reflect"
 	"time"
 
 	"github.com/oapi-codegen/nullable"
@@ -872,27 +873,6 @@ func (e ServerStatsPeriod) Valid() bool {
 	case ServerStatsPeriodWeekly:
 		return true
 	case ServerStatsPeriodYearly:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ServerStorageDevicesStorageDeviceAction.
-const (
-	ServerStorageDevicesStorageDeviceActionAttach ServerStorageDevicesStorageDeviceAction = "attach"
-	ServerStorageDevicesStorageDeviceActionClone  ServerStorageDevicesStorageDeviceAction = "clone"
-	ServerStorageDevicesStorageDeviceActionCreate ServerStorageDevicesStorageDeviceAction = "create"
-)
-
-// Valid indicates whether the value is a known member of the ServerStorageDevicesStorageDeviceAction enum.
-func (e ServerStorageDevicesStorageDeviceAction) Valid() bool {
-	switch e {
-	case ServerStorageDevicesStorageDeviceActionAttach:
-		return true
-	case ServerStorageDevicesStorageDeviceActionClone:
-		return true
-	case ServerStorageDevicesStorageDeviceActionCreate:
 		return true
 	default:
 		return false
@@ -2156,23 +2136,36 @@ type ServerDetailsFirewallPublicDefaultOutgoingAction string
 
 // ServerDevice Schema for passthrough device information.
 //
-// Example: {"metadata":{"cores":18176,"memory":48,"serial":"1723925007011"},"model":"NVIDIA L40S","serial":"1723925007011","type":"gpu"}
+// Example: {"metadata":{"cores":18176,"memory":48,"partition_ids":[1,2],"serial":"1723925007011"},"model":"NVIDIA L40S","serial":"1723925007011","server":"0077fa3d-32db-4b09-9f5f-30d9e9afb565","type":"gpu"}
 type ServerDevice struct {
-	Metadata struct {
-		// Cores Number of CPU cores
-		//
-		// Example: 2
-		Cores ServerCoreNumber `json:"cores"`
+	Metadata ServerDevice_Metadata `json:"metadata"`
+	Model    string                `json:"model"`
+	Serial   string                `json:"serial"`
 
-		// Memory Amount of memory in MB
-		//
-		// Example: 2048
-		Memory ServerMemoryAmount `json:"memory"`
-		Serial string             `json:"serial"`
-	} `json:"metadata"`
-	Model  string `json:"model"`
-	Serial string `json:"serial"`
-	Type   string `json:"type"`
+	// Server Universally unique identifier
+	//
+	// Example: 0414e0d7-4436-4037-9dd8-6eaf47dce599
+	Server               *ServerUuid    `json:"server,omitempty"`
+	Type                 string         `json:"type"`
+	AdditionalProperties map[string]any `json:"-"`
+}
+
+// ServerDevice_Metadata defines model for ServerDevice.Metadata.
+type ServerDevice_Metadata struct {
+	// Cores Number of CPU cores
+	//
+	// Example: 2
+	Cores ServerCoreNumber `json:"cores"`
+
+	// Memory Amount of memory in MB
+	//
+	// Example: 2048
+	Memory ServerMemoryAmount `json:"memory"`
+
+	// PartitionIds Identifiers of the hardware partitions containing the device.
+	PartitionIds         *[]int         `json:"partition_ids,omitempty"`
+	Serial               string         `json:"serial"`
+	AdditionalProperties map[string]any `json:"-"`
 }
 
 // ServerDiskStats Aggregate disk read and write statistics grouped by period
@@ -3125,48 +3118,88 @@ type ServerStatsPeriod string
 //
 // Example: {"storage_device":[{"action":"create","size":"20","title":"Operating system disk"}]}
 type ServerStorageDevices struct {
-	StorageDevice []struct {
-		// Action Method used to create, clone, or attach storage for the device
-		Action ServerStorageDevicesStorageDeviceAction `json:"action"`
-
-		// Address Device address on the Cloud Server
-		Address    *string `json:"address,omitempty"`
-		BackupRule *struct {
-			// Interval Backup weekday, or daily to create a backup every day
-			Interval *string `json:"interval,omitempty"`
-
-			// Retention Number of days before an automatic backup is deleted
-			Retention *int `json:"retention,omitempty"`
-
-			// Time UTC backup start time in HHMM format
-			Time *string `json:"time,omitempty"`
-		} `json:"backup_rule,omitempty"`
-
-		// Encrypted Boolean value represented as yes/no
-		//
-		// Example: yes
-		Encrypted *ServerBooleanYesno `json:"encrypted,omitempty"`
-		Labels    *[]ServerLabel      `json:"labels,omitempty"`
-
-		// Size Requested block storage size in gigabytes
-		Size *int `json:"size,omitempty"`
-
-		// Storage UUID of the storage resource to attach or clone
-		Storage *string `json:"storage,omitempty"`
-
-		// Tier Performance and pricing tier of the block storage
-		Tier *string `json:"tier,omitempty"`
-
-		// Title Short informational description of the block storage
-		Title *string `json:"title,omitempty"`
-
-		// Type Storage device type: disk or cdrom
-		Type *string `json:"type,omitempty"`
-	} `json:"storage_device"`
+	StorageDevice []ServerStorageDevices_StorageDevice_Item `json:"storage_device"`
 }
 
-// ServerStorageDevicesStorageDeviceAction Method used to create, clone, or attach storage for the device
-type ServerStorageDevicesStorageDeviceAction string
+// ServerStorageDevicesStorageDevice0 defines model for ServerStorageDevices.StorageDevice.0.
+type ServerStorageDevicesStorageDevice0 struct {
+	// Action Method used to create, clone, or attach storage for the device
+	Action any `json:"action"`
+
+	// Size Requested block storage size in gigabytes
+	Size int `json:"size"`
+
+	// Storage UUID of the storage resource to attach or clone
+	Storage *string `json:"storage,omitempty"`
+}
+
+// ServerStorageDevicesStorageDevice1 defines model for ServerStorageDevices.StorageDevice.1.
+type ServerStorageDevicesStorageDevice1 struct {
+	// Action Method used to create, clone, or attach storage for the device
+	Action any `json:"action"`
+
+	// Size Requested block storage size in gigabytes
+	Size *int `json:"size,omitempty"`
+
+	// Storage UUID of the storage resource to attach or clone
+	Storage string `json:"storage"`
+}
+
+// ServerStorageDevicesStorageDevice2 defines model for ServerStorageDevices.StorageDevice.2.
+type ServerStorageDevicesStorageDevice2 struct {
+	// Action Method used to create, clone, or attach storage for the device
+	Action any `json:"action"`
+
+	// Size Requested block storage size in gigabytes
+	Size *int `json:"size,omitempty"`
+
+	// Storage UUID of the storage resource to attach or clone
+	Storage *string `json:"storage,omitempty"`
+	union   json.RawMessage
+}
+
+// ServerStorageDevicesStorageDevice20 defines model for ServerStorageDevices.StorageDevice.2.0.
+type ServerStorageDevicesStorageDevice20 struct {
+	Type any `json:"type"`
+}
+
+// ServerStorageDevicesStorageDevice21 defines model for ServerStorageDevices.StorageDevice.2.1.
+type ServerStorageDevicesStorageDevice21 struct {
+	// Storage UUID of the storage resource to attach or clone
+	Storage string `json:"storage"`
+}
+
+// ServerStorageDevices_StorageDevice_Item defines model for serverStorageDevices.storage_device.Item.
+type ServerStorageDevices_StorageDevice_Item struct {
+	// Address Device address on the Cloud Server
+	Address    *string `json:"address,omitempty"`
+	BackupRule *struct {
+		// Interval Backup weekday, or daily to create a backup every day
+		Interval *string `json:"interval,omitempty"`
+
+		// Retention Number of days before an automatic backup is deleted
+		Retention *int `json:"retention,omitempty"`
+
+		// Time UTC backup start time in HHMM format
+		Time *string `json:"time,omitempty"`
+	} `json:"backup_rule,omitempty"`
+
+	// Encrypted Boolean value represented as yes/no
+	//
+	// Example: yes
+	Encrypted *ServerBooleanYesno `json:"encrypted,omitempty"`
+	Labels    *[]ServerLabel      `json:"labels,omitempty"`
+
+	// Tier Performance and pricing tier of the block storage
+	Tier *string `json:"tier,omitempty"`
+
+	// Title Short informational description of the block storage
+	Title *string `json:"title,omitempty"`
+
+	// Type Storage device type: disk or cdrom
+	Type  *string `json:"type,omitempty"`
+	union json.RawMessage
+}
 
 // ServerStorageDevicesResponse Storage devices attached to a Cloud Server
 //
@@ -3718,6 +3751,9 @@ type AddServerInterfaceIpAddress404 = ServerError404
 // Example: {"error":{"code":"SERVER_STATE_ILLEGAL","message":"The server is in a state in which it cannot be used"}}
 type AddServerInterfaceIpAddress409 = ServerError409
 
+// AddServerInterfaceIpAddress503 A general error response indicating that the request could not be fulfilled due to a technical issue.
+type AddServerInterfaceIpAddress503 = ServerError
+
 // AddServerInterfaceIpAddressDefault A general error response indicating that the request could not be fulfilled due to a technical issue.
 type AddServerInterfaceIpAddressDefault = ServerError
 
@@ -3837,6 +3873,9 @@ type DeleteServerInterfaceIpAddress404 = ServerError404
 //
 // Example: {"error":{"code":"SERVER_STATE_ILLEGAL","message":"The server is in a state in which it cannot be used"}}
 type DeleteServerInterfaceIpAddress409 = ServerError409
+
+// DeleteServerInterfaceIpAddress503 A general error response indicating that the request could not be fulfilled due to a technical issue.
+type DeleteServerInterfaceIpAddress503 = ServerError
 
 // DeleteServerInterfaceIpAddressDefault A general error response indicating that the request could not be fulfilled due to a technical issue.
 type DeleteServerInterfaceIpAddressDefault = ServerError
@@ -4657,6 +4696,9 @@ type StartServer404 = ServerError404
 // Example: {"error":{"code":"SERVER_STATE_ILLEGAL","message":"The server is in a state in which it cannot be used"}}
 type StartServer409 = ServerError409
 
+// StartServer503 A general error response indicating that the request could not be fulfilled due to a technical issue.
+type StartServer503 = ServerError
+
 // StartServerDefault A general error response indicating that the request could not be fulfilled due to a technical issue.
 type StartServerDefault = ServerError
 
@@ -4892,6 +4934,233 @@ type AttachStorageDeviceJSONRequestBody = ServerAttachStorage
 
 // DetachStorageDeviceJSONRequestBody defines body for DetachStorageDevice for application/json ContentType.
 type DetachStorageDeviceJSONRequestBody = ServerDetachStorage
+
+// Getter for additional properties for ServerDevice. Returns the specified
+// element and whether it was found
+func (a ServerDevice) Get(fieldName string) (value any, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for ServerDevice
+func (a *ServerDevice) Set(fieldName string, value any) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]any)
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for ServerDevice to handle AdditionalProperties
+func (a *ServerDevice) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := runtime.JSONUnmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["metadata"]; found {
+		err = runtime.JSONUnmarshal(raw, &a.Metadata)
+		if err != nil {
+			return fmt.Errorf("error reading 'metadata': %w", err)
+		}
+		delete(object, "metadata")
+	}
+
+	if raw, found := object["model"]; found {
+		err = runtime.JSONUnmarshal(raw, &a.Model)
+		if err != nil {
+			return fmt.Errorf("error reading 'model': %w", err)
+		}
+		delete(object, "model")
+	}
+
+	if raw, found := object["serial"]; found {
+		err = runtime.JSONUnmarshal(raw, &a.Serial)
+		if err != nil {
+			return fmt.Errorf("error reading 'serial': %w", err)
+		}
+		delete(object, "serial")
+	}
+
+	if raw, found := object["server"]; found {
+		err = runtime.JSONUnmarshal(raw, &a.Server)
+		if err != nil {
+			return fmt.Errorf("error reading 'server': %w", err)
+		}
+		delete(object, "server")
+	}
+
+	if raw, found := object["type"]; found {
+		err = runtime.JSONUnmarshal(raw, &a.Type)
+		if err != nil {
+			return fmt.Errorf("error reading 'type': %w", err)
+		}
+		delete(object, "type")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]any)
+		for fieldName, fieldBuf := range object {
+			var fieldVal any
+			err := runtime.JSONUnmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for ServerDevice to handle AdditionalProperties
+func (a ServerDevice) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	object["metadata"], err = runtime.JSONMarshal(a.Metadata)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'metadata': %w", err)
+	}
+
+	object["model"], err = runtime.JSONMarshal(a.Model)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'model': %w", err)
+	}
+
+	object["serial"], err = runtime.JSONMarshal(a.Serial)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'serial': %w", err)
+	}
+
+	if a.Server != nil {
+		object["server"], err = runtime.JSONMarshal(a.Server)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'server': %w", err)
+		}
+	}
+
+	object["type"], err = runtime.JSONMarshal(a.Type)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'type': %w", err)
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = runtime.JSONMarshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return runtime.JSONMarshal(object)
+}
+
+// Getter for additional properties for ServerDevice_Metadata. Returns the specified
+// element and whether it was found
+func (a ServerDevice_Metadata) Get(fieldName string) (value any, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for ServerDevice_Metadata
+func (a *ServerDevice_Metadata) Set(fieldName string, value any) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]any)
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for ServerDevice_Metadata to handle AdditionalProperties
+func (a *ServerDevice_Metadata) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := runtime.JSONUnmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["cores"]; found {
+		err = runtime.JSONUnmarshal(raw, &a.Cores)
+		if err != nil {
+			return fmt.Errorf("error reading 'cores': %w", err)
+		}
+		delete(object, "cores")
+	}
+
+	if raw, found := object["memory"]; found {
+		err = runtime.JSONUnmarshal(raw, &a.Memory)
+		if err != nil {
+			return fmt.Errorf("error reading 'memory': %w", err)
+		}
+		delete(object, "memory")
+	}
+
+	if raw, found := object["partition_ids"]; found {
+		err = runtime.JSONUnmarshal(raw, &a.PartitionIds)
+		if err != nil {
+			return fmt.Errorf("error reading 'partition_ids': %w", err)
+		}
+		delete(object, "partition_ids")
+	}
+
+	if raw, found := object["serial"]; found {
+		err = runtime.JSONUnmarshal(raw, &a.Serial)
+		if err != nil {
+			return fmt.Errorf("error reading 'serial': %w", err)
+		}
+		delete(object, "serial")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]any)
+		for fieldName, fieldBuf := range object {
+			var fieldVal any
+			err := runtime.JSONUnmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for ServerDevice_Metadata to handle AdditionalProperties
+func (a ServerDevice_Metadata) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	object["cores"], err = runtime.JSONMarshal(a.Cores)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'cores': %w", err)
+	}
+
+	object["memory"], err = runtime.JSONMarshal(a.Memory)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'memory': %w", err)
+	}
+
+	if a.PartitionIds != nil {
+		object["partition_ids"], err = runtime.JSONMarshal(a.PartitionIds)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'partition_ids': %w", err)
+		}
+	}
+
+	object["serial"], err = runtime.JSONMarshal(a.Serial)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'serial': %w", err)
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = runtime.JSONMarshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return runtime.JSONMarshal(object)
+}
 
 // AsRestartServerRestartServer0 returns the union data inside the RestartServer_RestartServer as a RestartServerRestartServer0
 func (t RestartServer_RestartServer) AsRestartServerRestartServer0() (RestartServerRestartServer0, error) {
@@ -5231,6 +5500,373 @@ func (t ServerIpAddress) MarshalJSON() ([]byte, error) {
 
 func (t *ServerIpAddress) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// adoptUnion reconciles ServerStorageDevicesStorageDevice2's own fields with the union data b that From*
+// or Merge* just put in place of previous.
+// A property that MarshalJSON always writes, and that is unset or still holds the
+// value previous had for it, takes b's value; one the caller has set to something else
+// keeps it. Otherwise a zero value, or an earlier variant's value, would overwrite b's
+// when marshaling.
+func (t *ServerStorageDevicesStorageDevice2) adoptUnion(previous, b json.RawMessage) {
+	object := make(map[string]json.RawMessage)
+	if runtime.JSONUnmarshal(b, &object) != nil {
+		return
+	}
+	held := make(map[string]json.RawMessage)
+	_ = runtime.JSONUnmarshal(previous, &held)
+	if raw, found := object["action"]; found {
+		var old, next any
+		unchanged := runtime.JSONUnmarshal(held["action"], &old) == nil && reflect.DeepEqual(old, t.Action)
+		current := reflect.ValueOf(t.Action)
+		if (unchanged || !current.IsValid() || current.IsZero()) && runtime.JSONUnmarshal(raw, &next) == nil {
+			t.Action = next
+		}
+	}
+}
+
+// AsServerStorageDevicesStorageDevice20 returns the union data inside the ServerStorageDevicesStorageDevice2 as a ServerStorageDevicesStorageDevice20
+func (t ServerStorageDevicesStorageDevice2) AsServerStorageDevicesStorageDevice20() (ServerStorageDevicesStorageDevice20, error) {
+	var body ServerStorageDevicesStorageDevice20
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromServerStorageDevicesStorageDevice20 overwrites any union data inside the ServerStorageDevicesStorageDevice2 as the provided ServerStorageDevicesStorageDevice20
+func (t *ServerStorageDevicesStorageDevice2) FromServerStorageDevicesStorageDevice20(v ServerStorageDevicesStorageDevice20) error {
+	b, err := runtime.JSONMarshal(v)
+	previous := t.union
+	t.union = b
+	if err == nil {
+		t.adoptUnion(previous, b)
+	}
+	return err
+}
+
+// MergeServerStorageDevicesStorageDevice20 performs a merge with any union data inside the ServerStorageDevicesStorageDevice2, using the provided ServerStorageDevicesStorageDevice20
+func (t *ServerStorageDevicesStorageDevice2) MergeServerStorageDevicesStorageDevice20(v ServerStorageDevicesStorageDevice20) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	previous := t.union
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	if err == nil {
+		t.adoptUnion(previous, b)
+	}
+	return err
+}
+
+// AsServerStorageDevicesStorageDevice21 returns the union data inside the ServerStorageDevicesStorageDevice2 as a ServerStorageDevicesStorageDevice21
+func (t ServerStorageDevicesStorageDevice2) AsServerStorageDevicesStorageDevice21() (ServerStorageDevicesStorageDevice21, error) {
+	var body ServerStorageDevicesStorageDevice21
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromServerStorageDevicesStorageDevice21 overwrites any union data inside the ServerStorageDevicesStorageDevice2 as the provided ServerStorageDevicesStorageDevice21
+func (t *ServerStorageDevicesStorageDevice2) FromServerStorageDevicesStorageDevice21(v ServerStorageDevicesStorageDevice21) error {
+	b, err := runtime.JSONMarshal(v)
+	previous := t.union
+	t.union = b
+	if err == nil {
+		t.adoptUnion(previous, b)
+	}
+	return err
+}
+
+// MergeServerStorageDevicesStorageDevice21 performs a merge with any union data inside the ServerStorageDevicesStorageDevice2, using the provided ServerStorageDevicesStorageDevice21
+func (t *ServerStorageDevicesStorageDevice2) MergeServerStorageDevicesStorageDevice21(v ServerStorageDevicesStorageDevice21) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	previous := t.union
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	if err == nil {
+		t.adoptUnion(previous, b)
+	}
+	return err
+}
+
+func (t ServerStorageDevicesStorageDevice2) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	object := make(map[string]json.RawMessage)
+	if t.union != nil {
+		err = runtime.JSONUnmarshal(b, &object)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	object["action"], err = runtime.JSONMarshal(t.Action)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'action': %w", err)
+	}
+
+	if t.Size != nil {
+		object["size"], err = runtime.JSONMarshal(t.Size)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'size': %w", err)
+		}
+	}
+
+	if t.Storage != nil {
+		object["storage"], err = runtime.JSONMarshal(t.Storage)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'storage': %w", err)
+		}
+	}
+	b, err = runtime.JSONMarshal(object)
+	return b, err
+}
+
+func (t *ServerStorageDevicesStorageDevice2) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	if err != nil {
+		return err
+	}
+	object := make(map[string]json.RawMessage)
+	err = runtime.JSONUnmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["action"]; found {
+		err = runtime.JSONUnmarshal(raw, &t.Action)
+		if err != nil {
+			return fmt.Errorf("error reading 'action': %w", err)
+		}
+	}
+
+	if raw, found := object["size"]; found {
+		err = runtime.JSONUnmarshal(raw, &t.Size)
+		if err != nil {
+			return fmt.Errorf("error reading 'size': %w", err)
+		}
+	}
+
+	if raw, found := object["storage"]; found {
+		err = runtime.JSONUnmarshal(raw, &t.Storage)
+		if err != nil {
+			return fmt.Errorf("error reading 'storage': %w", err)
+		}
+	}
+
+	return err
+}
+
+// AsServerStorageDevicesStorageDevice0 returns the union data inside the ServerStorageDevices_StorageDevice_Item as a ServerStorageDevicesStorageDevice0
+func (t ServerStorageDevices_StorageDevice_Item) AsServerStorageDevicesStorageDevice0() (ServerStorageDevicesStorageDevice0, error) {
+	var body ServerStorageDevicesStorageDevice0
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromServerStorageDevicesStorageDevice0 overwrites any union data inside the ServerStorageDevices_StorageDevice_Item as the provided ServerStorageDevicesStorageDevice0
+func (t *ServerStorageDevices_StorageDevice_Item) FromServerStorageDevicesStorageDevice0(v ServerStorageDevicesStorageDevice0) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeServerStorageDevicesStorageDevice0 performs a merge with any union data inside the ServerStorageDevices_StorageDevice_Item, using the provided ServerStorageDevicesStorageDevice0
+func (t *ServerStorageDevices_StorageDevice_Item) MergeServerStorageDevicesStorageDevice0(v ServerStorageDevicesStorageDevice0) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsServerStorageDevicesStorageDevice1 returns the union data inside the ServerStorageDevices_StorageDevice_Item as a ServerStorageDevicesStorageDevice1
+func (t ServerStorageDevices_StorageDevice_Item) AsServerStorageDevicesStorageDevice1() (ServerStorageDevicesStorageDevice1, error) {
+	var body ServerStorageDevicesStorageDevice1
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromServerStorageDevicesStorageDevice1 overwrites any union data inside the ServerStorageDevices_StorageDevice_Item as the provided ServerStorageDevicesStorageDevice1
+func (t *ServerStorageDevices_StorageDevice_Item) FromServerStorageDevicesStorageDevice1(v ServerStorageDevicesStorageDevice1) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeServerStorageDevicesStorageDevice1 performs a merge with any union data inside the ServerStorageDevices_StorageDevice_Item, using the provided ServerStorageDevicesStorageDevice1
+func (t *ServerStorageDevices_StorageDevice_Item) MergeServerStorageDevicesStorageDevice1(v ServerStorageDevicesStorageDevice1) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsServerStorageDevicesStorageDevice2 returns the union data inside the ServerStorageDevices_StorageDevice_Item as a ServerStorageDevicesStorageDevice2
+func (t ServerStorageDevices_StorageDevice_Item) AsServerStorageDevicesStorageDevice2() (ServerStorageDevicesStorageDevice2, error) {
+	var body ServerStorageDevicesStorageDevice2
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromServerStorageDevicesStorageDevice2 overwrites any union data inside the ServerStorageDevices_StorageDevice_Item as the provided ServerStorageDevicesStorageDevice2
+func (t *ServerStorageDevices_StorageDevice_Item) FromServerStorageDevicesStorageDevice2(v ServerStorageDevicesStorageDevice2) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeServerStorageDevicesStorageDevice2 performs a merge with any union data inside the ServerStorageDevices_StorageDevice_Item, using the provided ServerStorageDevicesStorageDevice2
+func (t *ServerStorageDevices_StorageDevice_Item) MergeServerStorageDevicesStorageDevice2(v ServerStorageDevicesStorageDevice2) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ServerStorageDevices_StorageDevice_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	object := make(map[string]json.RawMessage)
+	if t.union != nil {
+		err = runtime.JSONUnmarshal(b, &object)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	if t.Address != nil {
+		object["address"], err = runtime.JSONMarshal(t.Address)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'address': %w", err)
+		}
+	}
+
+	if t.BackupRule != nil {
+		object["backup_rule"], err = runtime.JSONMarshal(t.BackupRule)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'backup_rule': %w", err)
+		}
+	}
+
+	if t.Encrypted != nil {
+		object["encrypted"], err = runtime.JSONMarshal(t.Encrypted)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'encrypted': %w", err)
+		}
+	}
+
+	if t.Labels != nil {
+		object["labels"], err = runtime.JSONMarshal(t.Labels)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'labels': %w", err)
+		}
+	}
+
+	if t.Tier != nil {
+		object["tier"], err = runtime.JSONMarshal(t.Tier)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'tier': %w", err)
+		}
+	}
+
+	if t.Title != nil {
+		object["title"], err = runtime.JSONMarshal(t.Title)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'title': %w", err)
+		}
+	}
+
+	if t.Type != nil {
+		object["type"], err = runtime.JSONMarshal(t.Type)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'type': %w", err)
+		}
+	}
+	b, err = runtime.JSONMarshal(object)
+	return b, err
+}
+
+func (t *ServerStorageDevices_StorageDevice_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	if err != nil {
+		return err
+	}
+	object := make(map[string]json.RawMessage)
+	err = runtime.JSONUnmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["address"]; found {
+		err = runtime.JSONUnmarshal(raw, &t.Address)
+		if err != nil {
+			return fmt.Errorf("error reading 'address': %w", err)
+		}
+	}
+
+	if raw, found := object["backup_rule"]; found {
+		err = runtime.JSONUnmarshal(raw, &t.BackupRule)
+		if err != nil {
+			return fmt.Errorf("error reading 'backup_rule': %w", err)
+		}
+	}
+
+	if raw, found := object["encrypted"]; found {
+		err = runtime.JSONUnmarshal(raw, &t.Encrypted)
+		if err != nil {
+			return fmt.Errorf("error reading 'encrypted': %w", err)
+		}
+	}
+
+	if raw, found := object["labels"]; found {
+		err = runtime.JSONUnmarshal(raw, &t.Labels)
+		if err != nil {
+			return fmt.Errorf("error reading 'labels': %w", err)
+		}
+	}
+
+	if raw, found := object["tier"]; found {
+		err = runtime.JSONUnmarshal(raw, &t.Tier)
+		if err != nil {
+			return fmt.Errorf("error reading 'tier': %w", err)
+		}
+	}
+
+	if raw, found := object["title"]; found {
+		err = runtime.JSONUnmarshal(raw, &t.Title)
+		if err != nil {
+			return fmt.Errorf("error reading 'title': %w", err)
+		}
+	}
+
+	if raw, found := object["type"]; found {
+		err = runtime.JSONUnmarshal(raw, &t.Type)
+		if err != nil {
+			return fmt.Errorf("error reading 'type': %w", err)
+		}
+	}
+
 	return err
 }
 

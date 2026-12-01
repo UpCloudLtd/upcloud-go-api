@@ -21,7 +21,7 @@ type AuditLogsClientInterface interface {
 	// Returns a list of audit log rows according to the query parameters. Note that this endpoint is paginated by default and the list is limited in results.
 	//
 	// Pagination
-	// Upcloud-Total-Count header is included in the response to indicate the total number of audit logs available with the current query parameters (excluding limit and offset). The total count can be used for a number of pagination strategies. limit and offset query parameters can be used to finally paginate the results.
+	// `Upcloud-Total-Count` header is included in the response to indicate the total number of audit logs available with the current query parameters (excluding limit and offset). The total count can be used for a number of pagination strategies. limit and offset query parameters can be used to finally paginate the results.
 	//
 	// Corresponds with GET /1.3/audit-logs (the `ListAuditLogs` operationId).
 	ListAuditLogs(ctx context.Context, params *ListAuditLogsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -53,7 +53,7 @@ type AuditLogsClientInterface interface {
 // Returns a list of audit log rows according to the query parameters. Note that this endpoint is paginated by default and the list is limited in results.
 //
 // Pagination
-// Upcloud-Total-Count header is included in the response to indicate the total number of audit logs available with the current query parameters (excluding limit and offset). The total count can be used for a number of pagination strategies. limit and offset query parameters can be used to finally paginate the results.
+// `Upcloud-Total-Count` header is included in the response to indicate the total number of audit logs available with the current query parameters (excluding limit and offset). The total count can be used for a number of pagination strategies. limit and offset query parameters can be used to finally paginate the results.
 //
 // Corresponds with GET /1.3/audit-logs (the `ListAuditLogs` operationId).
 func (c *Client) ListAuditLogs(ctx context.Context, params *ListAuditLogsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -380,7 +380,7 @@ type AuditLogsClientWithResponsesInterface interface {
 	// Returns a list of audit log rows according to the query parameters. Note that this endpoint is paginated by default and the list is limited in results.
 	//
 	// Pagination
-	// Upcloud-Total-Count header is included in the response to indicate the total number of audit logs available with the current query parameters (excluding limit and offset). The total count can be used for a number of pagination strategies. limit and offset query parameters can be used to finally paginate the results.
+	// `Upcloud-Total-Count` header is included in the response to indicate the total number of audit logs available with the current query parameters (excluding limit and offset). The total count can be used for a number of pagination strategies. limit and offset query parameters can be used to finally paginate the results.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -619,7 +619,7 @@ func (r GetAuditLogResp) ContentType() string {
 // Returns a list of audit log rows according to the query parameters. Note that this endpoint is paginated by default and the list is limited in results.
 //
 // Pagination
-// Upcloud-Total-Count header is included in the response to indicate the total number of audit logs available with the current query parameters (excluding limit and offset). The total count can be used for a number of pagination strategies. limit and offset query parameters can be used to finally paginate the results.
+// `Upcloud-Total-Count` header is included in the response to indicate the total number of audit logs available with the current query parameters (excluding limit and offset). The total count can be used for a number of pagination strategies. limit and offset query parameters can be used to finally paginate the results.
 //
 // Returns a wrapper object for the known response body format(s).
 //

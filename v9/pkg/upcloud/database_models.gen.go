@@ -358,21 +358,21 @@ func (e DatabaseServiceCloneMysqlPlanBackups) Valid() bool {
 	}
 }
 
-// Defines values for DatabaseServiceCloneOpenAPIPlanBackups.
+// Defines values for DatabaseServiceCloneOpenapiPlanBackups.
 const (
-	DatabaseServiceCloneOpenAPIPlanBackupsExtended DatabaseServiceCloneOpenAPIPlanBackups = "extended"
-	DatabaseServiceCloneOpenAPIPlanBackupsMini     DatabaseServiceCloneOpenAPIPlanBackups = "mini"
-	DatabaseServiceCloneOpenAPIPlanBackupsRegular  DatabaseServiceCloneOpenAPIPlanBackups = "regular"
+	DatabaseServiceCloneOpenapiPlanBackupsExtended DatabaseServiceCloneOpenapiPlanBackups = "extended"
+	DatabaseServiceCloneOpenapiPlanBackupsMini     DatabaseServiceCloneOpenapiPlanBackups = "mini"
+	DatabaseServiceCloneOpenapiPlanBackupsRegular  DatabaseServiceCloneOpenapiPlanBackups = "regular"
 )
 
-// Valid indicates whether the value is a known member of the DatabaseServiceCloneOpenAPIPlanBackups enum.
-func (e DatabaseServiceCloneOpenAPIPlanBackups) Valid() bool {
+// Valid indicates whether the value is a known member of the DatabaseServiceCloneOpenapiPlanBackups enum.
+func (e DatabaseServiceCloneOpenapiPlanBackups) Valid() bool {
 	switch e {
-	case DatabaseServiceCloneOpenAPIPlanBackupsExtended:
+	case DatabaseServiceCloneOpenapiPlanBackupsExtended:
 		return true
-	case DatabaseServiceCloneOpenAPIPlanBackupsMini:
+	case DatabaseServiceCloneOpenapiPlanBackupsMini:
 		return true
-	case DatabaseServiceCloneOpenAPIPlanBackupsRegular:
+	case DatabaseServiceCloneOpenapiPlanBackupsRegular:
 		return true
 	default:
 		return false
@@ -463,21 +463,21 @@ func (e DatabaseServiceCloneValkeyPlanBackups) Valid() bool {
 	}
 }
 
-// Defines values for DatabaseServiceCreateOpenAPIPlanBackups.
+// Defines values for DatabaseServiceCreateOpenapiPlanBackups.
 const (
-	DatabaseServiceCreateOpenAPIPlanBackupsExtended DatabaseServiceCreateOpenAPIPlanBackups = "extended"
-	DatabaseServiceCreateOpenAPIPlanBackupsMini     DatabaseServiceCreateOpenAPIPlanBackups = "mini"
-	DatabaseServiceCreateOpenAPIPlanBackupsRegular  DatabaseServiceCreateOpenAPIPlanBackups = "regular"
+	DatabaseServiceCreateOpenapiPlanBackupsExtended DatabaseServiceCreateOpenapiPlanBackups = "extended"
+	DatabaseServiceCreateOpenapiPlanBackupsMini     DatabaseServiceCreateOpenapiPlanBackups = "mini"
+	DatabaseServiceCreateOpenapiPlanBackupsRegular  DatabaseServiceCreateOpenapiPlanBackups = "regular"
 )
 
-// Valid indicates whether the value is a known member of the DatabaseServiceCreateOpenAPIPlanBackups enum.
-func (e DatabaseServiceCreateOpenAPIPlanBackups) Valid() bool {
+// Valid indicates whether the value is a known member of the DatabaseServiceCreateOpenapiPlanBackups enum.
+func (e DatabaseServiceCreateOpenapiPlanBackups) Valid() bool {
 	switch e {
-	case DatabaseServiceCreateOpenAPIPlanBackupsExtended:
+	case DatabaseServiceCreateOpenapiPlanBackupsExtended:
 		return true
-	case DatabaseServiceCreateOpenAPIPlanBackupsMini:
+	case DatabaseServiceCreateOpenapiPlanBackupsMini:
 		return true
-	case DatabaseServiceCreateOpenAPIPlanBackupsRegular:
+	case DatabaseServiceCreateOpenapiPlanBackupsRegular:
 		return true
 	default:
 		return false
@@ -505,21 +505,318 @@ func (e DatabaseServiceIntegration) Valid() bool {
 	}
 }
 
-// Defines values for DatabaseServiceModifyOpenAPIPlanBackups.
+// Defines values for DatabaseServiceModifyOpenapiPlanBackups.
 const (
-	DatabaseServiceModifyOpenAPIPlanBackupsExtended DatabaseServiceModifyOpenAPIPlanBackups = "extended"
-	DatabaseServiceModifyOpenAPIPlanBackupsMini     DatabaseServiceModifyOpenAPIPlanBackups = "mini"
-	DatabaseServiceModifyOpenAPIPlanBackupsRegular  DatabaseServiceModifyOpenAPIPlanBackups = "regular"
+	DatabaseServiceModifyOpenapiPlanBackupsExtended DatabaseServiceModifyOpenapiPlanBackups = "extended"
+	DatabaseServiceModifyOpenapiPlanBackupsMini     DatabaseServiceModifyOpenapiPlanBackups = "mini"
+	DatabaseServiceModifyOpenapiPlanBackupsRegular  DatabaseServiceModifyOpenapiPlanBackups = "regular"
 )
 
-// Valid indicates whether the value is a known member of the DatabaseServiceModifyOpenAPIPlanBackups enum.
-func (e DatabaseServiceModifyOpenAPIPlanBackups) Valid() bool {
+// Valid indicates whether the value is a known member of the DatabaseServiceModifyOpenapiPlanBackups enum.
+func (e DatabaseServiceModifyOpenapiPlanBackups) Valid() bool {
 	switch e {
-	case DatabaseServiceModifyOpenAPIPlanBackupsExtended:
+	case DatabaseServiceModifyOpenapiPlanBackupsExtended:
 		return true
-	case DatabaseServiceModifyOpenAPIPlanBackupsMini:
+	case DatabaseServiceModifyOpenapiPlanBackupsMini:
 		return true
-	case DatabaseServiceModifyOpenAPIPlanBackupsRegular:
+	case DatabaseServiceModifyOpenapiPlanBackupsRegular:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DatabaseServicePropertiesMysqlCollationServer.
+const (
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb40900AiCi       DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_0900_ai_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb40900AsCi       DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_0900_as_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb40900AsCs       DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_0900_as_cs"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb40900Bin        DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_0900_bin"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Bg0900AiCi     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_bg_0900_ai_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Bg0900AsCs     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_bg_0900_as_cs"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Bin            DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_bin"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Bs0900AiCi     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_bs_0900_ai_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Bs0900AsCs     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_bs_0900_as_cs"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4CroatianCi     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_croatian_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Cs0900AiCi     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_cs_0900_ai_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Cs0900AsCs     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_cs_0900_as_cs"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4CzechCi        DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_czech_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Da0900AiCi     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_da_0900_ai_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Da0900AsCs     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_da_0900_as_cs"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4DanishCi       DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_danish_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4DePb0900AiCi   DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_de_pb_0900_ai_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4DePb0900AsCs   DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_de_pb_0900_as_cs"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Eo0900AiCi     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_eo_0900_ai_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Eo0900AsCs     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_eo_0900_as_cs"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Es0900AiCi     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_es_0900_ai_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Es0900AsCs     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_es_0900_as_cs"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4EsTrad0900AiCi DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_es_trad_0900_ai_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4EsTrad0900AsCs DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_es_trad_0900_as_cs"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4EsperantoCi    DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_esperanto_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4EstonianCi     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_estonian_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Et0900AiCi     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_et_0900_ai_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Et0900AsCs     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_et_0900_as_cs"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4GeneralCi      DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_general_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4German2Ci      DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_german2_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Gl0900AiCi     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_gl_0900_ai_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Gl0900AsCs     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_gl_0900_as_cs"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Hr0900AiCi     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_hr_0900_ai_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Hr0900AsCs     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_hr_0900_as_cs"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Hu0900AiCi     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_hu_0900_ai_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Hu0900AsCs     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_hu_0900_as_cs"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4HungarianCi    DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_hungarian_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4IcelandicCi    DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_icelandic_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Is0900AiCi     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_is_0900_ai_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Is0900AsCs     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_is_0900_as_cs"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Ja0900AsCs     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_ja_0900_as_cs"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Ja0900AsCsKs   DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_ja_0900_as_cs_ks"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4La0900AiCi     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_la_0900_ai_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4La0900AsCs     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_la_0900_as_cs"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4LatvianCi      DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_latvian_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4LithuanianCi   DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_lithuanian_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Lt0900AiCi     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_lt_0900_ai_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Lt0900AsCs     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_lt_0900_as_cs"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Lv0900AiCi     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_lv_0900_ai_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Lv0900AsCs     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_lv_0900_as_cs"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4MnCyrl0900AiCi DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_mn_cyrl_0900_ai_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4MnCyrl0900AsCs DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_mn_cyrl_0900_as_cs"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Nb0900AiCi     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_nb_0900_ai_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Nb0900AsCs     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_nb_0900_as_cs"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Nn0900AiCi     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_nn_0900_ai_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Nn0900AsCs     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_nn_0900_as_cs"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4PersianCi      DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_persian_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Pl0900AiCi     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_pl_0900_ai_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Pl0900AsCs     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_pl_0900_as_cs"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4PolishCi       DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_polish_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Ro0900AiCi     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_ro_0900_ai_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Ro0900AsCs     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_ro_0900_as_cs"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4RomanCi        DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_roman_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4RomanianCi     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_romanian_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Ru0900AiCi     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_ru_0900_ai_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Ru0900AsCs     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_ru_0900_as_cs"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4SinhalaCi      DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_sinhala_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Sk0900AiCi     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_sk_0900_ai_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Sk0900AsCs     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_sk_0900_as_cs"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Sl0900AiCi     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_sl_0900_ai_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Sl0900AsCs     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_sl_0900_as_cs"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4SlovakCi       DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_slovak_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4SlovenianCi    DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_slovenian_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Spanish2Ci     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_spanish2_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4SpanishCi      DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_spanish_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4SrLatn0900AiCi DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_sr_latn_0900_ai_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4SrLatn0900AsCs DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_sr_latn_0900_as_cs"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Sv0900AiCi     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_sv_0900_ai_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Sv0900AsCs     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_sv_0900_as_cs"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4SwedishCi      DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_swedish_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Tr0900AiCi     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_tr_0900_ai_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Tr0900AsCs     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_tr_0900_as_cs"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4TurkishCi      DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_turkish_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Unicode520Ci   DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_unicode_520_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4UnicodeCi      DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_unicode_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Vi0900AiCi     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_vi_0900_ai_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Vi0900AsCs     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_vi_0900_as_cs"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4VietnameseCi   DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_vietnamese_ci"
+	DatabaseServicePropertiesMysqlCollationServerUtf8mb4Zh0900AsCs     DatabaseServicePropertiesMysqlCollationServer = "utf8mb4_zh_0900_as_cs"
+)
+
+// Valid indicates whether the value is a known member of the DatabaseServicePropertiesMysqlCollationServer enum.
+func (e DatabaseServicePropertiesMysqlCollationServer) Valid() bool {
+	switch e {
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb40900AiCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb40900AsCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb40900AsCs:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb40900Bin:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Bg0900AiCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Bg0900AsCs:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Bin:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Bs0900AiCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Bs0900AsCs:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4CroatianCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Cs0900AiCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Cs0900AsCs:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4CzechCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Da0900AiCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Da0900AsCs:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4DanishCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4DePb0900AiCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4DePb0900AsCs:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Eo0900AiCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Eo0900AsCs:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Es0900AiCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Es0900AsCs:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4EsTrad0900AiCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4EsTrad0900AsCs:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4EsperantoCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4EstonianCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Et0900AiCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Et0900AsCs:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4GeneralCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4German2Ci:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Gl0900AiCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Gl0900AsCs:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Hr0900AiCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Hr0900AsCs:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Hu0900AiCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Hu0900AsCs:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4HungarianCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4IcelandicCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Is0900AiCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Is0900AsCs:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Ja0900AsCs:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Ja0900AsCsKs:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4La0900AiCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4La0900AsCs:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4LatvianCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4LithuanianCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Lt0900AiCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Lt0900AsCs:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Lv0900AiCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Lv0900AsCs:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4MnCyrl0900AiCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4MnCyrl0900AsCs:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Nb0900AiCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Nb0900AsCs:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Nn0900AiCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Nn0900AsCs:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4PersianCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Pl0900AiCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Pl0900AsCs:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4PolishCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Ro0900AiCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Ro0900AsCs:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4RomanCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4RomanianCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Ru0900AiCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Ru0900AsCs:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4SinhalaCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Sk0900AiCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Sk0900AsCs:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Sl0900AiCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Sl0900AsCs:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4SlovakCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4SlovenianCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Spanish2Ci:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4SpanishCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4SrLatn0900AiCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4SrLatn0900AsCs:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Sv0900AiCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Sv0900AsCs:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4SwedishCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Tr0900AiCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Tr0900AsCs:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4TurkishCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Unicode520Ci:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4UnicodeCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Vi0900AiCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Vi0900AsCs:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4VietnameseCi:
+		return true
+	case DatabaseServicePropertiesMysqlCollationServerUtf8mb4Zh0900AsCs:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DatabaseServicePropertiesMysqlEventScheduler.
+const (
+	DatabaseServicePropertiesMysqlEventSchedulerOFF DatabaseServicePropertiesMysqlEventScheduler = "OFF"
+	DatabaseServicePropertiesMysqlEventSchedulerON  DatabaseServicePropertiesMysqlEventScheduler = "ON"
+)
+
+// Valid indicates whether the value is a known member of the DatabaseServicePropertiesMysqlEventScheduler enum.
+func (e DatabaseServicePropertiesMysqlEventScheduler) Valid() bool {
+	switch e {
+	case DatabaseServicePropertiesMysqlEventSchedulerOFF:
+		return true
+	case DatabaseServicePropertiesMysqlEventSchedulerON:
 		return true
 	default:
 		return false
@@ -743,6 +1040,7 @@ const (
 	DatabaseServicePropertiesOpensearchElasticsearchVersionN219 DatabaseServicePropertiesOpensearchElasticsearchVersion = "2.19"
 	DatabaseServicePropertiesOpensearchElasticsearchVersionN33  DatabaseServicePropertiesOpensearchElasticsearchVersion = "3.3"
 	DatabaseServicePropertiesOpensearchElasticsearchVersionN36  DatabaseServicePropertiesOpensearchElasticsearchVersion = "3.6"
+	DatabaseServicePropertiesOpensearchElasticsearchVersionN38  DatabaseServicePropertiesOpensearchElasticsearchVersion = "3.8"
 )
 
 // Valid indicates whether the value is a known member of the DatabaseServicePropertiesOpensearchElasticsearchVersion enum.
@@ -757,6 +1055,8 @@ func (e DatabaseServicePropertiesOpensearchElasticsearchVersion) Valid() bool {
 	case DatabaseServicePropertiesOpensearchElasticsearchVersionN33:
 		return true
 	case DatabaseServicePropertiesOpensearchElasticsearchVersionN36:
+		return true
+	case DatabaseServicePropertiesOpensearchElasticsearchVersionN38:
 		return true
 	default:
 		return false
@@ -807,6 +1107,7 @@ const (
 	DatabaseServicePropertiesOpensearchVersionN219 DatabaseServicePropertiesOpensearchVersion = "2.19"
 	DatabaseServicePropertiesOpensearchVersionN33  DatabaseServicePropertiesOpensearchVersion = "3.3"
 	DatabaseServicePropertiesOpensearchVersionN36  DatabaseServicePropertiesOpensearchVersion = "3.6"
+	DatabaseServicePropertiesOpensearchVersionN38  DatabaseServicePropertiesOpensearchVersion = "3.8"
 )
 
 // Valid indicates whether the value is a known member of the DatabaseServicePropertiesOpensearchVersion enum.
@@ -817,6 +1118,8 @@ func (e DatabaseServicePropertiesOpensearchVersion) Valid() bool {
 	case DatabaseServicePropertiesOpensearchVersionN33:
 		return true
 	case DatabaseServicePropertiesOpensearchVersionN36:
+		return true
+	case DatabaseServicePropertiesOpensearchVersionN38:
 		return true
 	default:
 		return false
@@ -1234,6 +1537,7 @@ func (e DatabaseServicePropertiesPgTrackIoTiming) Valid() bool {
 // Defines values for DatabaseServicePropertiesPgVariant.
 const (
 	DatabaseServicePropertiesPgVariantAiven     DatabaseServicePropertiesPgVariant = "aiven"
+	DatabaseServicePropertiesPgVariantPgLake    DatabaseServicePropertiesPgVariant = "pg_lake"
 	DatabaseServicePropertiesPgVariantTimescale DatabaseServicePropertiesPgVariant = "timescale"
 )
 
@@ -1241,6 +1545,8 @@ const (
 func (e DatabaseServicePropertiesPgVariant) Valid() bool {
 	switch e {
 	case DatabaseServicePropertiesPgVariantAiven:
+		return true
+	case DatabaseServicePropertiesPgVariantPgLake:
 		return true
 	case DatabaseServicePropertiesPgVariantTimescale:
 		return true
@@ -1551,51 +1857,6 @@ func (e DatabaseVersionsResponseState) Valid() bool {
 		return false
 	}
 }
-
-// LogicalDatabaseCreate Schema for creating a logical database.
-//
-// Examples: {"lc_collate":"en_US.UTF-8","lc_ctype":"en_US.UTF-8","name":"my_database"}
-type LogicalDatabaseCreate struct {
-	// LcCollate Collation order
-	//
-	// Examples: en_US.UTF-8
-	LcCollate *string `json:"lc_collate,omitempty"`
-
-	// LcCtype Category of a locale definition source file
-	//
-	// Examples: en_US.UTF-8
-	LcCtype *string `json:"lc_ctype,omitempty"`
-
-	// Name logical database name
-	//
-	// Examples: my_database
-	Name string `json:"name"`
-}
-
-// LogicalDatabaseResponse Schema for a logical database response.
-//
-// Examples: {"lc_collate":"en_US.UTF-8","lc_ctype":"en_US.UTF-8","name":"postgres"}
-type LogicalDatabaseResponse struct {
-	// LcCollate The LC_COLLATE setting of the logical database.
-	//
-	// Example: en_US.UTF-8
-	LcCollate *string `json:"lc_collate,omitempty"`
-
-	// LcCtype The LC_CTYPE setting of the logical database.
-	//
-	// Example: en_US.UTF-8
-	LcCtype *string `json:"lc_ctype,omitempty"`
-
-	// Name The name of the logical database.
-	//
-	// Example: postgres
-	Name *string `json:"name,omitempty"`
-}
-
-// LogicalDatabasesResponse A list of logical databases.
-//
-// Examples: [{"lc_collate":"en_US.UTF-8","lc_ctype":"en_US.UTF-8","name":"postgres"}], [{"lc_collate":"en_US.UTF-8","lc_ctype":"en_US.UTF-8","name":"mydb"},{"lc_collate":"en_US.UTF-8","lc_ctype":"en_US.UTF-8","name":"testdb"}]
-type LogicalDatabasesResponse = []LogicalDatabaseResponse
 
 // DatabaseAccessControlSettingsResponse Response schema for access control settings of a cluster.
 //
@@ -2036,10 +2297,10 @@ type DatabaseIntegrationNodeStateResponse struct {
 	Status *string `json:"status,omitempty"`
 }
 
-// DatabaseIntegrationUUID The unique identifier for the service.
+// DatabaseIntegrationUuid The unique identifier for the service.
 //
 // Examples: 01234567-89ab-cdef-0123-456789abcdef, fedcba98-7654-3210-fedc-ba9876543210
-type DatabaseIntegrationUUID = openapi_types.UUID
+type DatabaseIntegrationUuid = openapi_types.UUID
 
 // DatabaseLabelCreate Schema for creating a label with a key and value.
 //
@@ -2170,25 +2431,25 @@ type DatabaseMaintenanceDow string
 //
 // Examples: {"deadline":"2022-01-21T12:21:00Z","description":"description related to the update","start_after":"2022-01-21T12:21:00Z","start_at":"2022-10-21T12:21:00Z"}
 type DatabaseMaintenancePendingUpdatesResponse struct {
-	// Deadline The deadline by which the update must be applied
+	// Deadline The deadline by which the update must be applied as an RFC 3339 timestamp. Empty when no deadline is set.
 	//
 	// Example: 2022-01-21T12:21:00Z
-	Deadline *time.Time `json:"deadline,omitempty"`
+	Deadline *string `json:"deadline,omitempty"`
 
 	// Description A description of the pending update
 	//
 	// Example: description related to the update
 	Description *string `json:"description,omitempty"`
 
-	// StartAfter The earliest time after which the update can start
+	// StartAfter The earliest time after which the update can start as an RFC 3339 timestamp. Empty when no lower bound is set.
 	//
 	// Example: 2022-01-21T12:21:00Z
-	StartAfter *time.Time `json:"start_after,omitempty"`
+	StartAfter *string `json:"start_after,omitempty"`
 
-	// StartAt The exact scheduled start time for the update
+	// StartAt The exact scheduled start time for the update as an RFC 3339 timestamp. Empty when the update has not been scheduled.
 	//
 	// Example: 2022-10-21T12:21:00Z
-	StartAt *time.Time `json:"start_at,omitempty"`
+	StartAt *string `json:"start_at,omitempty"`
 }
 
 // DatabaseMaintenanceTime Time of day for maintenance window in HH:MM:SS format
@@ -2527,34 +2788,6 @@ type DatabaseOpenSearchSecurityPluginStatusResponse struct {
 	SecurityPluginEnabled *bool `json:"security_plugin_enabled,omitempty"`
 }
 
-// DatabasePGAvailableExtensionsResponse Response schema for listing available PostgreSQL extensions grouped by version
-//
-// Examples: [{"extensions":[{"default_version":"1.12","name":"pg_stat_statements","versions":["1.10","1.11","1.12"]},{"default_version":"3.4.0","name":"postgis","versions":["3.3.0","3.4.0"]}],"version":"16"},{"extensions":[{"default_version":"1.10","name":"pg_stat_statements","versions":["1.9","1.10"]},{"default_version":"3.3.0","name":"postgis","versions":["3.2.0","3.3.0"]}],"version":"15"}]
-type DatabasePGAvailableExtensionsResponse = []struct {
-	// Extensions List of available extensions for this PostgreSQL version
-	Extensions []struct {
-		// DefaultVersion The default version of the extension
-		//
-		// Example: 1.12
-		DefaultVersion string `json:"default_version"`
-
-		// Name The name of the PostgreSQL extension
-		//
-		// Example: pg_stat_statements
-		Name string `json:"name"`
-
-		// Versions List of available versions for this extension
-		//
-		// Example: ["1.10","1.11","1.12"]
-		Versions []string `json:"versions"`
-	} `json:"extensions"`
-
-	// Version The PostgreSQL major version
-	//
-	// Example: 16
-	Version string `json:"version"`
-}
-
 // DatabasePeeringStatusResponse Schema for peering status response.
 //
 // Examples: {"create_time":"2023-10-05T14:48:00.000Z","network_peer":"03196597-b972-4815-ba3a-85bb18365ced","state":"active","state_info":"The peering is in active state.","update_time":"2023-10-05T14:48:00.000Z"}
@@ -2593,6 +2826,34 @@ type DatabasePgAccessControlResponse struct {
 	//
 	// Example: false
 	AllowReplication *bool `json:"allow_replication,omitempty"`
+}
+
+// DatabasePgAvailableExtensionsResponse Response schema for listing available PostgreSQL extensions grouped by version
+//
+// Examples: [{"extensions":[{"default_version":"1.12","name":"pg_stat_statements","versions":["1.10","1.11","1.12"]},{"default_version":"3.4.0","name":"postgis","versions":["3.3.0","3.4.0"]}],"version":"16"},{"extensions":[{"default_version":"1.10","name":"pg_stat_statements","versions":["1.9","1.10"]},{"default_version":"3.3.0","name":"postgis","versions":["3.2.0","3.3.0"]}],"version":"15"}]
+type DatabasePgAvailableExtensionsResponse = []struct {
+	// Extensions List of available extensions for this PostgreSQL version
+	Extensions []struct {
+		// DefaultVersion The default version of the extension
+		//
+		// Example: 1.12
+		DefaultVersion string `json:"default_version"`
+
+		// Name The name of the PostgreSQL extension
+		//
+		// Example: pg_stat_statements
+		Name string `json:"name"`
+
+		// Versions List of available versions for this extension
+		//
+		// Example: ["1.10","1.11","1.12"]
+		Versions []string `json:"versions"`
+	} `json:"extensions"`
+
+	// Version The PostgreSQL major version
+	//
+	// Example: 16
+	Version string `json:"version"`
 }
 
 // DatabasePgCurrentSessionResponse Schema for PostgreSQL current session response.
@@ -3632,10 +3893,10 @@ type DatabaseServiceCloneMysql struct {
 // Examples: regular
 type DatabaseServiceCloneMysqlPlanBackups string
 
-// DatabaseServiceCloneOpenAPI Schema for cloning a service — OpenAPI version.
+// DatabaseServiceCloneOpenapi Schema for cloning a service — OpenAPI version.
 //
 // Examples: {"clone_time":"2022-01-21T12:21:00Z","hostname_prefix":"new-hostname-prefix","maintenance":{"dow":"sunday","time":"12:00:00"},"plan":"1x1xCPU-2GB-25GB","properties":{"automatic_utility_network_ip_filter":false,"ip_filter":["0.0.0.0/0"],"public_access":true,"version":"13"},"title":"new-title","zone":"fi-hel1"}
-type DatabaseServiceCloneOpenAPI struct {
+type DatabaseServiceCloneOpenapi struct {
 	// AdditionalDiskSpaceGib Additional disk space in GiB. Legacy plans only: componentised (rdb.*) plans set storage as a total via plan_storage_gib or the plan name.
 	//
 	// Examples: 10
@@ -3651,7 +3912,7 @@ type DatabaseServiceCloneOpenAPI struct {
 	// PlanBackups Plan selection: backup tier. PostgreSQL and MySQL tiered plans only.
 	//
 	// Examples: regular
-	PlanBackups *DatabaseServiceCloneOpenAPIPlanBackups `json:"plan_backups,omitempty"`
+	PlanBackups *DatabaseServiceCloneOpenapiPlanBackups `json:"plan_backups,omitempty"`
 
 	// PlanCompute Plan selection: compute shape combining family, CPU and memory as one token, as listed in the plan catalog components. PostgreSQL and MySQL only.
 	//
@@ -3670,10 +3931,10 @@ type DatabaseServiceCloneOpenAPI struct {
 	union          json.RawMessage
 }
 
-// DatabaseServiceCloneOpenAPIPlanBackups Plan selection: backup tier. PostgreSQL and MySQL tiered plans only.
+// DatabaseServiceCloneOpenapiPlanBackups Plan selection: backup tier. PostgreSQL and MySQL tiered plans only.
 //
 // Examples: regular
-type DatabaseServiceCloneOpenAPIPlanBackups string
+type DatabaseServiceCloneOpenapiPlanBackups string
 
 // DatabaseServiceCloneOpensearch Schema for cloning an OpenSearch service
 type DatabaseServiceCloneOpensearch struct {
@@ -3866,6 +4127,8 @@ type DatabaseServiceClonePg struct {
 type DatabaseServiceClonePgPlanBackups string
 
 // DatabaseServiceCloneRedis Schema for cloning a Redis service.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type DatabaseServiceCloneRedis struct {
 	// BackupName Backup name
 	//
@@ -3953,7 +4216,7 @@ type DatabaseServiceCloneRedis struct {
 // Examples: regular
 type DatabaseServiceCloneRedisPlanBackups string
 
-// DatabaseServiceCloneValkey Schema for cloning a service with valkey.
+// DatabaseServiceCloneValkey Schema for cloning a Valkey service.
 type DatabaseServiceCloneValkey struct {
 	// BackupName Backup name
 	//
@@ -4076,10 +4339,10 @@ type DatabaseServiceComponentResponse struct {
 	Usage *string `json:"usage,omitempty"`
 }
 
-// DatabaseServiceCreateOpenAPI Schema for creating a service — OpenAPI version.
+// DatabaseServiceCreateOpenapi Schema for creating a service — OpenAPI version.
 //
 // Examples: {"additional_disk_space_gib":10,"hostname_prefix":"doc-api-unique-prefix","labels":[{"key":"env","value":"staging"},{"key":"foo","value":"bar"}],"maintenance":{"dow":"sunday","time":"05:00:00"},"networks":[{"family":"IPv4","name":"example-network-1","type":"private","uuid":"03631160-d57a-4926-ad48-a2f828229dcb"},{"family":"IPv4","name":"example-network-2","type":"private","uuid":"03631160-d57a-4926-ad48-a2f828229dcb"}],"plan":"1x1xCPU-2GB-25GB","properties":{"automatic_utility_network_ip_filter":true,"ip_filter":[],"version":"8"},"termination_protection":false,"title":"my-managed-database","type":"mysql","zone":"de-fra1"}
-type DatabaseServiceCreateOpenAPI struct {
+type DatabaseServiceCreateOpenapi struct {
 	// AdditionalDiskSpaceGib Additional disk space in GiB. Legacy plans only: componentised (rdb.*) plans set storage as a total via plan_storage_gib or the plan name.
 	//
 	// Examples: 10
@@ -4121,7 +4384,7 @@ type DatabaseServiceCreateOpenAPI struct {
 	// PlanBackups Plan selection: backup tier. PostgreSQL and MySQL tiered plans only.
 	//
 	// Examples: regular
-	PlanBackups *DatabaseServiceCreateOpenAPIPlanBackups `json:"plan_backups,omitempty"`
+	PlanBackups *DatabaseServiceCreateOpenapiPlanBackups `json:"plan_backups,omitempty"`
 
 	// PlanCompute Plan selection: compute shape combining family, CPU and memory as one token, as listed in the plan catalog components. PostgreSQL and MySQL only.
 	//
@@ -4139,7 +4402,7 @@ type DatabaseServiceCreateOpenAPI struct {
 	PlanStorageGib *int `json:"plan_storage_gib,omitempty"`
 
 	// Properties Engine-specific configuration properties. The allowed keys depend on the selected service type; provide the property set matching the chosen type.
-	Properties *DatabaseServiceCreateOpenAPI_Properties `json:"properties,omitempty"`
+	Properties *DatabaseServiceCreateOpenapi_Properties `json:"properties,omitempty"`
 
 	// ServiceIntegrations Service integrations to configure on creation.
 	ServiceIntegrations nullable.Nullable[[]DatabaseServiceIntegrationCreate] `json:"service_integrations,omitempty"`
@@ -4170,13 +4433,13 @@ type DatabaseServiceCreateOpenAPI struct {
 	Zone string `json:"zone"`
 }
 
-// DatabaseServiceCreateOpenAPIPlanBackups Plan selection: backup tier. PostgreSQL and MySQL tiered plans only.
+// DatabaseServiceCreateOpenapiPlanBackups Plan selection: backup tier. PostgreSQL and MySQL tiered plans only.
 //
 // Examples: regular
-type DatabaseServiceCreateOpenAPIPlanBackups string
+type DatabaseServiceCreateOpenapiPlanBackups string
 
-// DatabaseServiceCreateOpenAPI_Properties Engine-specific configuration properties. The allowed keys depend on the selected service type; provide the property set matching the chosen type.
-type DatabaseServiceCreateOpenAPI_Properties struct {
+// DatabaseServiceCreateOpenapi_Properties Engine-specific configuration properties. The allowed keys depend on the selected service type; provide the property set matching the chosen type.
+type DatabaseServiceCreateOpenapi_Properties struct {
 	union json.RawMessage
 }
 
@@ -4451,10 +4714,10 @@ type DatabaseServiceMigrationStatusResponse struct {
 	Status *string `json:"status,omitempty"`
 }
 
-// DatabaseServiceModifyOpenAPI Schema for modifying a service — OpenAPI version.
+// DatabaseServiceModifyOpenapi Schema for modifying a service — OpenAPI version.
 //
 // Examples: {"additional_disk_space_gib":100,"maintenance":{"dow":"sunday","time":"12:00:00"},"networks":[{"family":"IPv4","name":"example-network-1","type":"private","uuid":"03631160-d57a-4926-ad48-a2f828229dcb"}],"plan":"1x1xCPU-2GB-25GB","powered":true,"properties":{"automatic_utility_network_ip_filter":true,"ip_filter":[],"version":"8"},"termination_protection":false,"title":"my-managed-database","zone":"de-fra1"}
-type DatabaseServiceModifyOpenAPI struct {
+type DatabaseServiceModifyOpenapi struct {
 	// AdditionalDiskSpaceGib Additional disk space in GiB. Legacy plans only: componentised (rdb.*) plans set storage as a total via plan_storage_gib or the plan name.
 	//
 	// Examples: 10
@@ -4491,7 +4754,7 @@ type DatabaseServiceModifyOpenAPI struct {
 	// PlanBackups Plan selection: backup tier. PostgreSQL and MySQL tiered plans only.
 	//
 	// Examples: regular
-	PlanBackups *DatabaseServiceModifyOpenAPIPlanBackups `json:"plan_backups,omitempty"`
+	PlanBackups *DatabaseServiceModifyOpenapiPlanBackups `json:"plan_backups,omitempty"`
 
 	// PlanCompute Plan selection: compute shape combining family, CPU and memory as one token, as listed in the plan catalog components. PostgreSQL and MySQL only.
 	//
@@ -4514,7 +4777,7 @@ type DatabaseServiceModifyOpenAPI struct {
 	Powered *bool `json:"powered,omitempty"`
 
 	// Properties Engine-specific configuration properties. The allowed keys depend on the service type; provide the property set matching the service's type.
-	Properties *DatabaseServiceModifyOpenAPI_Properties `json:"properties,omitempty"`
+	Properties *DatabaseServiceModifyOpenapi_Properties `json:"properties,omitempty"`
 
 	// TerminationProtection When enabled, the service cannot be deleted until termination protection is disabled.
 	//
@@ -4537,13 +4800,13 @@ type DatabaseServiceModifyOpenAPI struct {
 	Zone *string `json:"zone,omitempty"`
 }
 
-// DatabaseServiceModifyOpenAPIPlanBackups Plan selection: backup tier. PostgreSQL and MySQL tiered plans only.
+// DatabaseServiceModifyOpenapiPlanBackups Plan selection: backup tier. PostgreSQL and MySQL tiered plans only.
 //
 // Examples: regular
-type DatabaseServiceModifyOpenAPIPlanBackups string
+type DatabaseServiceModifyOpenapiPlanBackups string
 
-// DatabaseServiceModifyOpenAPI_Properties Engine-specific configuration properties. The allowed keys depend on the service type; provide the property set matching the service's type.
-type DatabaseServiceModifyOpenAPI_Properties struct {
+// DatabaseServiceModifyOpenapi_Properties Engine-specific configuration properties. The allowed keys depend on the service type; provide the property set matching the service's type.
+type DatabaseServiceModifyOpenapi_Properties struct {
 	union json.RawMessage
 }
 
@@ -4649,8 +4912,11 @@ type DatabaseServicePropertiesMysql struct {
 	BackupHour                      *int  `json:"backup_hour,omitempty"`
 	BackupMinute                    *int  `json:"backup_minute,omitempty"`
 
-	// BinlogRetentionPeriod Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
+	// BinlogRetentionPeriod By default, the longest retention you can set is 86400 seconds (24 hours). To keep binary logs for longer, up to 1814400 seconds (21 days), contact UpCloud support. If the service has enough disk space for the additional binary logs, UpCloud raises the limit for the whole project. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
 	BinlogRetentionPeriod *int `json:"binlog_retention_period,omitempty"`
+
+	// CollationServer The default collation for databases created without one, which their new tables then inherit. Only collations of the utf8mb4 character set are accepted. Databases UpCloud creates, defaultdb and those added through the API or Console, keep utf8mb4_0900_ai_ci. Changing it leaves existing databases as they are. A change applies to new connections at once. After the next server restart, for example at maintenance, an upgrade, a plan change or a node replacement, sessions reset with COM_RESET_CONNECTION also compare strings with this collation, which a change without a restart does not do. Every 0900 collation except utf8mb4_0900_ai_ci has an id above 255, so after that restart MySQL announces a wrong character set to connecting clients. Clients that take their character set from the server, such as PHP mysqli and PDO without a charset option and MySQL Connector/NET (MySql.Data) without CharSet, must then set utf8mb4 themselves. Default is utf8mb4_0900_ai_ci.
+	CollationServer *DatabaseServicePropertiesMysqlCollationServer `json:"collation_server,omitempty"`
 
 	// ConnectTimeout The number of seconds that the mysqld server waits for a connect packet before responding with Bad handshake
 	ConnectTimeout *int `json:"connect_timeout,omitempty"`
@@ -4667,6 +4933,9 @@ type DatabaseServicePropertiesMysql struct {
 	// EqRangeIndexDiveLimit The number of equality ranges in a query at or above which the optimizer switches from index dives to index statistics when estimating the number of qualifying rows. 0 means always use index dives. Default is 200.
 	EqRangeIndexDiveLimit *int `json:"eq_range_index_dive_limit,omitempty"`
 
+	// EventScheduler Whether the event scheduler runs the events created with CREATE EVENT. Set OFF to stop every event on the service without dropping it, and ON to start them again. A change applies at once, without a restart. Events take effect only on the primary node. After a failover, they are re-enabled on the new primary. Default is ON.
+	EventScheduler *DatabaseServicePropertiesMysqlEventScheduler `json:"event_scheduler,omitempty"`
+
 	// GroupConcatMaxLen The maximum permitted result length in bytes for the GROUP_CONCAT() function.
 	GroupConcatMaxLen *int `json:"group_concat_max_len,omitempty"`
 
@@ -4681,6 +4950,9 @@ type DatabaseServicePropertiesMysql struct {
 
 	// InnodbFlushNeighbors Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent (default is 1): 0 - dirty pages in the same extent are not flushed, 1 - flush contiguous dirty pages in the same extent, 2 - flush dirty pages in the same extent
 	InnodbFlushNeighbors *int `json:"innodb_flush_neighbors,omitempty"`
+
+	// InnodbFtCacheSize The size in bytes of the InnoDB FULLTEXT index cache for each table. Pending index updates are flushed to disk when the cache reaches this limit. innodb_ft_total_cache_size controls the combined cache limit for all tables. Default is 8000000. Changing this parameter will lead to a restart of the MySQL service.
+	InnodbFtCacheSize *int `json:"innodb_ft_cache_size,omitempty"`
 
 	// InnodbFtEnableStopword Whether stopword processing is applied when creating or rebuilding an InnoDB FULLTEXT index. Enabled by default.
 	InnodbFtEnableStopword *bool `json:"innodb_ft_enable_stopword,omitempty"`
@@ -4700,6 +4972,12 @@ type DatabaseServicePropertiesMysql struct {
 	// InnodbFtServerStopwordTable This option is used to specify your own InnoDB FULLTEXT index stopword list for all InnoDB tables.
 	InnodbFtServerStopwordTable nullable.Nullable[string] `json:"innodb_ft_server_stopword_table,omitempty"`
 
+	// InnodbFtSortPllDegree The number of parallel threads used to tokenize and index text when building an InnoDB FULLTEXT index. Default is 2. Changing this parameter will lead to a restart of the MySQL service.
+	InnodbFtSortPllDegree *int `json:"innodb_ft_sort_pll_degree,omitempty"`
+
+	// InnodbFtTotalCacheSize The combined memory limit in bytes for InnoDB FULLTEXT index caches across all tables. When an index operation reaches this limit, InnoDB forces cached index updates to disk to reduce memory usage. Values above 5% of plan RAM are rejected. Changing this parameter will lead to a restart of the MySQL service.
+	InnodbFtTotalCacheSize *int `json:"innodb_ft_total_cache_size,omitempty"`
+
 	// InnodbFtUserStopwordTable This option is used to specify your own InnoDB FULLTEXT index stopword list for specific InnoDB tables.
 	InnodbFtUserStopwordTable nullable.Nullable[string] `json:"innodb_ft_user_stopword_table,omitempty"`
 
@@ -4715,6 +4993,18 @@ type DatabaseServicePropertiesMysql struct {
 	// InnodbLogBufferSize The size in bytes of the buffer that InnoDB uses to write to the log files on disk. Requests above 15% of the RAM provided by your service plan are rejected, because a larger buffer leaves less memory for the buffer pool and client connections.
 	InnodbLogBufferSize *int `json:"innodb_log_buffer_size,omitempty"`
 
+	// InnodbMaxDirtyPagesPct Percentage of dirty pages in the InnoDB buffer pool at which InnoDB starts flushing aggressively. Lowering it spreads write I/O more evenly and shortens crash recovery, at the cost of flushing pages that might have been modified again. Must stay at or above innodb_max_dirty_pages_pct_lwm. Default is 90.
+	InnodbMaxDirtyPagesPct *float32 `json:"innodb_max_dirty_pages_pct,omitempty"`
+
+	// InnodbMaxDirtyPagesPctLwm Percentage of dirty pages in the InnoDB buffer pool at which InnoDB starts pre-flushing, to keep the dirty page ratio from reaching innodb_max_dirty_pages_pct. 0 turns pre-flushing off. Cannot be set above innodb_max_dirty_pages_pct. Default is 10.
+	InnodbMaxDirtyPagesPctLwm *float32 `json:"innodb_max_dirty_pages_pct_lwm,omitempty"`
+
+	// InnodbMaxPurgeLag Number of outstanding transactions the InnoDB purge operation may fall behind by before INSERT, UPDATE and DELETE are delayed to let it catch up. The delay applies per row and grows with the lag, and it is capped by innodb_max_purge_lag_delay, which has to be set as well for this option to have any effect. Default is 0, which never delays anything.
+	InnodbMaxPurgeLag *int `json:"innodb_max_purge_lag,omitempty"`
+
+	// InnodbMaxPurgeLagDelay Cap in microseconds on the per-row delay innodb_max_purge_lag applies to INSERT, UPDATE and DELETE. MySQL clamps the delay to this value unconditionally, so while this is 0 no delay is ever applied and innodb_max_purge_lag on its own does nothing. Both options must be non-zero for either to take effect. Default is 0.
+	InnodbMaxPurgeLagDelay *int `json:"innodb_max_purge_lag_delay,omitempty"`
+
 	// InnodbOnlineAlterLogMaxSize The upper limit in bytes on the size of the temporary log files used during online DDL operations for InnoDB tables.
 	InnodbOnlineAlterLogMaxSize *int `json:"innodb_online_alter_log_max_size,omitempty"`
 
@@ -4729,6 +5019,9 @@ type DatabaseServicePropertiesMysql struct {
 
 	// InnodbRollbackOnTimeout When enabled a transaction timeout causes InnoDB to abort and roll back the entire transaction. Changing this parameter will lead to a restart of the MySQL service.
 	InnodbRollbackOnTimeout *bool `json:"innodb_rollback_on_timeout,omitempty"`
+
+	// InnodbSortBufferSize The size in bytes of the sort buffer used when creating InnoDB indexes. Also controls the read and write buffer sizes for the temporary log used during online DDL operations. Default is 1048576 (1 MiB). Changing this parameter will lead to a restart of the MySQL service.
+	InnodbSortBufferSize *int `json:"innodb_sort_buffer_size,omitempty"`
 
 	// InnodbThreadConcurrency Defines the maximum number of threads permitted inside of InnoDB. Default is 0 (infinite concurrency - no limit)
 	InnodbThreadConcurrency *int `json:"innodb_thread_concurrency,omitempty"`
@@ -4748,7 +5041,7 @@ type DatabaseServicePropertiesMysql struct {
 	// LogOutput The slow log output destination when slow_query_log is ON. To enable MySQL AI Insights, choose INSIGHTS. To use MySQL AI Insights and the mysql.slow_log table at the same time, choose INSIGHTS,TABLE. To only use the mysql.slow_log table, choose TABLE. To silence slow logs, choose NONE.
 	LogOutput *DatabaseServicePropertiesMysqlLogOutput `json:"log_output,omitempty"`
 
-	// LongQueryTime The slow_query_logs work as SQL statements that take more than long_query_time seconds to execute.
+	// LongQueryTime The slow_query_logs work as SQL statements that take more than long_query_time seconds to execute. Requests to set this below 0.05 seconds are rejected. Lower values log almost every statement, which can fill the disk, and AI Insights ignores queries under 50 ms.
 	LongQueryTime *float32 `json:"long_query_time,omitempty"`
 
 	// LowerCaseTableNames Sets how table and database names are stored and compared. 0 = case-sensitive (default), 1 = names stored lowercase, comparisons are case-insensitive. This option can only be set when creating the service and cannot be changed later. See https://dev.mysql.com/doc/refman/8.0/en/identifier-case-sensitivity.html for details.
@@ -4824,6 +5117,9 @@ type DatabaseServicePropertiesMysql struct {
 	// RelayLogSpaceLimit The maximum amount of space in bytes to use for all relay logs while replicating from an external migration source. When the limit is reached, the replication I/O thread stops fetching relay log events until the SQL thread has caught up. Raise this to give a large migration a bigger relay-log budget; ensure the service disk is sized accordingly. The setting applies only on the node replicating from the external source; standby nodes always use the UpCloud-managed default (the smaller of 5 GiB and 30% of the service disk), which is also used when this option is left unset. Changing this parameter will lead to a restart of the MySQL service.
 	RelayLogSpaceLimit *int `json:"relay_log_space_limit,omitempty"`
 
+	// SchemaDefinitionCache The number of schema definition objects the data dictionary object cache can hold. Raise it above the number of schemas on the service to keep their definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own schemas, so a high value costs nothing extra on a service with few schemas. Default is 256.
+	SchemaDefinitionCache *int `json:"schema_definition_cache,omitempty"`
+
 	// ServiceLog Store logs for the service so that they are available in the HTTP API and console.
 	ServiceLog nullable.Nullable[bool] `json:"service_log,omitempty"`
 
@@ -4839,6 +5135,9 @@ type DatabaseServicePropertiesMysql struct {
 	// SqlRequirePrimaryKey Require primary key to be defined for new tables or old tables modified with ALTER TABLE and fail if missing. It is recommended to always have primary keys because various functionality may break if any large table is missing them.
 	SqlRequirePrimaryKey *bool `json:"sql_require_primary_key,omitempty"`
 
+	// TablespaceDefinitionCache The number of tablespace definition objects the data dictionary object cache can hold. Each InnoDB table stored in its own file is a separate tablespace, so raise it above the number of tables on the service to keep their tablespace definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own tables, so a high value costs nothing extra on a service with few tables. Default is 256.
+	TablespaceDefinitionCache *int `json:"tablespace_definition_cache,omitempty"`
+
 	// TmpTableSize Limits the size of internal in-memory tables. Also set max_heap_table_size. Default is 16777216 (16M)
 	TmpTableSize *int                                   `json:"tmp_table_size,omitempty"`
 	Version      *DatabaseServicePropertiesMysqlVersion `json:"version,omitempty"`
@@ -4849,6 +5148,12 @@ type DatabaseServicePropertiesMysql struct {
 	// WindowingUseHighPrecision Whether window functions are computed to high precision. Disabling this trades exactness for speed in window function evaluation.
 	WindowingUseHighPrecision *bool `json:"windowing_use_high_precision,omitempty"`
 }
+
+// DatabaseServicePropertiesMysqlCollationServer The default collation for databases created without one, which their new tables then inherit. Only collations of the utf8mb4 character set are accepted. Databases UpCloud creates, defaultdb and those added through the API or Console, keep utf8mb4_0900_ai_ci. Changing it leaves existing databases as they are. A change applies to new connections at once. After the next server restart, for example at maintenance, an upgrade, a plan change or a node replacement, sessions reset with COM_RESET_CONNECTION also compare strings with this collation, which a change without a restart does not do. Every 0900 collation except utf8mb4_0900_ai_ci has an id above 255, so after that restart MySQL announces a wrong character set to connecting clients. Clients that take their character set from the server, such as PHP mysqli and PDO without a charset option and MySQL Connector/NET (MySql.Data) without CharSet, must then set utf8mb4 themselves. Default is utf8mb4_0900_ai_ci.
+type DatabaseServicePropertiesMysqlCollationServer string
+
+// DatabaseServicePropertiesMysqlEventScheduler Whether the event scheduler runs the events created with CREATE EVENT. Set OFF to stop every event on the service without dropping it, and ON to start them again. A change applies at once, without a restart. Events take effect only on the primary node. After a failover, they are re-enabled on the new primary. Default is ON.
+type DatabaseServicePropertiesMysqlEventScheduler string
 
 // DatabaseServicePropertiesMysqlInternalTmpMemStorageEngine The storage engine for in-memory internal temporary tables.
 type DatabaseServicePropertiesMysqlInternalTmpMemStorageEngine string
@@ -5097,6 +5402,15 @@ type DatabaseServicePropertiesOpensearch struct {
 	// KeepIndexRefreshInterval UpCloud automation resets index.refresh_interval to default value for every index to be sure that indices are always visible to search. If it doesn't fit your case, you can disable this by setting up this flag to true.
 	KeepIndexRefreshInterval *bool `json:"keep_index_refresh_interval,omitempty"`
 
+	// KnnCacheItemExpiryEnabled Enable or disable removing KNN graphs from the cache when they are idle. Disabled by default.
+	KnnCacheItemExpiryEnabled nullable.Nullable[bool] `json:"knn_cache_item_expiry_enabled,omitempty"`
+
+	// KnnCacheItemExpiryMinutes If enabled, the amount of time in minutes a KNN graph can be idle in the cache before being evicted.
+	KnnCacheItemExpiryMinutes nullable.Nullable[int] `json:"knn_cache_item_expiry_minutes,omitempty"`
+
+	// KnnCircuitBreakerUnsetPercentage The native memory usage, as a percentage below the KNN memory circuit breaker limit, at which a tripped circuit breaker resets. Defaults to 5%.
+	KnnCircuitBreakerUnsetPercentage nullable.Nullable[float32] `json:"knn_circuit_breaker_unset_percentage,omitempty"`
+
 	// KnnMemoryCircuitBreakerEnabled Enable or disable KNN memory circuit breaker. Defaults to true.
 	KnnMemoryCircuitBreakerEnabled *bool `json:"knn_memory_circuit_breaker_enabled,omitempty"`
 
@@ -5106,8 +5420,17 @@ type DatabaseServicePropertiesOpensearch struct {
 	// MlCommonsConnectorAccessControlEnabled When set to true, the setting allows admins to control access and permissions to the connector API using backend_roles. Defaults to false.
 	MlCommonsConnectorAccessControlEnabled *bool `json:"ml_commons_connector_access_control_enabled,omitempty"`
 
+	// MlCommonsMaxModelOnNode Maximum number of ML models that can be deployed on a single ML node. Defaults to 10.
+	MlCommonsMaxModelOnNode *int `json:"ml_commons_max_model_on_node,omitempty"`
+
 	// MlCommonsModelAccessControlEnabled Enable or disable model access control for ML Commons. When enabled, access to ML models is controlled by security permissions. Defaults to false.
 	MlCommonsModelAccessControlEnabled *bool `json:"ml_commons_model_access_control_enabled,omitempty"`
+
+	// MlCommonsModelAutoDeployEnable For externally hosted models only: automatically deploy a model on its first predict request instead of requiring an explicit deploy call first. Defaults to true.
+	MlCommonsModelAutoDeployEnable *bool `json:"ml_commons_model_auto_deploy_enable,omitempty"`
+
+	// MlCommonsModelAutoRedeployEnable Automatically redeploy deployed or partially deployed models after ML nodes rejoin the cluster, e.g. after a node replacement. Defaults to true.
+	MlCommonsModelAutoRedeployEnable *bool `json:"ml_commons_model_auto_redeploy_enable,omitempty"`
 
 	// MlCommonsNativeMemoryThreshold Native memory threshold percentage for ML Commons. Controls the maximum percentage of native memory that can be used by ML Commons operations. Defaults to 90%.
 	MlCommonsNativeMemoryThreshold *int `json:"ml_commons_native_memory_threshold,omitempty"`
@@ -5292,7 +5615,13 @@ type DatabaseServicePropertiesOpensearch struct {
 			TotalHeapPercentThreshold *float32 `json:"total_heap_percent_threshold,omitempty"`
 		} `json:"search_task,omitempty"`
 	} `json:"search_backpressure,omitempty"`
-	SearchInsightsTopQueries *struct {
+
+	// SearchCancelAfterTimeInterval Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined.
+	SearchCancelAfterTimeInterval nullable.Nullable[string] `json:"search_cancel_after_time_interval,omitempty"`
+
+	// SearchDefaultSearchTimeout Soft timeout for search requests that don't set their own timeout. When it is reached, the search returns partial results with `timed_out: true`, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined.
+	SearchDefaultSearchTimeout nullable.Nullable[string] `json:"search_default_search_timeout,omitempty"`
+	SearchInsightsTopQueries   *struct {
 		Cpu *struct {
 			// Enabled Enable or disable top N query monitoring by the metric
 			Enabled  *bool `json:"enabled,omitempty"`
@@ -6146,8 +6475,14 @@ type DatabaseServicePropertiesValkey struct {
 	// PublicAccessPrometheus Allow access to Prometheus metrics from the public Internet
 	PublicAccessPrometheus *bool `json:"public_access_prometheus,omitempty"`
 
+	// Replicas Number of replicas per shard in the Valkey cluster. Only applies to cluster plans.
+	Replicas *int `json:"replicas,omitempty"`
+
 	// ServiceLog Store logs for the service so that they are available in the HTTP API and console.
 	ServiceLog nullable.Nullable[bool] `json:"service_log,omitempty"`
+
+	// ShardCount Number of shards (primaries) in the Valkey cluster. Required for cluster plans.
+	ShardCount *int `json:"shard_count,omitempty"`
 
 	// ValkeyAclChannelsDefault Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined, all_channels is assumed to keep backward compatibility. This option doesn't affect Valkey configuration acl-pubsub-default.
 	ValkeyAclChannelsDefault *DatabaseServicePropertiesValkeyValkeyAclChannelsDefault `json:"valkey_acl_channels_default,omitempty"`
@@ -6164,7 +6499,16 @@ type DatabaseServicePropertiesValkey struct {
 	// ValkeyActivedefrag Enable active memory defragmentation. When enabled, Valkey relocates objects off sparsely-used memory pages to reduce fragmentation and return memory to the operating system. Defragmentation runs on the main thread and consumes CPU, so it may increase latency under load.
 	ValkeyActivedefrag *bool `json:"valkey_activedefrag,omitempty"`
 
-	// ValkeyIoThreads Set Valkey IO thread count. Changing this will cause a restart of the Valkey service.
+	// ValkeyHotkeysSamplingPercentage Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkey_hotkeys_top_k` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+	ValkeyHotkeysSamplingPercentage *int `json:"valkey_hotkeys_sampling_percentage,omitempty"`
+
+	// ValkeyHotkeysTopK Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey 9.2 or later.
+	ValkeyHotkeysTopK *int `json:"valkey_hotkeys_top_k,omitempty"`
+
+	// ValkeyHotkeysWindowSeconds Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when `valkey_hotkeys_top_k` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+	ValkeyHotkeysWindowSeconds *int `json:"valkey_hotkeys_window_seconds,omitempty"`
+
+	// ValkeyIoThreads Set Valkey IO thread count. On Valkey 9.0 and later, changes are applied without a restart. On Valkey 8.1, changing this replaces the service nodes.
 	ValkeyIoThreads            *int                                                                    `json:"valkey_io_threads,omitempty"`
 	ValkeyLfuDecayTime         *int                                                                    `json:"valkey_lfu_decay_time,omitempty"`
 	ValkeyLfuLogFactor         *int                                                                    `json:"valkey_lfu_log_factor,omitempty"`
@@ -6635,10 +6979,10 @@ type DatabaseServiceVersionsResponse = []string
 // Examples: my-service
 type DatabaseTitle = string
 
-// DatabaseUpCloudApiResponse Schema for UpCloud API error responses.
+// DatabaseUpcloudApiResponse Schema for UpCloud API error responses.
 //
 // Examples: {"errors":[{"message":"Invalid request","more_info":"https://developers.upcloud.com/errors","status":400}],"message":"An error occurred while processing your request."}
-type DatabaseUpCloudApiResponse struct {
+type DatabaseUpcloudApiResponse struct {
 	// Errors A list of error messages returned by UpCloud's API.
 	//
 	// Example: [{"message":"Invalid request","more_info":"https://developers.upcloud.com/errors","status":400}]
@@ -6814,6 +7158,51 @@ type DatabaseZoneInfoResponse struct {
 	Name *string `json:"name,omitempty"`
 }
 
+// LogicalDatabaseCreate Schema for creating a logical database.
+//
+// Examples: {"lc_collate":"en_US.UTF-8","lc_ctype":"en_US.UTF-8","name":"my_database"}
+type LogicalDatabaseCreate struct {
+	// LcCollate Collation order
+	//
+	// Examples: en_US.UTF-8
+	LcCollate *string `json:"lc_collate,omitempty"`
+
+	// LcCtype Category of a locale definition source file
+	//
+	// Examples: en_US.UTF-8
+	LcCtype *string `json:"lc_ctype,omitempty"`
+
+	// Name logical database name
+	//
+	// Examples: my_database
+	Name string `json:"name"`
+}
+
+// LogicalDatabaseResponse Schema for a logical database response.
+//
+// Examples: {"lc_collate":"en_US.UTF-8","lc_ctype":"en_US.UTF-8","name":"postgres"}
+type LogicalDatabaseResponse struct {
+	// LcCollate The LC_COLLATE setting of the logical database.
+	//
+	// Example: en_US.UTF-8
+	LcCollate *string `json:"lc_collate,omitempty"`
+
+	// LcCtype The LC_CTYPE setting of the logical database.
+	//
+	// Example: en_US.UTF-8
+	LcCtype *string `json:"lc_ctype,omitempty"`
+
+	// Name The name of the logical database.
+	//
+	// Example: postgres
+	Name *string `json:"name,omitempty"`
+}
+
+// LogicalDatabasesResponse A list of logical databases.
+//
+// Examples: [{"lc_collate":"en_US.UTF-8","lc_ctype":"en_US.UTF-8","name":"postgres"}], [{"lc_collate":"en_US.UTF-8","lc_ctype":"en_US.UTF-8","name":"mydb"},{"lc_collate":"en_US.UTF-8","lc_ctype":"en_US.UTF-8","name":"testdb"}]
+type LogicalDatabasesResponse = []LogicalDatabaseResponse
+
 // CloneDatabaseUuid The unique identifier for the integration.
 //
 // Examples: 01234567-89ab-cdef-0123-456789abcdef, fedcba98-7654-3210-fedc-ba9876543210
@@ -6877,12 +7266,12 @@ type DeleteDatabaseIndexUuid = DatabaseUuid
 // DeleteDatabaseIntegrationEndpointIntegrationUuid The unique identifier for the service.
 //
 // Examples: 01234567-89ab-cdef-0123-456789abcdef, fedcba98-7654-3210-fedc-ba9876543210
-type DeleteDatabaseIntegrationEndpointIntegrationUuid = DatabaseIntegrationUUID
+type DeleteDatabaseIntegrationEndpointIntegrationUuid = DatabaseIntegrationUuid
 
 // DeleteDatabaseIntegrationIntegrationUuid The unique identifier for the service.
 //
 // Examples: 01234567-89ab-cdef-0123-456789abcdef, fedcba98-7654-3210-fedc-ba9876543210
-type DeleteDatabaseIntegrationIntegrationUuid = DatabaseIntegrationUUID
+type DeleteDatabaseIntegrationIntegrationUuid = DatabaseIntegrationUuid
 
 // DeleteDatabaseIntegrationUuid The unique identifier for the integration.
 //
@@ -6972,12 +7361,12 @@ type GetDatabaseConnectionPoolUuid = DatabaseUuid
 // GetDatabaseIntegrationEndpointIntegrationUuid The unique identifier for the service.
 //
 // Examples: 01234567-89ab-cdef-0123-456789abcdef, fedcba98-7654-3210-fedc-ba9876543210
-type GetDatabaseIntegrationEndpointIntegrationUuid = DatabaseIntegrationUUID
+type GetDatabaseIntegrationEndpointIntegrationUuid = DatabaseIntegrationUuid
 
 // GetDatabaseIntegrationIntegrationUuid The unique identifier for the service.
 //
 // Examples: 01234567-89ab-cdef-0123-456789abcdef, fedcba98-7654-3210-fedc-ba9876543210
-type GetDatabaseIntegrationIntegrationUuid = DatabaseIntegrationUUID
+type GetDatabaseIntegrationIntegrationUuid = DatabaseIntegrationUuid
 
 // GetDatabaseIntegrationUuid The unique identifier for the integration.
 //
@@ -7197,12 +7586,12 @@ type ModifyDatabaseConnectionPoolUuid = DatabaseUuid
 // ModifyDatabaseIntegrationEndpointIntegrationUuid The unique identifier for the service.
 //
 // Examples: 01234567-89ab-cdef-0123-456789abcdef, fedcba98-7654-3210-fedc-ba9876543210
-type ModifyDatabaseIntegrationEndpointIntegrationUuid = DatabaseIntegrationUUID
+type ModifyDatabaseIntegrationEndpointIntegrationUuid = DatabaseIntegrationUuid
 
 // ModifyDatabaseIntegrationIntegrationUuid The unique identifier for the service.
 //
 // Examples: 01234567-89ab-cdef-0123-456789abcdef, fedcba98-7654-3210-fedc-ba9876543210
-type ModifyDatabaseIntegrationIntegrationUuid = DatabaseIntegrationUUID
+type ModifyDatabaseIntegrationIntegrationUuid = DatabaseIntegrationUuid
 
 // ModifyDatabaseIntegrationUuid The unique identifier for the integration.
 //
@@ -7351,7 +7740,7 @@ type CreateDatabaseUserDefault = DatabaseErrorResponse
 // DatabaseGetPGAvailableExtensions200 Response schema for listing available PostgreSQL extensions grouped by version
 //
 // Examples: [{"extensions":[{"default_version":"1.12","name":"pg_stat_statements","versions":["1.10","1.11","1.12"]},{"default_version":"3.4.0","name":"postgis","versions":["3.3.0","3.4.0"]}],"version":"16"},{"extensions":[{"default_version":"1.10","name":"pg_stat_statements","versions":["1.9","1.10"]},{"default_version":"3.3.0","name":"postgis","versions":["3.2.0","3.3.0"]}],"version":"15"}]
-type DatabaseGetPGAvailableExtensions200 = DatabasePGAvailableExtensionsResponse
+type DatabaseGetPGAvailableExtensions200 = DatabasePgAvailableExtensionsResponse
 
 // DatabaseGetPGAvailableExtensionsDefault Schema for error responses from the API.
 type DatabaseGetPGAvailableExtensionsDefault = DatabaseErrorResponse
@@ -7394,7 +7783,7 @@ type EnableDatabaseSecurityAdminDefault = DatabaseErrorResponse
 // EnableDatabaseTemporaryWrites201 Schema for UpCloud API error responses.
 //
 // Examples: {"errors":[{"message":"Invalid request","more_info":"https://developers.upcloud.com/errors","status":400}],"message":"An error occurred while processing your request."}
-type EnableDatabaseTemporaryWrites201 = DatabaseUpCloudApiResponse
+type EnableDatabaseTemporaryWrites201 = DatabaseUpcloudApiResponse
 
 // EnableDatabaseTemporaryWritesDefault Schema for error responses from the API.
 type EnableDatabaseTemporaryWritesDefault = DatabaseErrorResponse
@@ -7736,7 +8125,7 @@ type ModifyDatabaseUserDefault = DatabaseErrorResponse
 // StartDatabaseManualMaintenance200 Schema for UpCloud API error responses.
 //
 // Examples: {"errors":[{"message":"Invalid request","more_info":"https://developers.upcloud.com/errors","status":400}],"message":"An error occurred while processing your request."}
-type StartDatabaseManualMaintenance200 = DatabaseUpCloudApiResponse
+type StartDatabaseManualMaintenance200 = DatabaseUpcloudApiResponse
 
 // StartDatabaseManualMaintenanceDefault Schema for error responses from the API.
 type StartDatabaseManualMaintenanceDefault = DatabaseErrorResponse
@@ -7753,12 +8142,12 @@ type UpgradeDatabaseDefault = DatabaseErrorResponse
 // CloneDatabase Schema for cloning a service — OpenAPI version.
 //
 // Examples: {"clone_time":"2022-01-21T12:21:00Z","hostname_prefix":"new-hostname-prefix","maintenance":{"dow":"sunday","time":"12:00:00"},"plan":"1x1xCPU-2GB-25GB","properties":{"automatic_utility_network_ip_filter":false,"ip_filter":["0.0.0.0/0"],"public_access":true,"version":"13"},"title":"new-title","zone":"fi-hel1"}
-type CloneDatabase = DatabaseServiceCloneOpenAPI
+type CloneDatabase = DatabaseServiceCloneOpenapi
 
 // CreateDatabase Schema for creating a service — OpenAPI version.
 //
 // Examples: {"additional_disk_space_gib":10,"hostname_prefix":"doc-api-unique-prefix","labels":[{"key":"env","value":"staging"},{"key":"foo","value":"bar"}],"maintenance":{"dow":"sunday","time":"05:00:00"},"networks":[{"family":"IPv4","name":"example-network-1","type":"private","uuid":"03631160-d57a-4926-ad48-a2f828229dcb"},{"family":"IPv4","name":"example-network-2","type":"private","uuid":"03631160-d57a-4926-ad48-a2f828229dcb"}],"plan":"1x1xCPU-2GB-25GB","properties":{"automatic_utility_network_ip_filter":true,"ip_filter":[],"version":"8"},"termination_protection":false,"title":"my-managed-database","type":"mysql","zone":"de-fra1"}
-type CreateDatabase = DatabaseServiceCreateOpenAPI
+type CreateDatabase = DatabaseServiceCreateOpenapi
 
 // CreateDatabaseConnectionPool Schema for creating a connection pool.
 //
@@ -7806,7 +8195,7 @@ type EnableDatabaseSecurityAdmin = DatabaseServiceSecurityEnable
 // ModifyDatabase Schema for modifying a service — OpenAPI version.
 //
 // Examples: {"additional_disk_space_gib":100,"maintenance":{"dow":"sunday","time":"12:00:00"},"networks":[{"family":"IPv4","name":"example-network-1","type":"private","uuid":"03631160-d57a-4926-ad48-a2f828229dcb"}],"plan":"1x1xCPU-2GB-25GB","powered":true,"properties":{"automatic_utility_network_ip_filter":true,"ip_filter":[],"version":"8"},"termination_protection":false,"title":"my-managed-database","zone":"de-fra1"}
-type ModifyDatabase = DatabaseServiceModifyOpenAPI
+type ModifyDatabase = DatabaseServiceModifyOpenapi
 
 // ModifyDatabaseAccessControl Schema for modifying service access control settings.
 //
@@ -7911,7 +8300,7 @@ type GetDatabaseSessionsParams struct {
 }
 
 // CreateDatabaseJSONRequestBody defines body for CreateDatabase for application/json ContentType.
-type CreateDatabaseJSONRequestBody = DatabaseServiceCreateOpenAPI
+type CreateDatabaseJSONRequestBody = DatabaseServiceCreateOpenapi
 
 // CreateDatabaseIntegrationEndpointJSONRequestBody defines body for CreateDatabaseIntegrationEndpoint for application/json ContentType.
 type CreateDatabaseIntegrationEndpointJSONRequestBody = DatabaseIntegrationEndpointCreate
@@ -7920,13 +8309,13 @@ type CreateDatabaseIntegrationEndpointJSONRequestBody = DatabaseIntegrationEndpo
 type ModifyDatabaseIntegrationEndpointJSONRequestBody = DatabaseIntegrationEndpointModify
 
 // ModifyDatabaseJSONRequestBody defines body for ModifyDatabase for application/json ContentType.
-type ModifyDatabaseJSONRequestBody = DatabaseServiceModifyOpenAPI
+type ModifyDatabaseJSONRequestBody = DatabaseServiceModifyOpenapi
 
 // ModifyDatabaseAccessControlJSONRequestBody defines body for ModifyDatabaseAccessControl for application/json ContentType.
 type ModifyDatabaseAccessControlJSONRequestBody = DatabaseServiceAclModify
 
 // CloneDatabaseJSONRequestBody defines body for CloneDatabase for application/json ContentType.
-type CloneDatabaseJSONRequestBody = DatabaseServiceCloneOpenAPI
+type CloneDatabaseJSONRequestBody = DatabaseServiceCloneOpenapi
 
 // CreateDatabaseConnectionPoolJSONRequestBody defines body for CreateDatabaseConnectionPool for application/json ContentType.
 type CreateDatabaseConnectionPoolJSONRequestBody = DatabaseConnectionPoolCreate
@@ -7976,22 +8365,22 @@ type ModifyDatabaseUserJSONRequestBody = DatabaseServiceUserModify
 // ModifyDatabaseUserAccessControlJSONRequestBody defines body for ModifyDatabaseUserAccessControl for application/json ContentType.
 type ModifyDatabaseUserAccessControlJSONRequestBody = DatabaseServiceUserAclModify
 
-// AsDatabaseServiceCloneMysql returns the union data inside the DatabaseServiceCloneOpenAPI as a DatabaseServiceCloneMysql
-func (t DatabaseServiceCloneOpenAPI) AsDatabaseServiceCloneMysql() (DatabaseServiceCloneMysql, error) {
+// AsDatabaseServiceCloneMysql returns the union data inside the DatabaseServiceCloneOpenapi as a DatabaseServiceCloneMysql
+func (t DatabaseServiceCloneOpenapi) AsDatabaseServiceCloneMysql() (DatabaseServiceCloneMysql, error) {
 	var body DatabaseServiceCloneMysql
 	err := runtime.JSONUnmarshal(t.union, &body)
 	return body, err
 }
 
-// FromDatabaseServiceCloneMysql overwrites any union data inside the DatabaseServiceCloneOpenAPI as the provided DatabaseServiceCloneMysql
-func (t *DatabaseServiceCloneOpenAPI) FromDatabaseServiceCloneMysql(v DatabaseServiceCloneMysql) error {
+// FromDatabaseServiceCloneMysql overwrites any union data inside the DatabaseServiceCloneOpenapi as the provided DatabaseServiceCloneMysql
+func (t *DatabaseServiceCloneOpenapi) FromDatabaseServiceCloneMysql(v DatabaseServiceCloneMysql) error {
 	b, err := runtime.JSONMarshal(v)
 	t.union = b
 	return err
 }
 
-// MergeDatabaseServiceCloneMysql performs a merge with any union data inside the DatabaseServiceCloneOpenAPI, using the provided DatabaseServiceCloneMysql
-func (t *DatabaseServiceCloneOpenAPI) MergeDatabaseServiceCloneMysql(v DatabaseServiceCloneMysql) error {
+// MergeDatabaseServiceCloneMysql performs a merge with any union data inside the DatabaseServiceCloneOpenapi, using the provided DatabaseServiceCloneMysql
+func (t *DatabaseServiceCloneOpenapi) MergeDatabaseServiceCloneMysql(v DatabaseServiceCloneMysql) error {
 	b, err := runtime.JSONMarshal(v)
 	if err != nil {
 		return err
@@ -8002,22 +8391,22 @@ func (t *DatabaseServiceCloneOpenAPI) MergeDatabaseServiceCloneMysql(v DatabaseS
 	return err
 }
 
-// AsDatabaseServiceClonePg returns the union data inside the DatabaseServiceCloneOpenAPI as a DatabaseServiceClonePg
-func (t DatabaseServiceCloneOpenAPI) AsDatabaseServiceClonePg() (DatabaseServiceClonePg, error) {
+// AsDatabaseServiceClonePg returns the union data inside the DatabaseServiceCloneOpenapi as a DatabaseServiceClonePg
+func (t DatabaseServiceCloneOpenapi) AsDatabaseServiceClonePg() (DatabaseServiceClonePg, error) {
 	var body DatabaseServiceClonePg
 	err := runtime.JSONUnmarshal(t.union, &body)
 	return body, err
 }
 
-// FromDatabaseServiceClonePg overwrites any union data inside the DatabaseServiceCloneOpenAPI as the provided DatabaseServiceClonePg
-func (t *DatabaseServiceCloneOpenAPI) FromDatabaseServiceClonePg(v DatabaseServiceClonePg) error {
+// FromDatabaseServiceClonePg overwrites any union data inside the DatabaseServiceCloneOpenapi as the provided DatabaseServiceClonePg
+func (t *DatabaseServiceCloneOpenapi) FromDatabaseServiceClonePg(v DatabaseServiceClonePg) error {
 	b, err := runtime.JSONMarshal(v)
 	t.union = b
 	return err
 }
 
-// MergeDatabaseServiceClonePg performs a merge with any union data inside the DatabaseServiceCloneOpenAPI, using the provided DatabaseServiceClonePg
-func (t *DatabaseServiceCloneOpenAPI) MergeDatabaseServiceClonePg(v DatabaseServiceClonePg) error {
+// MergeDatabaseServiceClonePg performs a merge with any union data inside the DatabaseServiceCloneOpenapi, using the provided DatabaseServiceClonePg
+func (t *DatabaseServiceCloneOpenapi) MergeDatabaseServiceClonePg(v DatabaseServiceClonePg) error {
 	b, err := runtime.JSONMarshal(v)
 	if err != nil {
 		return err
@@ -8028,22 +8417,22 @@ func (t *DatabaseServiceCloneOpenAPI) MergeDatabaseServiceClonePg(v DatabaseServ
 	return err
 }
 
-// AsDatabaseServiceCloneRedis returns the union data inside the DatabaseServiceCloneOpenAPI as a DatabaseServiceCloneRedis
-func (t DatabaseServiceCloneOpenAPI) AsDatabaseServiceCloneRedis() (DatabaseServiceCloneRedis, error) {
+// AsDatabaseServiceCloneRedis returns the union data inside the DatabaseServiceCloneOpenapi as a DatabaseServiceCloneRedis
+func (t DatabaseServiceCloneOpenapi) AsDatabaseServiceCloneRedis() (DatabaseServiceCloneRedis, error) {
 	var body DatabaseServiceCloneRedis
 	err := runtime.JSONUnmarshal(t.union, &body)
 	return body, err
 }
 
-// FromDatabaseServiceCloneRedis overwrites any union data inside the DatabaseServiceCloneOpenAPI as the provided DatabaseServiceCloneRedis
-func (t *DatabaseServiceCloneOpenAPI) FromDatabaseServiceCloneRedis(v DatabaseServiceCloneRedis) error {
+// FromDatabaseServiceCloneRedis overwrites any union data inside the DatabaseServiceCloneOpenapi as the provided DatabaseServiceCloneRedis
+func (t *DatabaseServiceCloneOpenapi) FromDatabaseServiceCloneRedis(v DatabaseServiceCloneRedis) error {
 	b, err := runtime.JSONMarshal(v)
 	t.union = b
 	return err
 }
 
-// MergeDatabaseServiceCloneRedis performs a merge with any union data inside the DatabaseServiceCloneOpenAPI, using the provided DatabaseServiceCloneRedis
-func (t *DatabaseServiceCloneOpenAPI) MergeDatabaseServiceCloneRedis(v DatabaseServiceCloneRedis) error {
+// MergeDatabaseServiceCloneRedis performs a merge with any union data inside the DatabaseServiceCloneOpenapi, using the provided DatabaseServiceCloneRedis
+func (t *DatabaseServiceCloneOpenapi) MergeDatabaseServiceCloneRedis(v DatabaseServiceCloneRedis) error {
 	b, err := runtime.JSONMarshal(v)
 	if err != nil {
 		return err
@@ -8054,22 +8443,22 @@ func (t *DatabaseServiceCloneOpenAPI) MergeDatabaseServiceCloneRedis(v DatabaseS
 	return err
 }
 
-// AsDatabaseServiceCloneOpensearch returns the union data inside the DatabaseServiceCloneOpenAPI as a DatabaseServiceCloneOpensearch
-func (t DatabaseServiceCloneOpenAPI) AsDatabaseServiceCloneOpensearch() (DatabaseServiceCloneOpensearch, error) {
+// AsDatabaseServiceCloneOpensearch returns the union data inside the DatabaseServiceCloneOpenapi as a DatabaseServiceCloneOpensearch
+func (t DatabaseServiceCloneOpenapi) AsDatabaseServiceCloneOpensearch() (DatabaseServiceCloneOpensearch, error) {
 	var body DatabaseServiceCloneOpensearch
 	err := runtime.JSONUnmarshal(t.union, &body)
 	return body, err
 }
 
-// FromDatabaseServiceCloneOpensearch overwrites any union data inside the DatabaseServiceCloneOpenAPI as the provided DatabaseServiceCloneOpensearch
-func (t *DatabaseServiceCloneOpenAPI) FromDatabaseServiceCloneOpensearch(v DatabaseServiceCloneOpensearch) error {
+// FromDatabaseServiceCloneOpensearch overwrites any union data inside the DatabaseServiceCloneOpenapi as the provided DatabaseServiceCloneOpensearch
+func (t *DatabaseServiceCloneOpenapi) FromDatabaseServiceCloneOpensearch(v DatabaseServiceCloneOpensearch) error {
 	b, err := runtime.JSONMarshal(v)
 	t.union = b
 	return err
 }
 
-// MergeDatabaseServiceCloneOpensearch performs a merge with any union data inside the DatabaseServiceCloneOpenAPI, using the provided DatabaseServiceCloneOpensearch
-func (t *DatabaseServiceCloneOpenAPI) MergeDatabaseServiceCloneOpensearch(v DatabaseServiceCloneOpensearch) error {
+// MergeDatabaseServiceCloneOpensearch performs a merge with any union data inside the DatabaseServiceCloneOpenapi, using the provided DatabaseServiceCloneOpensearch
+func (t *DatabaseServiceCloneOpenapi) MergeDatabaseServiceCloneOpensearch(v DatabaseServiceCloneOpensearch) error {
 	b, err := runtime.JSONMarshal(v)
 	if err != nil {
 		return err
@@ -8080,22 +8469,22 @@ func (t *DatabaseServiceCloneOpenAPI) MergeDatabaseServiceCloneOpensearch(v Data
 	return err
 }
 
-// AsDatabaseServiceCloneValkey returns the union data inside the DatabaseServiceCloneOpenAPI as a DatabaseServiceCloneValkey
-func (t DatabaseServiceCloneOpenAPI) AsDatabaseServiceCloneValkey() (DatabaseServiceCloneValkey, error) {
+// AsDatabaseServiceCloneValkey returns the union data inside the DatabaseServiceCloneOpenapi as a DatabaseServiceCloneValkey
+func (t DatabaseServiceCloneOpenapi) AsDatabaseServiceCloneValkey() (DatabaseServiceCloneValkey, error) {
 	var body DatabaseServiceCloneValkey
 	err := runtime.JSONUnmarshal(t.union, &body)
 	return body, err
 }
 
-// FromDatabaseServiceCloneValkey overwrites any union data inside the DatabaseServiceCloneOpenAPI as the provided DatabaseServiceCloneValkey
-func (t *DatabaseServiceCloneOpenAPI) FromDatabaseServiceCloneValkey(v DatabaseServiceCloneValkey) error {
+// FromDatabaseServiceCloneValkey overwrites any union data inside the DatabaseServiceCloneOpenapi as the provided DatabaseServiceCloneValkey
+func (t *DatabaseServiceCloneOpenapi) FromDatabaseServiceCloneValkey(v DatabaseServiceCloneValkey) error {
 	b, err := runtime.JSONMarshal(v)
 	t.union = b
 	return err
 }
 
-// MergeDatabaseServiceCloneValkey performs a merge with any union data inside the DatabaseServiceCloneOpenAPI, using the provided DatabaseServiceCloneValkey
-func (t *DatabaseServiceCloneOpenAPI) MergeDatabaseServiceCloneValkey(v DatabaseServiceCloneValkey) error {
+// MergeDatabaseServiceCloneValkey performs a merge with any union data inside the DatabaseServiceCloneOpenapi, using the provided DatabaseServiceCloneValkey
+func (t *DatabaseServiceCloneOpenapi) MergeDatabaseServiceCloneValkey(v DatabaseServiceCloneValkey) error {
 	b, err := runtime.JSONMarshal(v)
 	if err != nil {
 		return err
@@ -8106,7 +8495,7 @@ func (t *DatabaseServiceCloneOpenAPI) MergeDatabaseServiceCloneValkey(v Database
 	return err
 }
 
-func (t DatabaseServiceCloneOpenAPI) MarshalJSON() ([]byte, error) {
+func (t DatabaseServiceCloneOpenapi) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	if err != nil {
 		return nil, err
@@ -8164,7 +8553,7 @@ func (t DatabaseServiceCloneOpenAPI) MarshalJSON() ([]byte, error) {
 	return b, err
 }
 
-func (t *DatabaseServiceCloneOpenAPI) UnmarshalJSON(b []byte) error {
+func (t *DatabaseServiceCloneOpenapi) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	if err != nil {
 		return err
@@ -8220,22 +8609,22 @@ func (t *DatabaseServiceCloneOpenAPI) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsDatabaseServicePropertiesMysql returns the union data inside the DatabaseServiceCreateOpenAPI_Properties as a DatabaseServicePropertiesMysql
-func (t DatabaseServiceCreateOpenAPI_Properties) AsDatabaseServicePropertiesMysql() (DatabaseServicePropertiesMysql, error) {
+// AsDatabaseServicePropertiesMysql returns the union data inside the DatabaseServiceCreateOpenapi_Properties as a DatabaseServicePropertiesMysql
+func (t DatabaseServiceCreateOpenapi_Properties) AsDatabaseServicePropertiesMysql() (DatabaseServicePropertiesMysql, error) {
 	var body DatabaseServicePropertiesMysql
 	err := runtime.JSONUnmarshal(t.union, &body)
 	return body, err
 }
 
-// FromDatabaseServicePropertiesMysql overwrites any union data inside the DatabaseServiceCreateOpenAPI_Properties as the provided DatabaseServicePropertiesMysql
-func (t *DatabaseServiceCreateOpenAPI_Properties) FromDatabaseServicePropertiesMysql(v DatabaseServicePropertiesMysql) error {
+// FromDatabaseServicePropertiesMysql overwrites any union data inside the DatabaseServiceCreateOpenapi_Properties as the provided DatabaseServicePropertiesMysql
+func (t *DatabaseServiceCreateOpenapi_Properties) FromDatabaseServicePropertiesMysql(v DatabaseServicePropertiesMysql) error {
 	b, err := runtime.JSONMarshal(v)
 	t.union = b
 	return err
 }
 
-// MergeDatabaseServicePropertiesMysql performs a merge with any union data inside the DatabaseServiceCreateOpenAPI_Properties, using the provided DatabaseServicePropertiesMysql
-func (t *DatabaseServiceCreateOpenAPI_Properties) MergeDatabaseServicePropertiesMysql(v DatabaseServicePropertiesMysql) error {
+// MergeDatabaseServicePropertiesMysql performs a merge with any union data inside the DatabaseServiceCreateOpenapi_Properties, using the provided DatabaseServicePropertiesMysql
+func (t *DatabaseServiceCreateOpenapi_Properties) MergeDatabaseServicePropertiesMysql(v DatabaseServicePropertiesMysql) error {
 	b, err := runtime.JSONMarshal(v)
 	if err != nil {
 		return err
@@ -8246,22 +8635,22 @@ func (t *DatabaseServiceCreateOpenAPI_Properties) MergeDatabaseServiceProperties
 	return err
 }
 
-// AsDatabaseServicePropertiesPg returns the union data inside the DatabaseServiceCreateOpenAPI_Properties as a DatabaseServicePropertiesPg
-func (t DatabaseServiceCreateOpenAPI_Properties) AsDatabaseServicePropertiesPg() (DatabaseServicePropertiesPg, error) {
+// AsDatabaseServicePropertiesPg returns the union data inside the DatabaseServiceCreateOpenapi_Properties as a DatabaseServicePropertiesPg
+func (t DatabaseServiceCreateOpenapi_Properties) AsDatabaseServicePropertiesPg() (DatabaseServicePropertiesPg, error) {
 	var body DatabaseServicePropertiesPg
 	err := runtime.JSONUnmarshal(t.union, &body)
 	return body, err
 }
 
-// FromDatabaseServicePropertiesPg overwrites any union data inside the DatabaseServiceCreateOpenAPI_Properties as the provided DatabaseServicePropertiesPg
-func (t *DatabaseServiceCreateOpenAPI_Properties) FromDatabaseServicePropertiesPg(v DatabaseServicePropertiesPg) error {
+// FromDatabaseServicePropertiesPg overwrites any union data inside the DatabaseServiceCreateOpenapi_Properties as the provided DatabaseServicePropertiesPg
+func (t *DatabaseServiceCreateOpenapi_Properties) FromDatabaseServicePropertiesPg(v DatabaseServicePropertiesPg) error {
 	b, err := runtime.JSONMarshal(v)
 	t.union = b
 	return err
 }
 
-// MergeDatabaseServicePropertiesPg performs a merge with any union data inside the DatabaseServiceCreateOpenAPI_Properties, using the provided DatabaseServicePropertiesPg
-func (t *DatabaseServiceCreateOpenAPI_Properties) MergeDatabaseServicePropertiesPg(v DatabaseServicePropertiesPg) error {
+// MergeDatabaseServicePropertiesPg performs a merge with any union data inside the DatabaseServiceCreateOpenapi_Properties, using the provided DatabaseServicePropertiesPg
+func (t *DatabaseServiceCreateOpenapi_Properties) MergeDatabaseServicePropertiesPg(v DatabaseServicePropertiesPg) error {
 	b, err := runtime.JSONMarshal(v)
 	if err != nil {
 		return err
@@ -8272,22 +8661,22 @@ func (t *DatabaseServiceCreateOpenAPI_Properties) MergeDatabaseServiceProperties
 	return err
 }
 
-// AsDatabaseServicePropertiesRedis returns the union data inside the DatabaseServiceCreateOpenAPI_Properties as a DatabaseServicePropertiesRedis
-func (t DatabaseServiceCreateOpenAPI_Properties) AsDatabaseServicePropertiesRedis() (DatabaseServicePropertiesRedis, error) {
+// AsDatabaseServicePropertiesRedis returns the union data inside the DatabaseServiceCreateOpenapi_Properties as a DatabaseServicePropertiesRedis
+func (t DatabaseServiceCreateOpenapi_Properties) AsDatabaseServicePropertiesRedis() (DatabaseServicePropertiesRedis, error) {
 	var body DatabaseServicePropertiesRedis
 	err := runtime.JSONUnmarshal(t.union, &body)
 	return body, err
 }
 
-// FromDatabaseServicePropertiesRedis overwrites any union data inside the DatabaseServiceCreateOpenAPI_Properties as the provided DatabaseServicePropertiesRedis
-func (t *DatabaseServiceCreateOpenAPI_Properties) FromDatabaseServicePropertiesRedis(v DatabaseServicePropertiesRedis) error {
+// FromDatabaseServicePropertiesRedis overwrites any union data inside the DatabaseServiceCreateOpenapi_Properties as the provided DatabaseServicePropertiesRedis
+func (t *DatabaseServiceCreateOpenapi_Properties) FromDatabaseServicePropertiesRedis(v DatabaseServicePropertiesRedis) error {
 	b, err := runtime.JSONMarshal(v)
 	t.union = b
 	return err
 }
 
-// MergeDatabaseServicePropertiesRedis performs a merge with any union data inside the DatabaseServiceCreateOpenAPI_Properties, using the provided DatabaseServicePropertiesRedis
-func (t *DatabaseServiceCreateOpenAPI_Properties) MergeDatabaseServicePropertiesRedis(v DatabaseServicePropertiesRedis) error {
+// MergeDatabaseServicePropertiesRedis performs a merge with any union data inside the DatabaseServiceCreateOpenapi_Properties, using the provided DatabaseServicePropertiesRedis
+func (t *DatabaseServiceCreateOpenapi_Properties) MergeDatabaseServicePropertiesRedis(v DatabaseServicePropertiesRedis) error {
 	b, err := runtime.JSONMarshal(v)
 	if err != nil {
 		return err
@@ -8298,22 +8687,22 @@ func (t *DatabaseServiceCreateOpenAPI_Properties) MergeDatabaseServiceProperties
 	return err
 }
 
-// AsDatabaseServicePropertiesOpensearch returns the union data inside the DatabaseServiceCreateOpenAPI_Properties as a DatabaseServicePropertiesOpensearch
-func (t DatabaseServiceCreateOpenAPI_Properties) AsDatabaseServicePropertiesOpensearch() (DatabaseServicePropertiesOpensearch, error) {
+// AsDatabaseServicePropertiesOpensearch returns the union data inside the DatabaseServiceCreateOpenapi_Properties as a DatabaseServicePropertiesOpensearch
+func (t DatabaseServiceCreateOpenapi_Properties) AsDatabaseServicePropertiesOpensearch() (DatabaseServicePropertiesOpensearch, error) {
 	var body DatabaseServicePropertiesOpensearch
 	err := runtime.JSONUnmarshal(t.union, &body)
 	return body, err
 }
 
-// FromDatabaseServicePropertiesOpensearch overwrites any union data inside the DatabaseServiceCreateOpenAPI_Properties as the provided DatabaseServicePropertiesOpensearch
-func (t *DatabaseServiceCreateOpenAPI_Properties) FromDatabaseServicePropertiesOpensearch(v DatabaseServicePropertiesOpensearch) error {
+// FromDatabaseServicePropertiesOpensearch overwrites any union data inside the DatabaseServiceCreateOpenapi_Properties as the provided DatabaseServicePropertiesOpensearch
+func (t *DatabaseServiceCreateOpenapi_Properties) FromDatabaseServicePropertiesOpensearch(v DatabaseServicePropertiesOpensearch) error {
 	b, err := runtime.JSONMarshal(v)
 	t.union = b
 	return err
 }
 
-// MergeDatabaseServicePropertiesOpensearch performs a merge with any union data inside the DatabaseServiceCreateOpenAPI_Properties, using the provided DatabaseServicePropertiesOpensearch
-func (t *DatabaseServiceCreateOpenAPI_Properties) MergeDatabaseServicePropertiesOpensearch(v DatabaseServicePropertiesOpensearch) error {
+// MergeDatabaseServicePropertiesOpensearch performs a merge with any union data inside the DatabaseServiceCreateOpenapi_Properties, using the provided DatabaseServicePropertiesOpensearch
+func (t *DatabaseServiceCreateOpenapi_Properties) MergeDatabaseServicePropertiesOpensearch(v DatabaseServicePropertiesOpensearch) error {
 	b, err := runtime.JSONMarshal(v)
 	if err != nil {
 		return err
@@ -8324,22 +8713,22 @@ func (t *DatabaseServiceCreateOpenAPI_Properties) MergeDatabaseServiceProperties
 	return err
 }
 
-// AsDatabaseServicePropertiesValkey returns the union data inside the DatabaseServiceCreateOpenAPI_Properties as a DatabaseServicePropertiesValkey
-func (t DatabaseServiceCreateOpenAPI_Properties) AsDatabaseServicePropertiesValkey() (DatabaseServicePropertiesValkey, error) {
+// AsDatabaseServicePropertiesValkey returns the union data inside the DatabaseServiceCreateOpenapi_Properties as a DatabaseServicePropertiesValkey
+func (t DatabaseServiceCreateOpenapi_Properties) AsDatabaseServicePropertiesValkey() (DatabaseServicePropertiesValkey, error) {
 	var body DatabaseServicePropertiesValkey
 	err := runtime.JSONUnmarshal(t.union, &body)
 	return body, err
 }
 
-// FromDatabaseServicePropertiesValkey overwrites any union data inside the DatabaseServiceCreateOpenAPI_Properties as the provided DatabaseServicePropertiesValkey
-func (t *DatabaseServiceCreateOpenAPI_Properties) FromDatabaseServicePropertiesValkey(v DatabaseServicePropertiesValkey) error {
+// FromDatabaseServicePropertiesValkey overwrites any union data inside the DatabaseServiceCreateOpenapi_Properties as the provided DatabaseServicePropertiesValkey
+func (t *DatabaseServiceCreateOpenapi_Properties) FromDatabaseServicePropertiesValkey(v DatabaseServicePropertiesValkey) error {
 	b, err := runtime.JSONMarshal(v)
 	t.union = b
 	return err
 }
 
-// MergeDatabaseServicePropertiesValkey performs a merge with any union data inside the DatabaseServiceCreateOpenAPI_Properties, using the provided DatabaseServicePropertiesValkey
-func (t *DatabaseServiceCreateOpenAPI_Properties) MergeDatabaseServicePropertiesValkey(v DatabaseServicePropertiesValkey) error {
+// MergeDatabaseServicePropertiesValkey performs a merge with any union data inside the DatabaseServiceCreateOpenapi_Properties, using the provided DatabaseServicePropertiesValkey
+func (t *DatabaseServiceCreateOpenapi_Properties) MergeDatabaseServicePropertiesValkey(v DatabaseServicePropertiesValkey) error {
 	b, err := runtime.JSONMarshal(v)
 	if err != nil {
 		return err
@@ -8350,32 +8739,32 @@ func (t *DatabaseServiceCreateOpenAPI_Properties) MergeDatabaseServiceProperties
 	return err
 }
 
-func (t DatabaseServiceCreateOpenAPI_Properties) MarshalJSON() ([]byte, error) {
+func (t DatabaseServiceCreateOpenapi_Properties) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *DatabaseServiceCreateOpenAPI_Properties) UnmarshalJSON(b []byte) error {
+func (t *DatabaseServiceCreateOpenapi_Properties) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
-// AsDatabaseServicePropertiesMysql returns the union data inside the DatabaseServiceModifyOpenAPI_Properties as a DatabaseServicePropertiesMysql
-func (t DatabaseServiceModifyOpenAPI_Properties) AsDatabaseServicePropertiesMysql() (DatabaseServicePropertiesMysql, error) {
+// AsDatabaseServicePropertiesMysql returns the union data inside the DatabaseServiceModifyOpenapi_Properties as a DatabaseServicePropertiesMysql
+func (t DatabaseServiceModifyOpenapi_Properties) AsDatabaseServicePropertiesMysql() (DatabaseServicePropertiesMysql, error) {
 	var body DatabaseServicePropertiesMysql
 	err := runtime.JSONUnmarshal(t.union, &body)
 	return body, err
 }
 
-// FromDatabaseServicePropertiesMysql overwrites any union data inside the DatabaseServiceModifyOpenAPI_Properties as the provided DatabaseServicePropertiesMysql
-func (t *DatabaseServiceModifyOpenAPI_Properties) FromDatabaseServicePropertiesMysql(v DatabaseServicePropertiesMysql) error {
+// FromDatabaseServicePropertiesMysql overwrites any union data inside the DatabaseServiceModifyOpenapi_Properties as the provided DatabaseServicePropertiesMysql
+func (t *DatabaseServiceModifyOpenapi_Properties) FromDatabaseServicePropertiesMysql(v DatabaseServicePropertiesMysql) error {
 	b, err := runtime.JSONMarshal(v)
 	t.union = b
 	return err
 }
 
-// MergeDatabaseServicePropertiesMysql performs a merge with any union data inside the DatabaseServiceModifyOpenAPI_Properties, using the provided DatabaseServicePropertiesMysql
-func (t *DatabaseServiceModifyOpenAPI_Properties) MergeDatabaseServicePropertiesMysql(v DatabaseServicePropertiesMysql) error {
+// MergeDatabaseServicePropertiesMysql performs a merge with any union data inside the DatabaseServiceModifyOpenapi_Properties, using the provided DatabaseServicePropertiesMysql
+func (t *DatabaseServiceModifyOpenapi_Properties) MergeDatabaseServicePropertiesMysql(v DatabaseServicePropertiesMysql) error {
 	b, err := runtime.JSONMarshal(v)
 	if err != nil {
 		return err
@@ -8386,22 +8775,22 @@ func (t *DatabaseServiceModifyOpenAPI_Properties) MergeDatabaseServiceProperties
 	return err
 }
 
-// AsDatabaseServicePropertiesPg returns the union data inside the DatabaseServiceModifyOpenAPI_Properties as a DatabaseServicePropertiesPg
-func (t DatabaseServiceModifyOpenAPI_Properties) AsDatabaseServicePropertiesPg() (DatabaseServicePropertiesPg, error) {
+// AsDatabaseServicePropertiesPg returns the union data inside the DatabaseServiceModifyOpenapi_Properties as a DatabaseServicePropertiesPg
+func (t DatabaseServiceModifyOpenapi_Properties) AsDatabaseServicePropertiesPg() (DatabaseServicePropertiesPg, error) {
 	var body DatabaseServicePropertiesPg
 	err := runtime.JSONUnmarshal(t.union, &body)
 	return body, err
 }
 
-// FromDatabaseServicePropertiesPg overwrites any union data inside the DatabaseServiceModifyOpenAPI_Properties as the provided DatabaseServicePropertiesPg
-func (t *DatabaseServiceModifyOpenAPI_Properties) FromDatabaseServicePropertiesPg(v DatabaseServicePropertiesPg) error {
+// FromDatabaseServicePropertiesPg overwrites any union data inside the DatabaseServiceModifyOpenapi_Properties as the provided DatabaseServicePropertiesPg
+func (t *DatabaseServiceModifyOpenapi_Properties) FromDatabaseServicePropertiesPg(v DatabaseServicePropertiesPg) error {
 	b, err := runtime.JSONMarshal(v)
 	t.union = b
 	return err
 }
 
-// MergeDatabaseServicePropertiesPg performs a merge with any union data inside the DatabaseServiceModifyOpenAPI_Properties, using the provided DatabaseServicePropertiesPg
-func (t *DatabaseServiceModifyOpenAPI_Properties) MergeDatabaseServicePropertiesPg(v DatabaseServicePropertiesPg) error {
+// MergeDatabaseServicePropertiesPg performs a merge with any union data inside the DatabaseServiceModifyOpenapi_Properties, using the provided DatabaseServicePropertiesPg
+func (t *DatabaseServiceModifyOpenapi_Properties) MergeDatabaseServicePropertiesPg(v DatabaseServicePropertiesPg) error {
 	b, err := runtime.JSONMarshal(v)
 	if err != nil {
 		return err
@@ -8412,22 +8801,22 @@ func (t *DatabaseServiceModifyOpenAPI_Properties) MergeDatabaseServiceProperties
 	return err
 }
 
-// AsDatabaseServicePropertiesRedis returns the union data inside the DatabaseServiceModifyOpenAPI_Properties as a DatabaseServicePropertiesRedis
-func (t DatabaseServiceModifyOpenAPI_Properties) AsDatabaseServicePropertiesRedis() (DatabaseServicePropertiesRedis, error) {
+// AsDatabaseServicePropertiesRedis returns the union data inside the DatabaseServiceModifyOpenapi_Properties as a DatabaseServicePropertiesRedis
+func (t DatabaseServiceModifyOpenapi_Properties) AsDatabaseServicePropertiesRedis() (DatabaseServicePropertiesRedis, error) {
 	var body DatabaseServicePropertiesRedis
 	err := runtime.JSONUnmarshal(t.union, &body)
 	return body, err
 }
 
-// FromDatabaseServicePropertiesRedis overwrites any union data inside the DatabaseServiceModifyOpenAPI_Properties as the provided DatabaseServicePropertiesRedis
-func (t *DatabaseServiceModifyOpenAPI_Properties) FromDatabaseServicePropertiesRedis(v DatabaseServicePropertiesRedis) error {
+// FromDatabaseServicePropertiesRedis overwrites any union data inside the DatabaseServiceModifyOpenapi_Properties as the provided DatabaseServicePropertiesRedis
+func (t *DatabaseServiceModifyOpenapi_Properties) FromDatabaseServicePropertiesRedis(v DatabaseServicePropertiesRedis) error {
 	b, err := runtime.JSONMarshal(v)
 	t.union = b
 	return err
 }
 
-// MergeDatabaseServicePropertiesRedis performs a merge with any union data inside the DatabaseServiceModifyOpenAPI_Properties, using the provided DatabaseServicePropertiesRedis
-func (t *DatabaseServiceModifyOpenAPI_Properties) MergeDatabaseServicePropertiesRedis(v DatabaseServicePropertiesRedis) error {
+// MergeDatabaseServicePropertiesRedis performs a merge with any union data inside the DatabaseServiceModifyOpenapi_Properties, using the provided DatabaseServicePropertiesRedis
+func (t *DatabaseServiceModifyOpenapi_Properties) MergeDatabaseServicePropertiesRedis(v DatabaseServicePropertiesRedis) error {
 	b, err := runtime.JSONMarshal(v)
 	if err != nil {
 		return err
@@ -8438,22 +8827,22 @@ func (t *DatabaseServiceModifyOpenAPI_Properties) MergeDatabaseServiceProperties
 	return err
 }
 
-// AsDatabaseServicePropertiesOpensearch returns the union data inside the DatabaseServiceModifyOpenAPI_Properties as a DatabaseServicePropertiesOpensearch
-func (t DatabaseServiceModifyOpenAPI_Properties) AsDatabaseServicePropertiesOpensearch() (DatabaseServicePropertiesOpensearch, error) {
+// AsDatabaseServicePropertiesOpensearch returns the union data inside the DatabaseServiceModifyOpenapi_Properties as a DatabaseServicePropertiesOpensearch
+func (t DatabaseServiceModifyOpenapi_Properties) AsDatabaseServicePropertiesOpensearch() (DatabaseServicePropertiesOpensearch, error) {
 	var body DatabaseServicePropertiesOpensearch
 	err := runtime.JSONUnmarshal(t.union, &body)
 	return body, err
 }
 
-// FromDatabaseServicePropertiesOpensearch overwrites any union data inside the DatabaseServiceModifyOpenAPI_Properties as the provided DatabaseServicePropertiesOpensearch
-func (t *DatabaseServiceModifyOpenAPI_Properties) FromDatabaseServicePropertiesOpensearch(v DatabaseServicePropertiesOpensearch) error {
+// FromDatabaseServicePropertiesOpensearch overwrites any union data inside the DatabaseServiceModifyOpenapi_Properties as the provided DatabaseServicePropertiesOpensearch
+func (t *DatabaseServiceModifyOpenapi_Properties) FromDatabaseServicePropertiesOpensearch(v DatabaseServicePropertiesOpensearch) error {
 	b, err := runtime.JSONMarshal(v)
 	t.union = b
 	return err
 }
 
-// MergeDatabaseServicePropertiesOpensearch performs a merge with any union data inside the DatabaseServiceModifyOpenAPI_Properties, using the provided DatabaseServicePropertiesOpensearch
-func (t *DatabaseServiceModifyOpenAPI_Properties) MergeDatabaseServicePropertiesOpensearch(v DatabaseServicePropertiesOpensearch) error {
+// MergeDatabaseServicePropertiesOpensearch performs a merge with any union data inside the DatabaseServiceModifyOpenapi_Properties, using the provided DatabaseServicePropertiesOpensearch
+func (t *DatabaseServiceModifyOpenapi_Properties) MergeDatabaseServicePropertiesOpensearch(v DatabaseServicePropertiesOpensearch) error {
 	b, err := runtime.JSONMarshal(v)
 	if err != nil {
 		return err
@@ -8464,22 +8853,22 @@ func (t *DatabaseServiceModifyOpenAPI_Properties) MergeDatabaseServiceProperties
 	return err
 }
 
-// AsDatabaseServicePropertiesValkey returns the union data inside the DatabaseServiceModifyOpenAPI_Properties as a DatabaseServicePropertiesValkey
-func (t DatabaseServiceModifyOpenAPI_Properties) AsDatabaseServicePropertiesValkey() (DatabaseServicePropertiesValkey, error) {
+// AsDatabaseServicePropertiesValkey returns the union data inside the DatabaseServiceModifyOpenapi_Properties as a DatabaseServicePropertiesValkey
+func (t DatabaseServiceModifyOpenapi_Properties) AsDatabaseServicePropertiesValkey() (DatabaseServicePropertiesValkey, error) {
 	var body DatabaseServicePropertiesValkey
 	err := runtime.JSONUnmarshal(t.union, &body)
 	return body, err
 }
 
-// FromDatabaseServicePropertiesValkey overwrites any union data inside the DatabaseServiceModifyOpenAPI_Properties as the provided DatabaseServicePropertiesValkey
-func (t *DatabaseServiceModifyOpenAPI_Properties) FromDatabaseServicePropertiesValkey(v DatabaseServicePropertiesValkey) error {
+// FromDatabaseServicePropertiesValkey overwrites any union data inside the DatabaseServiceModifyOpenapi_Properties as the provided DatabaseServicePropertiesValkey
+func (t *DatabaseServiceModifyOpenapi_Properties) FromDatabaseServicePropertiesValkey(v DatabaseServicePropertiesValkey) error {
 	b, err := runtime.JSONMarshal(v)
 	t.union = b
 	return err
 }
 
-// MergeDatabaseServicePropertiesValkey performs a merge with any union data inside the DatabaseServiceModifyOpenAPI_Properties, using the provided DatabaseServicePropertiesValkey
-func (t *DatabaseServiceModifyOpenAPI_Properties) MergeDatabaseServicePropertiesValkey(v DatabaseServicePropertiesValkey) error {
+// MergeDatabaseServicePropertiesValkey performs a merge with any union data inside the DatabaseServiceModifyOpenapi_Properties, using the provided DatabaseServicePropertiesValkey
+func (t *DatabaseServiceModifyOpenapi_Properties) MergeDatabaseServicePropertiesValkey(v DatabaseServicePropertiesValkey) error {
 	b, err := runtime.JSONMarshal(v)
 	if err != nil {
 		return err
@@ -8490,12 +8879,12 @@ func (t *DatabaseServiceModifyOpenAPI_Properties) MergeDatabaseServiceProperties
 	return err
 }
 
-func (t DatabaseServiceModifyOpenAPI_Properties) MarshalJSON() ([]byte, error) {
+func (t DatabaseServiceModifyOpenapi_Properties) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *DatabaseServiceModifyOpenAPI_Properties) UnmarshalJSON(b []byte) error {
+func (t *DatabaseServiceModifyOpenapi_Properties) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
