@@ -1,3 +1,3 @@
 package upcloud
 
-const specVersion = "0.0.117"
+const specVersion = "0.0.118"

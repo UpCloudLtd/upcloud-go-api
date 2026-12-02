@@ -7,8 +7,8 @@ import (
 	"net/http"
 )
 
-const requestSweepSpecVersion = "0.0.117"
-const requestSweepSpecSHA256 = "4cfb024df881077c8de58ab71ab6d42b8000c986259b405685a6d7ddf5a4ae21"
+const requestSweepSpecVersion = "0.0.118"
+const requestSweepSpecSHA256 = "a185e744c9e7152f5e9ce310ab08749dfb89d991a195101451ec4d6ea6d4dbcd"
 
 const requestSweepOperationCount = 538
 

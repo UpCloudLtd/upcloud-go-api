@@ -14,7 +14,7 @@
       "name": "MIT",
       "url": "https://spdx.org/licenses/MIT.html"
     },
-    "version": "0.0.117"
+    "version": "0.0.118"
   },
   "servers": [
     {
@@ -13953,7 +13953,7 @@
           "container-registry"
         ],
         "summary": "Restart service",
-        "description": "Restarts the container registry service. On a running service this triggers a rolling restart; on a failed service it re-runs reconciliation to recover.",
+        "description": "Restarts the container registry service. On a running service this triggers a rolling restart; on a failed service it re-runs reconciliation to recover; on a stopped service it starts it again.",
         "operationId": "restartContainerRegistry",
         "parameters": [
           {
@@ -37032,6 +37032,20 @@
             ],
             "description": "Chooses the algorithm for encrypting passwords."
           },
+          "pg_cron": {
+            "type": "object",
+            "properties": {
+              "max_running_jobs": {
+                "type": "integer",
+                "title": "cron.max_running_jobs",
+                "maximum": 287,
+                "minimum": 1,
+                "description": "Maximum number of pg_cron jobs that can run concurrently. Only applied to services with the granite service architecture; legacy services accept the value but do not apply it. When omitted, PostgreSQL applies the pg_cron default for the active scheduler mode. Must not exceed max_worker_processes minus one. Changing this parameter causes a service restart."
+              }
+            },
+            "additionalProperties": false,
+            "description": "System-wide settings for the pg_cron extension"
+          },
           "pg_partman_bgw_interval": {
             "type": "integer",
             "maximum": 604800,
@@ -37397,7 +37411,8 @@
               "15",
               "16",
               "17",
-              "18"
+              "18",
+              "19"
             ]
           },
           "wal_sender_timeout": {
@@ -39755,6 +39770,18 @@
               "volatile-lfu",
               "allkeys-lfu"
             ]
+          },
+          "valkey_modules_enabled": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "json",
+                "bloom",
+                "search"
+              ]
+            },
+            "description": "Modules loaded by the service. `json` is available on all versions, `bloom` and `search` require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes."
           },
           "valkey_notify_keyspace_events": {
             "type": "string",
@@ -43671,19 +43698,19 @@
           },
           "current": {
             "type": "integer",
-            "format": "int32",
+            "format": "int64",
             "description": "The current progress value.",
             "example": 45
           },
           "max": {
             "type": "integer",
-            "format": "int32",
+            "format": "int64",
             "description": "The maximum value for the progress range.",
             "example": 100
           },
           "min": {
             "type": "integer",
-            "format": "int32",
+            "format": "int64",
             "description": "The minimum value for the progress range.",
             "example": 0
           },
@@ -57266,6 +57293,7 @@
           "deleting",
           "deleted",
           "failed",
+          "stopped",
           "unknown"
         ],
         "description": "Customer-facing operational state of the service",
@@ -57518,6 +57546,14 @@
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
+          "configured_status": {
+            "type": "string",
+            "enum": [
+              "started",
+              "stopped"
+            ],
+            "description": "Set to started to start a registry the platform stopped, for example when the account ran out of credit. A registry cannot be stopped, so stopped is refused."
+          },
           "tier": {
             "$ref": "#/components/schemas/containerRegistryTier"
           },

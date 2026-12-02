@@ -1561,6 +1561,7 @@ const (
 	DatabaseServicePropertiesPgVersionN16 DatabaseServicePropertiesPgVersion = "16"
 	DatabaseServicePropertiesPgVersionN17 DatabaseServicePropertiesPgVersion = "17"
 	DatabaseServicePropertiesPgVersionN18 DatabaseServicePropertiesPgVersion = "18"
+	DatabaseServicePropertiesPgVersionN19 DatabaseServicePropertiesPgVersion = "19"
 )
 
 // Valid indicates whether the value is a known member of the DatabaseServicePropertiesPgVersion enum.
@@ -1573,6 +1574,8 @@ func (e DatabaseServicePropertiesPgVersion) Valid() bool {
 	case DatabaseServicePropertiesPgVersionN17:
 		return true
 	case DatabaseServicePropertiesPgVersionN18:
+		return true
+	case DatabaseServicePropertiesPgVersionN19:
 		return true
 	default:
 		return false
@@ -1750,6 +1753,27 @@ func (e DatabaseServicePropertiesValkeyValkeyMaxmemoryPolicy) Valid() bool {
 	case DatabaseServicePropertiesValkeyValkeyMaxmemoryPolicyVolatileRandom:
 		return true
 	case DatabaseServicePropertiesValkeyValkeyMaxmemoryPolicyVolatileTtl:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DatabaseServicePropertiesValkeyValkeyModulesEnabled.
+const (
+	DatabaseServicePropertiesValkeyValkeyModulesEnabledBloom  DatabaseServicePropertiesValkeyValkeyModulesEnabled = "bloom"
+	DatabaseServicePropertiesValkeyValkeyModulesEnabledJson   DatabaseServicePropertiesValkeyValkeyModulesEnabled = "json"
+	DatabaseServicePropertiesValkeyValkeyModulesEnabledSearch DatabaseServicePropertiesValkeyValkeyModulesEnabled = "search"
+)
+
+// Valid indicates whether the value is a known member of the DatabaseServicePropertiesValkeyValkeyModulesEnabled enum.
+func (e DatabaseServicePropertiesValkeyValkeyModulesEnabled) Valid() bool {
+	switch e {
+	case DatabaseServicePropertiesValkeyValkeyModulesEnabledBloom:
+		return true
+	case DatabaseServicePropertiesValkeyValkeyModulesEnabledJson:
+		return true
+	case DatabaseServicePropertiesValkeyValkeyModulesEnabledSearch:
 		return true
 	default:
 		return false
@@ -2697,17 +2721,17 @@ type DatabaseNodeProgressUpdateResponse struct {
 	// Current The current progress value.
 	//
 	// Example: 45
-	Current *int32 `json:"current,omitempty"`
+	Current *int64 `json:"current,omitempty"`
 
 	// Max The maximum value for the progress range.
 	//
 	// Example: 100
-	Max *int32 `json:"max,omitempty"`
+	Max *int64 `json:"max,omitempty"`
 
 	// Min The minimum value for the progress range.
 	//
 	// Example: 0
-	Min *int32 `json:"min,omitempty"`
+	Min *int64 `json:"min,omitempty"`
 
 	// Phase The current node progress.
 	//
@@ -6168,6 +6192,12 @@ type DatabaseServicePropertiesPg struct {
 	// PasswordEncryption Chooses the algorithm for encrypting passwords.
 	PasswordEncryption nullable.Nullable[DatabaseServicePropertiesPgPasswordEncryption] `json:"password_encryption,omitempty"`
 
+	// PgCron System-wide settings for the pg_cron extension
+	PgCron *struct {
+		// MaxRunningJobs Maximum number of pg_cron jobs that can run concurrently. Only applied to services with the granite service architecture; legacy services accept the value but do not apply it. When omitted, PostgreSQL applies the pg_cron default for the active scheduler mode. Must not exceed max_worker_processes minus one. Changing this parameter causes a service restart.
+		MaxRunningJobs *int `json:"max_running_jobs,omitempty"`
+	} `json:"pg_cron,omitempty"`
+
 	// PgPartmanBgwInterval Sets the time interval in seconds to run pg_partman's scheduled tasks. The default is `3600`.
 	PgPartmanBgwInterval *int `json:"pg_partman_bgw_interval,omitempty"`
 
@@ -6509,11 +6539,14 @@ type DatabaseServicePropertiesValkey struct {
 	ValkeyHotkeysWindowSeconds *int `json:"valkey_hotkeys_window_seconds,omitempty"`
 
 	// ValkeyIoThreads Set Valkey IO thread count. On Valkey 9.0 and later, changes are applied without a restart. On Valkey 8.1, changing this replaces the service nodes.
-	ValkeyIoThreads            *int                                                                    `json:"valkey_io_threads,omitempty"`
-	ValkeyLfuDecayTime         *int                                                                    `json:"valkey_lfu_decay_time,omitempty"`
-	ValkeyLfuLogFactor         *int                                                                    `json:"valkey_lfu_log_factor,omitempty"`
-	ValkeyMaxmemoryPolicy      nullable.Nullable[DatabaseServicePropertiesValkeyValkeyMaxmemoryPolicy] `json:"valkey_maxmemory_policy,omitempty"`
-	ValkeyNotifyKeyspaceEvents *string                                                                 `json:"valkey_notify_keyspace_events,omitempty"`
+	ValkeyIoThreads       *int                                                                    `json:"valkey_io_threads,omitempty"`
+	ValkeyLfuDecayTime    *int                                                                    `json:"valkey_lfu_decay_time,omitempty"`
+	ValkeyLfuLogFactor    *int                                                                    `json:"valkey_lfu_log_factor,omitempty"`
+	ValkeyMaxmemoryPolicy nullable.Nullable[DatabaseServicePropertiesValkeyValkeyMaxmemoryPolicy] `json:"valkey_maxmemory_policy,omitempty"`
+
+	// ValkeyModulesEnabled Modules loaded by the service. `json` is available on all versions, `bloom` and `search` require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+	ValkeyModulesEnabled       *[]DatabaseServicePropertiesValkeyValkeyModulesEnabled `json:"valkey_modules_enabled,omitempty"`
+	ValkeyNotifyKeyspaceEvents *string                                                `json:"valkey_notify_keyspace_events,omitempty"`
 
 	// ValkeyNumberOfDatabases Set number of Valkey databases. Changing this will cause a restart of the Valkey service.
 	ValkeyNumberOfDatabases *int `json:"valkey_number_of_databases,omitempty"`
@@ -6536,6 +6569,9 @@ type DatabaseServicePropertiesValkeyValkeyAclChannelsDefault string
 
 // DatabaseServicePropertiesValkeyValkeyMaxmemoryPolicy defines model for DatabaseServicePropertiesValkey.ValkeyMaxmemoryPolicy.
 type DatabaseServicePropertiesValkeyValkeyMaxmemoryPolicy string
+
+// DatabaseServicePropertiesValkeyValkeyModulesEnabled defines model for DatabaseServicePropertiesValkey.ValkeyModulesEnabled.
+type DatabaseServicePropertiesValkeyValkeyModulesEnabled string
 
 // DatabaseServicePropertiesValkeyValkeyPersistence Controls whether Valkey writes RDB dumps to disk. With `rdb`, RDB dumps are written for backups on the backup schedule and, if `frequent_snapshots` is enabled, every 10 minutes so the service can recover recent data after a restart. With `off`, no RDB dumps are written at all: backups and forking are unavailable, `frequent_snapshots` and `backup_hour`/`backup_minute` have no effect, and all data is lost if the service restarts or is powered off.
 type DatabaseServicePropertiesValkeyValkeyPersistence string
