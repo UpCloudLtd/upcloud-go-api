@@ -8,6 +8,21 @@ It will be merged into the root `CHANGELOG.md` when v9 becomes stable and lands 
 
 ## [Unreleased]
 
+## [9.0.0-alpha.0.0.118.0] - 2026-12-03
+
+### Added
+
+- container registry: `ContainerRegistryServiceModify.ConfiguredStatus` can be set to `started` to start a registry that the platform has stopped, for example when the account ran out of credits.
+- container registry: `ContainerRegistryOperationalStateStopped` operational state.
+- managed database: PostgreSQL version `19`.
+- managed database: `DatabaseServicePropertiesPg.PgCron.MaxRunningJobs` to configure the maximum number of concurrently running pg_cron jobs.
+- managed database: `DatabaseServicePropertiesValkey.ValkeyModulesEnabled` to enable the `json`, `bloom` and `search` Valkey modules.
+
+### Changed
+
+- **Breaking**, managed database: `DatabaseNodeProgressUpdateResponse.Current`, `Max` and `Min` change from `*int32` to `*int64`.
+- container registry: restarting a stopped registry with `RestartContainerRegistry` starts it again.
+
 ## [9.0.0-alpha.0.0.117.0] - 2026-12-01
 
 ### Changed
@@ -27,3 +42,8 @@ It will be merged into the root `CHANGELOG.md` when v9 becomes stable and lands 
 ### Changed
 
 - Initial v9 alpha release.
+
+[Unreleased]: https://github.com/UpCloudLtd/upcloud-go-api/compare/v9.0.0-alpha.0.0.118.0...HEAD
+[9.0.0-alpha.0.0.118.0]: https://github.com/UpCloudLtd/upcloud-go-api/compare/v9.0.0-alpha.0.0.117.0...v9.0.0-alpha.0.0.118.0
+[9.0.0-alpha.0.0.117.0]: https://github.com/UpCloudLtd/upcloud-go-api/compare/v9.0.0-alpha.0.0.108.0...v9.0.0-alpha.0.0.117.0
+[9.0.0-alpha.0.0.108.0]: https://github.com/UpCloudLtd/upcloud-go-api/releases/tag/v9.0.0-alpha.0.0.108.0
