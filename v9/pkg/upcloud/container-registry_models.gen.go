@@ -129,6 +129,7 @@ const (
 	ContainerRegistryOperationalStateSettingUpPublicAccess  ContainerRegistryOperationalState = "setting-up-public-access"
 	ContainerRegistryOperationalStateSettingUpRegistry      ContainerRegistryOperationalState = "setting-up-registry"
 	ContainerRegistryOperationalStateSettingUpStorage       ContainerRegistryOperationalState = "setting-up-storage"
+	ContainerRegistryOperationalStateStopped                ContainerRegistryOperationalState = "stopped"
 	ContainerRegistryOperationalStateUnknown                ContainerRegistryOperationalState = "unknown"
 	ContainerRegistryOperationalStateUpdating               ContainerRegistryOperationalState = "updating"
 )
@@ -159,6 +160,8 @@ func (e ContainerRegistryOperationalState) Valid() bool {
 	case ContainerRegistryOperationalStateSettingUpRegistry:
 		return true
 	case ContainerRegistryOperationalStateSettingUpStorage:
+		return true
+	case ContainerRegistryOperationalStateStopped:
 		return true
 	case ContainerRegistryOperationalStateUnknown:
 		return true
@@ -289,6 +292,24 @@ func (e ContainerRegistryServiceEventsResponseEventsStatus) Valid() bool {
 	case ContainerRegistryServiceEventsResponseEventsStatusFailure:
 		return true
 	case ContainerRegistryServiceEventsResponseEventsStatusSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ContainerRegistryServiceModifyConfiguredStatus.
+const (
+	ContainerRegistryServiceModifyConfiguredStatusStarted ContainerRegistryServiceModifyConfiguredStatus = "started"
+	ContainerRegistryServiceModifyConfiguredStatusStopped ContainerRegistryServiceModifyConfiguredStatus = "stopped"
+)
+
+// Valid indicates whether the value is a known member of the ContainerRegistryServiceModifyConfiguredStatus enum.
+func (e ContainerRegistryServiceModifyConfiguredStatus) Valid() bool {
+	switch e {
+	case ContainerRegistryServiceModifyConfiguredStatusStarted:
+		return true
+	case ContainerRegistryServiceModifyConfiguredStatusStopped:
 		return true
 	default:
 		return false
@@ -998,6 +1019,9 @@ type ContainerRegistryServiceListResponse struct {
 //
 // Example: {"labels":[{"key":"env","value":"prod"},{"key":"criticality","value":"high"}],"properties":{"anonymous_pulls_allowed":true},"tier":"pro_beta"}
 type ContainerRegistryServiceModify struct {
+	// ConfiguredStatus Set to started to start a registry the platform stopped, for example when the account ran out of credit. A registry cannot be stopped, so stopped is refused.
+	ConfiguredStatus *ContainerRegistryServiceModifyConfiguredStatus `json:"configured_status,omitempty"`
+
 	// Labels Replace the labels list. Send an empty array to clear all labels.
 	Labels *[]struct {
 		Key   string `json:"key"`
@@ -1022,6 +1046,9 @@ type ContainerRegistryServiceModify struct {
 	// Tier Service tier. Which of these are currently available is decided by the plan catalogue; an unavailable tier is rejected at validation.
 	Tier *ContainerRegistryTier `json:"tier,omitempty"`
 }
+
+// ContainerRegistryServiceModifyConfiguredStatus Set to started to start a registry the platform stopped, for example when the account ran out of credit. A registry cannot be stopped, so stopped is refused.
+type ContainerRegistryServiceModifyConfiguredStatus string
 
 // ContainerRegistryStorageSyncResponse defines model for containerRegistryStorageSyncResponse.
 type ContainerRegistryStorageSyncResponse struct {

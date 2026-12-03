@@ -288,7 +288,7 @@ type ContainerRegistryClientInterface interface {
 
 	// RestartContainerRegistry Restart service
 	//
-	// Restarts the container registry service. On a running service this triggers a rolling restart; on a failed service it re-runs reconciliation to recover.
+	// Restarts the container registry service. On a running service this triggers a rolling restart; on a failed service it re-runs reconciliation to recover; on a stopped service it starts it again.
 	//
 	// Corresponds with POST /1.3/container-registry/{uuid}/restart (the `RestartContainerRegistry` operationId).
 	RestartContainerRegistry(ctx context.Context, uuid RestartContainerRegistryUuid, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -1054,7 +1054,7 @@ func (c *Client) TagContainerRegistryDigest(ctx context.Context, uuid TagContain
 
 // RestartContainerRegistry Restart service
 //
-// Restarts the container registry service. On a running service this triggers a rolling restart; on a failed service it re-runs reconciliation to recover.
+// Restarts the container registry service. On a running service this triggers a rolling restart; on a failed service it re-runs reconciliation to recover; on a stopped service it starts it again.
 //
 // Corresponds with POST /1.3/container-registry/{uuid}/restart (the `RestartContainerRegistry` operationId).
 func (c *Client) RestartContainerRegistry(ctx context.Context, uuid RestartContainerRegistryUuid, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3658,7 +3658,7 @@ type ContainerRegistryClientWithResponsesInterface interface {
 
 	// RestartContainerRegistryWithResponse Restart service
 	//
-	// Restarts the container registry service. On a running service this triggers a rolling restart; on a failed service it re-runs reconciliation to recover.
+	// Restarts the container registry service. On a running service this triggers a rolling restart; on a failed service it re-runs reconciliation to recover; on a stopped service it starts it again.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -6306,7 +6306,7 @@ func (c *ClientWithResponses) TagContainerRegistryDigestWithResponse(ctx context
 
 // RestartContainerRegistryWithResponse Restart service
 //
-// Restarts the container registry service. On a running service this triggers a rolling restart; on a failed service it re-runs reconciliation to recover.
+// Restarts the container registry service. On a running service this triggers a rolling restart; on a failed service it re-runs reconciliation to recover; on a stopped service it starts it again.
 //
 // Returns a wrapper object for the known response body format(s).
 //
