@@ -14,7 +14,7 @@
       "name": "MIT",
       "url": "https://spdx.org/licenses/MIT.html"
     },
-    "version": "0.0.118"
+    "version": "0.0.119"
   },
   "servers": [
     {
@@ -411,6 +411,692 @@
         },
         "x-upcloud-visibility": "public"
       }
+    },
+    "/1.3/external/cdn": {
+      "get": {
+        "tags": [
+          "external-cdn"
+        ],
+        "summary": "List CDNs",
+        "description": "Returns your CDNs. Results can be searched by name, paginated, and sorted by creation time. Returns 400 `INVALID_REQUEST` for an invalid `sort`.\n",
+        "operationId": "listCDNs",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/externalCdnListQ"
+          },
+          {
+            "$ref": "#/components/parameters/externalCdnListLimit"
+          },
+          {
+            "$ref": "#/components/parameters/externalCdnListOffset"
+          },
+          {
+            "$ref": "#/components/parameters/externalCdnListSort"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/externalCdnListCDNs200"
+          },
+          "400": {
+            "$ref": "#/components/responses/externalCdnBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/externalCdnUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/externalCdnCdnForbidden"
+          },
+          "default": {
+            "$ref": "#/components/responses/externalCdnDefaultError"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "external-cdn"
+        ],
+        "summary": "Create a CDN",
+        "description": "Creates a CDN and returns its effective configuration, including defaults for omitted fields. Unknown fields\nare rejected. `hostname_prefix` and `tier` cannot be changed later. Including `hostnames` creates the final CDN\nin one request; when a hostname cannot be added, nothing is created.\n\nReturns 409 `CONFLICT` when `hostname_prefix` is in use, including on a retry after a lost response; list the\nCDNs to find the one created. Returns 409 `CDN_HOSTNAME_ALREADY_REGISTERED` or\n`CDN_HOSTNAME_OWNED_BY_ANOTHER_ACCOUNT` for a hostname registered elsewhere, 400 `CDN_HOSTNAME_INVALID` or\n`INVALID_REQUEST` for invalid input, 402 `INSUFFICIENT_CREDITS`, 403 `CDN_ZONE_QUOTA_EXCEEDED`, and 403\n`CDN_TIER_NOT_AVAILABLE` for the `high-volume` tier unless it is enabled for your account.\n",
+        "operationId": "createCDN",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/externalCdnCreateCDN"
+        },
+        "responses": {
+          "201": {
+            "$ref": "#/components/responses/externalCdnCreateCDN201"
+          },
+          "400": {
+            "$ref": "#/components/responses/externalCdnBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/externalCdnUnauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/externalCdnCreateCDN402"
+          },
+          "403": {
+            "$ref": "#/components/responses/externalCdnCreateCDN403"
+          },
+          "409": {
+            "$ref": "#/components/responses/externalCdnConflict"
+          },
+          "default": {
+            "$ref": "#/components/responses/externalCdnDefaultError"
+          }
+        }
+      }
+    },
+    "/1.3/external/cdn/{id}": {
+      "get": {
+        "tags": [
+          "external-cdn"
+        ],
+        "summary": "Get a CDN",
+        "description": "Returns the CDN identified by `{id}`, including its effective configuration and system hostname. Returns\n404 `CDN_NOT_FOUND` for an unknown CDN.\n",
+        "operationId": "getCDN",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/externalCdnGetCDN200"
+          },
+          "401": {
+            "$ref": "#/components/responses/externalCdnUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/externalCdnCdnForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/externalCdnNotFound"
+          },
+          "default": {
+            "$ref": "#/components/responses/externalCdnDefaultError"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "external-cdn"
+        ],
+        "summary": "Delete a CDN",
+        "description": "Deletes the CDN identified by `{id}`. Returns 404 `CDN_NOT_FOUND` for an unknown or already deleted CDN.\n",
+        "operationId": "deleteCDN",
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/externalCdnDeleteCDN204"
+          },
+          "401": {
+            "$ref": "#/components/responses/externalCdnUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/externalCdnCdnForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/externalCdnNotFound"
+          },
+          "default": {
+            "$ref": "#/components/responses/externalCdnDefaultError"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "external-cdn"
+        ],
+        "summary": "Modify a CDN",
+        "description": "Modifies the CDN identified by `{id}` using JSON Merge Patch semantics: omitted fields remain unchanged,\n`null` clears `host_header` and is not accepted elsewhere, and a supplied array replaces the whole array. At\nleast one field is required. Unknown fields are rejected. Hostnames change through the hostname endpoints, and\n`hostname_prefix` and `tier` cannot be changed. Returns 400 `INVALID_REQUEST` for invalid input and 404\n`CDN_NOT_FOUND` for an unknown CDN.\n",
+        "operationId": "modifyCDN",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/externalCdnModifyCDN"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/externalCdnModifyCDN200"
+          },
+          "400": {
+            "$ref": "#/components/responses/externalCdnBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/externalCdnUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/externalCdnCdnForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/externalCdnNotFound"
+          },
+          "default": {
+            "$ref": "#/components/responses/externalCdnDefaultError"
+          }
+        }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/externalCdnCdnId"
+        }
+      ]
+    },
+    "/1.3/external/cdn/{id}/purge": {
+      "post": {
+        "tags": [
+          "external-cdn"
+        ],
+        "summary": "Purge the CDN cache",
+        "description": "Purges everything in the CDN cache. The request body is optional; when sent, it is an empty object. Unknown\nfields are rejected. Returns 404 `CDN_NOT_FOUND` for an unknown CDN.\n",
+        "operationId": "purgeCDNCache",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/externalCdnPurgeCDNCache"
+        },
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/externalCdnPurgeCDNCache204"
+          },
+          "400": {
+            "$ref": "#/components/responses/externalCdnBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/externalCdnUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/externalCdnCdnForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/externalCdnNotFound"
+          },
+          "default": {
+            "$ref": "#/components/responses/externalCdnDefaultError"
+          }
+        }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/externalCdnCdnId"
+        }
+      ]
+    },
+    "/1.3/external/cdn/{id}/hostnames": {
+      "get": {
+        "tags": [
+          "external-cdn"
+        ],
+        "summary": "List CDN hostnames",
+        "description": "Returns every hostname of the CDN, including the system hostname, ordered by hostname. The list is not\npaginated. Returns 404 `CDN_NOT_FOUND` for an unknown CDN.\n",
+        "operationId": "listCDNHostnames",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/externalCdnListCDNHostnames200"
+          },
+          "401": {
+            "$ref": "#/components/responses/externalCdnUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/externalCdnCdnForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/externalCdnNotFound"
+          },
+          "default": {
+            "$ref": "#/components/responses/externalCdnDefaultError"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "external-cdn"
+        ],
+        "summary": "Add a CDN hostname",
+        "description": "Adds a custom hostname to the CDN. Unknown fields are rejected.\n\nReturns 409 `CDN_HOSTNAME_ALREADY_PRESENT` when the hostname is already on this CDN. A server error or a lost\nresponse can leave it added with `redirect_https` false, so on that 409 after a retry, read the hostname and\nmodify `redirect_https`. Returns 409 `CDN_HOSTNAME_ALREADY_REGISTERED` or\n`CDN_HOSTNAME_OWNED_BY_ANOTHER_ACCOUNT` for a hostname registered elsewhere, 400 `CDN_HOSTNAME_INVALID`, and 404\n`CDN_NOT_FOUND`.\n",
+        "operationId": "createCDNHostname",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/externalCdnCreateCDNHostname"
+        },
+        "responses": {
+          "201": {
+            "$ref": "#/components/responses/externalCdnCreateCDNHostname201"
+          },
+          "400": {
+            "$ref": "#/components/responses/externalCdnBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/externalCdnUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/externalCdnCdnForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/externalCdnNotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/externalCdnConflict"
+          },
+          "default": {
+            "$ref": "#/components/responses/externalCdnDefaultError"
+          }
+        }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/externalCdnCdnId"
+        }
+      ]
+    },
+    "/1.3/external/cdn/{id}/hostnames/{hostname}": {
+      "get": {
+        "tags": [
+          "external-cdn"
+        ],
+        "summary": "Get a CDN hostname",
+        "description": "Returns the hostname `{hostname}` of the CDN. Returns 400 `CDN_HOSTNAME_INVALID` for an invalid hostname, and\n404 `NOT_FOUND` or `CDN_NOT_FOUND` for an unknown hostname or CDN.\n",
+        "operationId": "getCDNHostname",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/externalCdnGetCDNHostname200"
+          },
+          "400": {
+            "$ref": "#/components/responses/externalCdnBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/externalCdnUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/externalCdnCdnForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/externalCdnNotFound"
+          },
+          "default": {
+            "$ref": "#/components/responses/externalCdnDefaultError"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "external-cdn"
+        ],
+        "summary": "Delete a CDN hostname",
+        "description": "Removes the hostname `{hostname}` from the CDN. Returns 409 `CDN_SYSTEM_HOSTNAME` for the system hostname,\nwhich cannot be removed, 400 `CDN_HOSTNAME_INVALID` for an invalid hostname, and 404 `NOT_FOUND` or\n`CDN_NOT_FOUND` for an unknown or already removed hostname or an unknown CDN.\n",
+        "operationId": "deleteCDNHostname",
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/externalCdnDeleteCDNHostname204"
+          },
+          "400": {
+            "$ref": "#/components/responses/externalCdnBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/externalCdnUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/externalCdnCdnForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/externalCdnNotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/externalCdnConflict"
+          },
+          "default": {
+            "$ref": "#/components/responses/externalCdnDefaultError"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "external-cdn"
+        ],
+        "summary": "Modify a CDN hostname",
+        "description": "Modifies `redirect_https` on the hostname `{hostname}`. `null` is not accepted. Unknown fields are rejected.\nReturns 400 `INVALID_REQUEST` or `CDN_HOSTNAME_INVALID` for invalid input, and 404 `NOT_FOUND` or\n`CDN_NOT_FOUND` for an unknown hostname or CDN.\n",
+        "operationId": "modifyCDNHostname",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/externalCdnModifyCDNHostname"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/externalCdnModifyCDNHostname200"
+          },
+          "400": {
+            "$ref": "#/components/responses/externalCdnBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/externalCdnUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/externalCdnCdnForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/externalCdnNotFound"
+          },
+          "default": {
+            "$ref": "#/components/responses/externalCdnDefaultError"
+          }
+        }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/externalCdnCdnId"
+        },
+        {
+          "$ref": "#/components/parameters/externalCdnHostname"
+        }
+      ]
+    },
+    "/1.3/external/cdn/{id}/hostnames/{hostname}/dns-status": {
+      "get": {
+        "tags": [
+          "external-cdn"
+        ],
+        "summary": "Get hostname DNS status",
+        "description": "Returns whether the DNS records of the hostname `{hostname}` point at the CDN. Returns 503\n`CDN_HOSTNAME_DNS_LOOKUP_FAILED` when the lookup fails, 400 `CDN_HOSTNAME_INVALID` for an invalid hostname,\nand 404 `NOT_FOUND` or `CDN_NOT_FOUND` for an unknown hostname or CDN.\n",
+        "operationId": "getCDNHostnameDNSStatus",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/externalCdnGetCDNHostnameDNSStatus200"
+          },
+          "400": {
+            "$ref": "#/components/responses/externalCdnBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/externalCdnUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/externalCdnCdnForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/externalCdnNotFound"
+          },
+          "503": {
+            "$ref": "#/components/responses/externalCdnGetCDNHostnameDNSStatus503"
+          },
+          "default": {
+            "$ref": "#/components/responses/externalCdnDefaultError"
+          }
+        }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/externalCdnCdnId"
+        },
+        {
+          "$ref": "#/components/parameters/externalCdnHostname"
+        }
+      ]
+    },
+    "/1.3/external/cdn/{id}/hostnames/{hostname}/certificate": {
+      "put": {
+        "tags": [
+          "external-cdn"
+        ],
+        "summary": "Replace the hostname certificate",
+        "description": "Creates or replaces the current certificate of the hostname `{hostname}` and returns the hostname. Unknown\nfields are rejected. A `managed` certificate is free and validated over HTTP, so request it after `dns-status`\nreports `valid: true`. The `private_key` of a `custom` certificate is never returned.\n\nReturns 500 `GENERAL_FAILURE` when the certificate is rejected, such as a managed one requested too early or a\ncustom one that has expired or does not cover the hostname; retrying unchanged fails again. Returns 400\n`CDN_SYSTEM_HOSTNAME_CERTIFICATE` for the system hostname, 400 `CDN_HOSTNAME_INVALID` or `INVALID_REQUEST` for\ninvalid input, and 404 `NOT_FOUND` or `CDN_NOT_FOUND`.\n",
+        "operationId": "replaceCDNHostnameCertificate",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/externalCdnReplaceCDNHostnameCertificate"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/externalCdnReplaceCDNHostnameCertificate200"
+          },
+          "400": {
+            "$ref": "#/components/responses/externalCdnBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/externalCdnUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/externalCdnCdnForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/externalCdnNotFound"
+          },
+          "default": {
+            "$ref": "#/components/responses/externalCdnDefaultError"
+          }
+        }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/externalCdnCdnId"
+        },
+        {
+          "$ref": "#/components/parameters/externalCdnHostname"
+        }
+      ]
+    },
+    "/1.3/external/cdn/{id}/edge-rules": {
+      "get": {
+        "tags": [
+          "external-cdn"
+        ],
+        "summary": "List edge rules",
+        "description": "Returns the edge rules of the CDN in `order_index` order. The list is not paginated. Returns 404\n`CDN_NOT_FOUND` for an unknown CDN, and 409 `EDGE_RULE_UNSUPPORTED` when the CDN has edge rules that\nthis API can't show. The problem `detail` names their ids: you can delete them, or contact support to\nchange them.\n",
+        "operationId": "listCDNEdgeRules",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/externalCdnListCDNEdgeRules200"
+          },
+          "401": {
+            "$ref": "#/components/responses/externalCdnUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/externalCdnCdnForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/externalCdnNotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/externalCdnConflict"
+          },
+          "default": {
+            "$ref": "#/components/responses/externalCdnDefaultError"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "external-cdn"
+        ],
+        "summary": "Create an edge rule",
+        "description": "Creates an edge rule on the CDN. Only writable actions and named triggers are accepted. Unknown fields are\nrejected. Create is not idempotent: after a server error or a lost response the rule may already exist, so\nlist the edge rules before retrying. Returns 400 `INVALID_REQUEST` for invalid input, including a\n`request-header` or `response-header` trigger without `header_name` and a `cookie-value` trigger without\n`cookie_name`, and 404 `CDN_NOT_FOUND` for an unknown CDN.\n",
+        "operationId": "createCDNEdgeRule",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/externalCdnCreateCDNEdgeRule"
+        },
+        "responses": {
+          "201": {
+            "$ref": "#/components/responses/externalCdnCreateCDNEdgeRule201"
+          },
+          "400": {
+            "$ref": "#/components/responses/externalCdnBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/externalCdnUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/externalCdnCdnForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/externalCdnNotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/externalCdnConflict",
+            "description": "A CDN that already has 49 edge rules gets `CDN_EDGE_RULE_LIMIT_EXCEEDED`."
+          },
+          "default": {
+            "$ref": "#/components/responses/externalCdnDefaultError"
+          }
+        }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/externalCdnCdnId"
+        }
+      ]
+    },
+    "/1.3/external/cdn/{id}/edge-rules/{rule-id}": {
+      "delete": {
+        "tags": [
+          "external-cdn"
+        ],
+        "summary": "Delete an edge rule",
+        "description": "Deletes the edge rule `{rule-id}`. Returns 404 `EDGE_RULE_NOT_FOUND` for an unknown or already deleted\nedge rule, and 404 `CDN_NOT_FOUND` for an unknown CDN.\n",
+        "operationId": "deleteCDNEdgeRule",
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/externalCdnDeleteCDNEdgeRule204"
+          },
+          "401": {
+            "$ref": "#/components/responses/externalCdnUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/externalCdnCdnForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/externalCdnNotFound"
+          },
+          "default": {
+            "$ref": "#/components/responses/externalCdnDefaultError"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "external-cdn"
+        ],
+        "summary": "Modify an edge rule",
+        "description": "Modifies the edge rule `{rule-id}`. Omitted fields remain unchanged, and at least one field is required.\nUnknown fields are rejected. A supplied `actions` or `triggers` list replaces the stored list in the given\norder.\n\nReturns 400 `INVALID_REQUEST` for an `order_index` past the last rule, a `request-header` or\n`response-header` trigger without `header_name`, a `cookie-value` trigger without `cookie_name`, or other\ninvalid input. Returns 404 `EDGE_RULE_NOT_FOUND` or `CDN_NOT_FOUND` for an unknown\nedge rule or CDN, and 409 `EDGE_RULE_UNSUPPORTED` for an edge rule that this API can't show; such a\nrule can still be deleted.\n",
+        "operationId": "modifyCDNEdgeRule",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/externalCdnModifyCDNEdgeRule"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/externalCdnModifyCDNEdgeRule200"
+          },
+          "400": {
+            "$ref": "#/components/responses/externalCdnBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/externalCdnUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/externalCdnCdnForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/externalCdnNotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/externalCdnConflict"
+          },
+          "default": {
+            "$ref": "#/components/responses/externalCdnDefaultError"
+          }
+        }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/externalCdnCdnId"
+        },
+        {
+          "$ref": "#/components/parameters/externalCdnEdgeRuleId"
+        }
+      ]
+    },
+    "/1.3/external/cdn/{id}/metrics": {
+      "get": {
+        "tags": [
+          "external-cdn"
+        ],
+        "summary": "Get CDN metrics",
+        "description": "Returns bandwidth, requests, and estimated prices in USD for the CDN over a period. The period is the current\nUTC month to date, or `from` to `to`, which covers at most 40 UTC days and starts within the last 365 days.\nReturns 400 `INVALID_REQUEST` naming the invalid parameters, and 404 `CDN_NOT_FOUND` for an unknown CDN.\n",
+        "operationId": "getCDNMetrics",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/externalCdnGetCDNMetricsFrom"
+          },
+          {
+            "$ref": "#/components/parameters/externalCdnGetCDNMetricsTo"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/externalCdnGetCDNMetrics200"
+          },
+          "400": {
+            "$ref": "#/components/responses/externalCdnBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/externalCdnUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/externalCdnCdnForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/externalCdnNotFound"
+          },
+          "default": {
+            "$ref": "#/components/responses/externalCdnDefaultError"
+          }
+        }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/externalCdnCdnId"
+        }
+      ]
+    },
+    "/1.3/external/cdn/{id}/metrics/series": {
+      "get": {
+        "tags": [
+          "external-cdn"
+        ],
+        "summary": "List CDN metrics series",
+        "description": "Returns hourly or daily usage buckets for the CDN. Buckets without traffic are omitted, so clients fill gaps\nwith zeros. An hourly range covers at most 30 UTC days and starts within the last 30 days; a daily range covers\nat most 40 UTC days and starts within the last 365 days. Returns 400 `INVALID_REQUEST` naming the invalid\nparameters, and 404 `CDN_NOT_FOUND` for an unknown CDN.\n",
+        "operationId": "listCDNMetricsSeries",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/externalCdnListCDNMetricsSeriesFrom"
+          },
+          {
+            "$ref": "#/components/parameters/externalCdnListCDNMetricsSeriesTo"
+          },
+          {
+            "$ref": "#/components/parameters/externalCdnListCDNMetricsSeriesInterval"
+          },
+          {
+            "$ref": "#/components/parameters/externalCdnListCDNMetricsSeriesLimit"
+          },
+          {
+            "$ref": "#/components/parameters/externalCdnListCDNMetricsSeriesOffset"
+          },
+          {
+            "$ref": "#/components/parameters/externalCdnListCDNMetricsSeriesSort"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/externalCdnListCDNMetricsSeries200"
+          },
+          "400": {
+            "$ref": "#/components/responses/externalCdnBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/externalCdnUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/externalCdnCdnForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/externalCdnNotFound"
+          },
+          "default": {
+            "$ref": "#/components/responses/externalCdnDefaultError"
+          }
+        }
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/externalCdnCdnId"
+        }
+      ]
     },
     "/1.3/kubernetes": {
       "get": {
@@ -16459,6 +17145,2101 @@
             "total_amount": 66.36032
           }
         }
+      },
+      "externalCdnEdgeRegion": {
+        "type": "string",
+        "enum": [
+          "asia-oceania",
+          "europe",
+          "middle-east-africa",
+          "north-america",
+          "south-america"
+        ],
+        "description": "Region of CDN edge locations, each with its own bandwidth price.",
+        "x-upcloud-short-key": "EdgeRegion"
+      },
+      "externalCdnOriginURL": {
+        "type": "string",
+        "examples": [
+          "https://origin.example.com"
+        ],
+        "pattern": "^\\s*https?://[^\\s/?#]+\\S*\\s*$",
+        "description": "Origin URL with an `http://` or `https://` scheme, a host, and an optional port and path.\nSurrounding whitespace and one trailing slash are removed.\n",
+        "x-upcloud-short-key": "OriginURL"
+      },
+      "externalCdnHostHeader": {
+        "type": "string",
+        "pattern": "\\S",
+        "description": "Host header sent to the origin instead of the hostname of `origin_url`, while\n`forward_host_header` is `false`. For HTTPS origins, the Host value sent is also the TLS SNI name.\n",
+        "x-upcloud-short-key": "HostHeader"
+      },
+      "externalCdnForwardHostHeader": {
+        "type": "boolean",
+        "description": "Forwards the client's Host header to the origin, taking precedence over `host_header`. Responses are\nstill cached per path, not per hostname (see `cache_key_components`).\n",
+        "x-upcloud-short-key": "ForwardHostHeader"
+      },
+      "externalCdnRetryFailedRequests": {
+        "type": "boolean",
+        "description": "Retries origin requests that return a 5xx status.",
+        "x-upcloud-short-key": "RetryFailedRequests"
+      },
+      "externalCdnStripResponseCookies": {
+        "type": "boolean",
+        "description": "Removes `Set-Cookie` from every response, regardless of path or method, unless an edge rule\noverrides it. Request `Cookie` headers are unchanged.\n",
+        "x-upcloud-short-key": "StripResponseCookies"
+      },
+      "externalCdnSetCORSHeaders": {
+        "type": "boolean",
+        "description": "Sets the CDN's own CORS headers on responses for the extensions in `cors_header_extensions`:\n`Access-Control-Allow-Origin: *`, a replaced `Access-Control-Expose-Headers`, and the CDN's\n`Access-Control-Allow-Headers`. The origin's `Access-Control-Allow-Credentials` is kept, so\nbrowsers reject it when it is `true`.\n",
+        "x-upcloud-short-key": "SetCORSHeaders"
+      },
+      "externalCdnCORSHeaderExtensions": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true,
+        "description": "Filename extensions that receive the CDN's CORS headers. `[\"*\"]` means every response and `[]` means\nnone. Entries are trimmed, lowercased, and lose one leading dot, and entries that repeat after that\nreturn 400 `INVALID_REQUEST`.\n",
+        "x-upcloud-short-key": "CORSHeaderExtensions"
+      },
+      "externalCdnReferrerHostname": {
+        "type": "string",
+        "pattern": "^\\s*(\\*\\.)?([A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)(\\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*\\.?\\s*$",
+        "description": "Referrer hostname, optionally with a `*.` prefix.",
+        "x-upcloud-short-key": "ReferrerHostname"
+      },
+      "externalCdnAllowedReferrers": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/externalCdnReferrerHostname"
+        },
+        "uniqueItems": true,
+        "description": "Referrer hostnames allowed to access the CDN. When the array is not empty, requests whose `Referer`\nheader names any other hostname return 403, and requests without a `Referer` header are allowed\nunless `block_no_referrer` is set. An entry `example.com` allows only that exact hostname. An entry\n`*.example.com` allows `example.com` itself and every subdomain at any depth, such as\n`a.b.example.com`. An empty array allows every referrer. Entries are trimmed, lowercased, and lose\none trailing dot. Entries that repeat after that return 400 `INVALID_REQUEST`.\n",
+        "x-upcloud-short-key": "AllowedReferrers"
+      },
+      "externalCdnBlockedReferrers": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/externalCdnReferrerHostname"
+        },
+        "uniqueItems": true,
+        "description": "Referrer hostnames to block. Requests whose `Referer` header names a blocked hostname return 403.\nAn entry `example.com` blocks only that exact hostname. An entry `*.example.com` blocks\n`example.com` itself and every subdomain at any depth, such as `a.b.example.com`; unlike the `*`\nin a wildcard certificate, it is not limited to one label. Entries are trimmed, lowercased, and\nlose one trailing dot. Entries that repeat after that return 400 `INVALID_REQUEST`.\n",
+        "x-upcloud-short-key": "BlockedReferrers"
+      },
+      "externalCdnBlockNoReferrer": {
+        "type": "boolean",
+        "description": "Blocks requests without a `Referer` header. Has no effect when `allowed_referrers` is empty.",
+        "x-upcloud-short-key": "BlockNoReferrer"
+      },
+      "externalCdnMatchingType": {
+        "type": "string",
+        "enum": [
+          "match-any",
+          "match-all",
+          "match-none"
+        ],
+        "description": "How the entries of a list combine: `match-any` when any entry matches, `match-all` when every entry\nmatches, and `match-none` when no entry matches.\n",
+        "x-upcloud-short-key": "MatchingType"
+      },
+      "externalCdnSortQueryString": {
+        "type": "boolean",
+        "description": "Whether to sort query string parameters in the cache key, so that requests differing only in parameter\norder share one cached object. Has no effect when `query_string_parameters` is `[]`. The query string\nsent to the origin is unchanged. Defaults to `true` on create.\n",
+        "x-upcloud-short-key": "SortQueryString"
+      },
+      "externalCdnCacheKeyComponents": {
+        "type": "object",
+        "properties": {
+          "query_string_parameters": {
+            "$ref": "#/components/schemas/externalCdnCacheKeyQueryStringParameters"
+          },
+          "sort_query_string": {
+            "$ref": "#/components/schemas/externalCdnSortQueryString"
+          }
+        },
+        "required": [
+          "query_string_parameters",
+          "sort_query_string"
+        ],
+        "description": "Components added to the cache key, and how they are keyed. The request path is always part of it. The\nhostname is not, so every hostname of the CDN shares one cached copy of a path.\n",
+        "x-upcloud-short-key": "CacheKeyComponents"
+      },
+      "externalCdnCacheKeyQueryStringParameters": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^(\\*|[A-Za-z0-9_-]+)$"
+        },
+        "not": {
+          "type": "array",
+          "contains": {
+            "const": "*"
+          },
+          "minItems": 2
+        },
+        "uniqueItems": true,
+        "description": "Query-string parameters included in the cache key. `[]` includes none, `[\"*\"]` includes every\nparameter, and a list of names includes only those; `*` cannot be combined with specific names. The origin still\nreceives the full query string. Defaults to `[\"*\"]` on create.\n",
+        "x-upcloud-short-key": "CacheKeyQueryStringParameters"
+      },
+      "externalCdnCacheKeyComponentsInput": {
+        "type": "object",
+        "properties": {
+          "query_string_parameters": {
+            "$ref": "#/components/schemas/externalCdnCacheKeyQueryStringParameters"
+          },
+          "sort_query_string": {
+            "$ref": "#/components/schemas/externalCdnSortQueryString"
+          }
+        },
+        "minProperties": 1,
+        "additionalProperties": false,
+        "description": "Components added to the cache key, and how they are keyed. The request path is always part of it. The\nhostname is not, so every hostname of the CDN shares one cached copy of a path. An omitted field keeps\nits default on create and its current value on `PATCH`.\n",
+        "x-upcloud-short-key": "CacheKeyComponentsInput"
+      },
+      "externalCdnCDNHostnameInput": {
+        "type": "object",
+        "properties": {
+          "hostname": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Hostname to add, normalized like the `{hostname}` path parameter."
+          },
+          "redirect_https": {
+            "type": "boolean",
+            "description": "Redirects HTTP requests to HTTPS for this hostname.",
+            "default": false
+          }
+        },
+        "required": [
+          "hostname"
+        ],
+        "additionalProperties": false,
+        "description": "Custom hostname to add. On create, a hostname under the system hostname's domain returns 400\n`INVALID_REQUEST`. When adding a hostname, the CDN's own system hostname returns 409\n`CDN_HOSTNAME_ALREADY_PRESENT`.\n",
+        "example": {
+          "hostname": "www.example.com",
+          "redirect_https": false
+        },
+        "x-upcloud-short-key": "CDNHostnameInput"
+      },
+      "externalCdnCDNHostnamePatch": {
+        "type": "object",
+        "properties": {
+          "redirect_https": {
+            "type": "boolean",
+            "description": "Redirects HTTP requests to HTTPS for this hostname."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Hostname settings to modify.",
+        "example": {
+          "redirect_https": true
+        },
+        "x-upcloud-short-key": "CDNHostnamePatch"
+      },
+      "externalCdnCDNHostname": {
+        "type": "object",
+        "properties": {
+          "hostname": {
+            "type": "string",
+            "description": "Normalized hostname."
+          },
+          "redirect_https": {
+            "type": "boolean",
+            "description": "Whether HTTP requests are redirected to HTTPS."
+          },
+          "is_system": {
+            "type": "boolean",
+            "description": "Whether this is the system hostname assigned when the CDN is created."
+          },
+          "has_certificate": {
+            "type": "boolean",
+            "description": "Whether the hostname has a TLS certificate."
+          },
+          "certificate_key_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "rsa",
+              "ecdsa",
+              null
+            ],
+            "description": "Key type of the certificate, or `null` when there is no certificate."
+          },
+          "certificate_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "managed",
+              "custom",
+              null
+            ],
+            "description": "Source of the certificate: `managed` is a free certificate the CDN obtains and renews, including\nthe system hostname's, and `custom` is an uploaded one. `null` when there is no certificate or\nits source is not recognized.\n"
+          }
+        },
+        "required": [
+          "hostname",
+          "redirect_https",
+          "is_system",
+          "has_certificate",
+          "certificate_key_type",
+          "certificate_type"
+        ],
+        "description": "Hostname on a CDN.",
+        "example": {
+          "hostname": "www.example.com",
+          "redirect_https": false,
+          "is_system": false,
+          "has_certificate": false,
+          "certificate_key_type": null,
+          "certificate_type": null
+        },
+        "x-upcloud-short-key": "CDNHostname"
+      },
+      "externalCdnCDNHostnameList": {
+        "type": "object",
+        "properties": {
+          "hostnames": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/externalCdnCDNHostname"
+            },
+            "uniqueItems": true,
+            "description": "Hostnames ordered by hostname, including the system hostname."
+          }
+        },
+        "required": [
+          "hostnames"
+        ],
+        "description": "Hostnames of a CDN.",
+        "x-upcloud-short-key": "CDNHostnameList"
+      },
+      "externalCdnHostnameDNSRecord": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "CNAME",
+              "A",
+              "AAAA"
+            ],
+            "description": "DNS record type."
+          },
+          "value": {
+            "type": "string",
+            "description": "For `CNAME`, the target hostname, lowercased and without a trailing dot. For `A` and `AAAA`, the\naddress in its canonical text form. An IPv4-mapped IPv6 address is returned as an `A` record with\nthe IPv4 address.\n"
+          },
+          "ttl": {
+            "type": "integer",
+            "minimum": 0,
+            "format": "int32",
+            "description": "The record's time to live, in seconds. When the nameservers answer with the same `type` and `value`\nmore than once, such as an `A` record and an IPv4-mapped `AAAA` record for one address, the record is\nlisted once with the lowest of their TTLs.\n"
+          }
+        },
+        "required": [
+          "type",
+          "value",
+          "ttl"
+        ],
+        "description": "DNS record found for the hostname.",
+        "x-upcloud-short-key": "HostnameDNSRecord"
+      },
+      "externalCdnHostnameDNS": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Hostname that was looked up."
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/externalCdnHostnameDNSRecord"
+            },
+            "uniqueItems": true,
+            "description": "Records found for the hostname, whether or not they point at the CDN: its CNAME, or, at a zone apex\nwithout a CNAME, its A and AAAA records. Each `type` and `value` pair is listed once. A `CNAME` or\naddress that is not the CDN's is what makes `valid` `false`. Empty, with `valid` `false`, when\nnothing was found and for a name below the zone apex without a CNAME, even if it has A or AAAA\nrecords. Also empty for the system hostname, which is always valid.\n"
+          }
+        },
+        "required": [
+          "name",
+          "records"
+        ],
+        "description": "Result of the DNS lookup for the hostname, made against its authoritative nameservers.",
+        "x-upcloud-short-key": "HostnameDNS"
+      },
+      "externalCdnHostnameDNSStatus": {
+        "type": "object",
+        "properties": {
+          "valid": {
+            "type": "boolean",
+            "description": "Whether the hostname resolves to the CDN, through a CNAME to the system hostname or, at a zone\napex, through only the CDN edge addresses. Always `true` for the system hostname. `false` when the\nlookup succeeded but the records are missing or point elsewhere, including a name that does not\nexist in DNS. A failed lookup returns 503 instead of `false`.\n"
+          },
+          "dns": {
+            "$ref": "#/components/schemas/externalCdnHostnameDNS"
+          }
+        },
+        "required": [
+          "valid",
+          "dns"
+        ],
+        "description": "Whether the hostname's DNS points at the CDN, and the records found.",
+        "x-upcloud-short-key": "HostnameDNSStatus"
+      },
+      "externalCdnHostnameCertificatePut": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "managed"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "custom"
+              },
+              "certificate": {
+                "type": "string",
+                "pattern": "\\S",
+                "description": "PEM-encoded certificate or chain. A value with no PEM block returns 400 `INVALID_REQUEST`."
+              },
+              "private_key": {
+                "type": "string",
+                "pattern": "\\S",
+                "description": "PEM-encoded private key matching the certificate. A value with no PEM block returns 400\n`INVALID_REQUEST`. Never returned.\n",
+                "writeOnly": true
+              }
+            },
+            "required": [
+              "type",
+              "certificate",
+              "private_key"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "description": "Certificate to request or install.",
+        "x-upcloud-short-key": "HostnameCertificatePut"
+      },
+      "externalCdnCachePurgeInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Empty object.",
+        "example": {},
+        "x-upcloud-short-key": "CachePurgeInput"
+      },
+      "externalCdnCDNList": {
+        "type": "object",
+        "properties": {
+          "cdns": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/externalCdnCdn"
+            },
+            "uniqueItems": true,
+            "description": "CDNs matching the query."
+          }
+        },
+        "required": [
+          "cdns"
+        ],
+        "description": "One page of your CDNs.",
+        "x-upcloud-short-key": "CDNList"
+      },
+      "externalCdnCDNCreate": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "\\S",
+            "description": "Display name. Surrounding whitespace is trimmed."
+          },
+          "hostname_prefix": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 5,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "description": "Prefix of the system hostname. Cannot be changed after creation. A prefix already in use returns\n409 `CONFLICT`.\n"
+          },
+          "origin_url": {
+            "$ref": "#/components/schemas/externalCdnOriginURL"
+          },
+          "host_header": {
+            "$ref": "#/components/schemas/externalCdnHostHeader"
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "high-volume"
+            ],
+            "description": "Service tier. `standard` in most cases; `high-volume` returns 403 `CDN_TIER_NOT_AVAILABLE` unless enabled\nfor your account – contact sales for access. The tier cannot be changed after creation.\n",
+            "default": "standard"
+          },
+          "edge_regions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/externalCdnEdgeRegion"
+            },
+            "minItems": 1,
+            "uniqueItems": true,
+            "description": "Edge regions that serve traffic. Order is not significant."
+          },
+          "smart_cache": {
+            "type": "boolean",
+            "description": "Uses a cache-friendly interpretation of cache directives.",
+            "default": true
+          },
+          "follow_redirects": {
+            "type": "boolean",
+            "description": "Follows redirects from the origin.",
+            "default": false
+          },
+          "forward_host_header": {
+            "$ref": "#/components/schemas/externalCdnForwardHostHeader"
+          },
+          "retry_failed_requests": {
+            "$ref": "#/components/schemas/externalCdnRetryFailedRequests"
+          },
+          "strip_response_cookies": {
+            "$ref": "#/components/schemas/externalCdnStripResponseCookies"
+          },
+          "origin_connect_timeout": {
+            "type": "integer",
+            "format": "int32",
+            "enum": [
+              3,
+              5,
+              10
+            ],
+            "description": "Seconds to wait for the origin connection.",
+            "default": 10
+          },
+          "origin_response_timeout": {
+            "type": "integer",
+            "format": "int32",
+            "enum": [
+              5,
+              15,
+              30,
+              45,
+              60
+            ],
+            "description": "Seconds to wait for the origin response.",
+            "default": 60
+          },
+          "set_cors_headers": {
+            "$ref": "#/components/schemas/externalCdnSetCORSHeaders"
+          },
+          "cors_header_extensions": {
+            "$ref": "#/components/schemas/externalCdnCORSHeaderExtensions"
+          },
+          "cache_key_components": {
+            "$ref": "#/components/schemas/externalCdnCacheKeyComponentsInput"
+          },
+          "allowed_referrers": {
+            "$ref": "#/components/schemas/externalCdnAllowedReferrers"
+          },
+          "blocked_referrers": {
+            "$ref": "#/components/schemas/externalCdnBlockedReferrers"
+          },
+          "block_no_referrer": {
+            "$ref": "#/components/schemas/externalCdnBlockNoReferrer"
+          },
+          "monthly_bandwidth_limit": {
+            "type": "integer",
+            "maximum": 100000000000000,
+            "minimum": 1,
+            "format": "int64",
+            "description": "Monthly bandwidth cap in bytes. Omitted means 100000000000000, or 200000000000 while your account is in\ntrial. You cannot set this field while your account is in trial.\n"
+          },
+          "hostnames": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/externalCdnCDNHostnameInput"
+            },
+            "uniqueItems": true,
+            "description": "Custom hostnames to add. Order is not significant. Hostnames that repeat after normalization\nreturn 400 `INVALID_REQUEST`. Later changes use the hostname endpoints.\n",
+            "default": []
+          }
+        },
+        "required": [
+          "name",
+          "hostname_prefix",
+          "origin_url",
+          "edge_regions"
+        ],
+        "additionalProperties": false,
+        "description": "Configuration of the CDN to create. Omitted optional fields take their defaults.\n",
+        "example": {
+          "name": "www",
+          "hostname_prefix": "www-example",
+          "origin_url": "https://origin.example.com",
+          "tier": "standard",
+          "edge_regions": [
+            "europe"
+          ],
+          "hostnames": [
+            {
+              "hostname": "www.example.com",
+              "redirect_https": false
+            }
+          ]
+        },
+        "x-upcloud-short-key": "CDNCreate"
+      },
+      "externalCdnCDNPatch": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "origin_url": {
+            "$ref": "#/components/schemas/externalCdnOriginURL"
+          },
+          "host_header": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/externalCdnHostHeader"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`null` clears it."
+          },
+          "edge_regions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/externalCdnEdgeRegion"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "smart_cache": {
+            "type": "boolean"
+          },
+          "follow_redirects": {
+            "type": "boolean"
+          },
+          "forward_host_header": {
+            "$ref": "#/components/schemas/externalCdnForwardHostHeader"
+          },
+          "retry_failed_requests": {
+            "$ref": "#/components/schemas/externalCdnRetryFailedRequests"
+          },
+          "strip_response_cookies": {
+            "$ref": "#/components/schemas/externalCdnStripResponseCookies"
+          },
+          "origin_connect_timeout": {
+            "type": "integer",
+            "format": "int32",
+            "enum": [
+              3,
+              5,
+              10
+            ]
+          },
+          "origin_response_timeout": {
+            "type": "integer",
+            "format": "int32",
+            "enum": [
+              5,
+              15,
+              30,
+              45,
+              60
+            ]
+          },
+          "set_cors_headers": {
+            "$ref": "#/components/schemas/externalCdnSetCORSHeaders"
+          },
+          "cors_header_extensions": {
+            "$ref": "#/components/schemas/externalCdnCORSHeaderExtensions"
+          },
+          "cache_key_components": {
+            "$ref": "#/components/schemas/externalCdnCacheKeyComponentsInput"
+          },
+          "allowed_referrers": {
+            "$ref": "#/components/schemas/externalCdnAllowedReferrers"
+          },
+          "blocked_referrers": {
+            "$ref": "#/components/schemas/externalCdnBlockedReferrers"
+          },
+          "block_no_referrer": {
+            "$ref": "#/components/schemas/externalCdnBlockNoReferrer"
+          },
+          "monthly_bandwidth_limit": {
+            "type": "integer",
+            "maximum": 100000000000000,
+            "minimum": 1,
+            "format": "int64",
+            "description": "Monthly bandwidth cap in bytes. Rejected for any value while your account is in trial."
+          }
+        },
+        "minProperties": 1,
+        "additionalProperties": false,
+        "description": "CDN settings to modify. Omitted fields remain unchanged.\n",
+        "x-upcloud-short-key": "CDNPatch"
+      },
+      "externalCdnEdgeRuleTriggerPattern": {
+        "type": "string",
+        "description": "Value compared with the trigger's input as a whole string, where `*` matches any sequence of\ncharacters: `*/blog/*` matches any URL containing `/blog/`. For `url` the input is the full URL,\nincluding the scheme and hostname but not the query string. For `url-extension` it is the file\nextension without the dot, for `country-code` a two-letter country code, for `remote-ip` an IP address\nor CIDR range, for `url-query-string` the whole query string without the leading `?` (so `*debug=1*`\nmatches any request with that parameter), for `request-header` and `response-header` the value of the\nheader named by `header_name`, and for `cookie-value` the value of the cookie named by `cookie_name`.\n",
+        "x-upcloud-short-key": "EdgeRuleTriggerPattern"
+      },
+      "externalCdnEdgeRuleNamedTrigger": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "url",
+              "url-extension",
+              "country-code",
+              "remote-ip",
+              "url-query-string",
+              "random-chance",
+              "status-code",
+              "request-method",
+              "country-state-code",
+              "origin-retry-attempt-count",
+              "origin-connection-error"
+            ]
+          },
+          "pattern_matching_type": {
+            "$ref": "#/components/schemas/externalCdnMatchingType"
+          },
+          "patterns": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/externalCdnEdgeRuleTriggerPattern"
+            },
+            "uniqueItems": true,
+            "description": "Returned sorted; order is not significant."
+          }
+        },
+        "required": [
+          "type",
+          "pattern_matching_type",
+          "patterns"
+        ],
+        "description": "Trigger whose type takes no parameter besides its patterns.",
+        "x-upcloud-short-key": "EdgeRuleNamedTrigger"
+      },
+      "externalCdnEdgeRuleNamedTriggerInput": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "url",
+              "url-extension",
+              "country-code",
+              "remote-ip",
+              "url-query-string",
+              "random-chance",
+              "status-code",
+              "request-method",
+              "country-state-code",
+              "origin-retry-attempt-count",
+              "origin-connection-error"
+            ]
+          },
+          "pattern_matching_type": {
+            "$ref": "#/components/schemas/externalCdnMatchingType"
+          },
+          "patterns": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/externalCdnEdgeRuleTriggerPattern"
+            },
+            "uniqueItems": true,
+            "description": "Order is not significant."
+          }
+        },
+        "required": [
+          "type",
+          "pattern_matching_type",
+          "patterns"
+        ],
+        "additionalProperties": false,
+        "description": "Trigger whose type takes no parameter besides its patterns, in a request.",
+        "x-upcloud-short-key": "EdgeRuleNamedTriggerInput"
+      },
+      "externalCdnEdgeRuleHeaderTrigger": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "request-header",
+              "response-header"
+            ]
+          },
+          "pattern_matching_type": {
+            "$ref": "#/components/schemas/externalCdnMatchingType"
+          },
+          "patterns": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/externalCdnEdgeRuleTriggerPattern"
+            },
+            "uniqueItems": true,
+            "description": "Returned sorted; order is not significant."
+          },
+          "header_name": {
+            "type": "string",
+            "description": "Name of the header whose value is matched. Rules stored before it was required can lack it, but a\nmodification that sends `triggers` must supply it.\n"
+          }
+        },
+        "required": [
+          "type",
+          "pattern_matching_type",
+          "patterns"
+        ],
+        "description": "Trigger that matches the value of a request header or a response header.",
+        "x-upcloud-short-key": "EdgeRuleHeaderTrigger"
+      },
+      "externalCdnEdgeRuleHeaderTriggerInput": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "request-header",
+              "response-header"
+            ]
+          },
+          "pattern_matching_type": {
+            "$ref": "#/components/schemas/externalCdnMatchingType"
+          },
+          "patterns": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/externalCdnEdgeRuleTriggerPattern"
+            },
+            "uniqueItems": true,
+            "description": "Order is not significant."
+          },
+          "header_name": {
+            "type": "string",
+            "pattern": "\\S",
+            "description": "Name of the header whose value is matched.",
+            "example": "User-Agent"
+          }
+        },
+        "required": [
+          "type",
+          "pattern_matching_type",
+          "patterns",
+          "header_name"
+        ],
+        "additionalProperties": false,
+        "description": "Request-header or response-header trigger in a request.",
+        "x-upcloud-short-key": "EdgeRuleHeaderTriggerInput"
+      },
+      "externalCdnEdgeRuleCookieTrigger": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "cookie-value"
+          },
+          "pattern_matching_type": {
+            "$ref": "#/components/schemas/externalCdnMatchingType"
+          },
+          "patterns": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/externalCdnEdgeRuleTriggerPattern"
+            },
+            "uniqueItems": true,
+            "description": "Returned sorted; order is not significant."
+          },
+          "cookie_name": {
+            "type": "string",
+            "description": "Name of the cookie whose value is matched. A rule stored without it never matches, and a modification\nthat sends `triggers` must supply it.\n"
+          }
+        },
+        "required": [
+          "type",
+          "pattern_matching_type",
+          "patterns"
+        ],
+        "description": "Trigger that matches the value of a request cookie.",
+        "x-upcloud-short-key": "EdgeRuleCookieTrigger"
+      },
+      "externalCdnEdgeRuleCookieTriggerInput": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "cookie-value"
+          },
+          "pattern_matching_type": {
+            "$ref": "#/components/schemas/externalCdnMatchingType"
+          },
+          "patterns": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/externalCdnEdgeRuleTriggerPattern"
+            },
+            "uniqueItems": true,
+            "description": "Order is not significant."
+          },
+          "cookie_name": {
+            "type": "string",
+            "pattern": "\\S",
+            "description": "Name of the cookie whose value is matched.",
+            "example": "session"
+          }
+        },
+        "required": [
+          "type",
+          "pattern_matching_type",
+          "patterns",
+          "cookie_name"
+        ],
+        "additionalProperties": false,
+        "description": "Cookie-value trigger in a request.",
+        "x-upcloud-short-key": "EdgeRuleCookieTriggerInput"
+      },
+      "externalCdnEdgeRuleWritableTrigger": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/externalCdnEdgeRuleHeaderTriggerInput"
+          },
+          {
+            "$ref": "#/components/schemas/externalCdnEdgeRuleCookieTriggerInput"
+          },
+          {
+            "$ref": "#/components/schemas/externalCdnEdgeRuleNamedTriggerInput"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "request-header": "#/components/schemas/externalCdnEdgeRuleHeaderTriggerInput",
+            "response-header": "#/components/schemas/externalCdnEdgeRuleHeaderTriggerInput",
+            "cookie-value": "#/components/schemas/externalCdnEdgeRuleCookieTriggerInput",
+            "url": "#/components/schemas/externalCdnEdgeRuleNamedTriggerInput",
+            "url-extension": "#/components/schemas/externalCdnEdgeRuleNamedTriggerInput",
+            "country-code": "#/components/schemas/externalCdnEdgeRuleNamedTriggerInput",
+            "remote-ip": "#/components/schemas/externalCdnEdgeRuleNamedTriggerInput",
+            "url-query-string": "#/components/schemas/externalCdnEdgeRuleNamedTriggerInput",
+            "random-chance": "#/components/schemas/externalCdnEdgeRuleNamedTriggerInput",
+            "status-code": "#/components/schemas/externalCdnEdgeRuleNamedTriggerInput",
+            "request-method": "#/components/schemas/externalCdnEdgeRuleNamedTriggerInput",
+            "country-state-code": "#/components/schemas/externalCdnEdgeRuleNamedTriggerInput",
+            "origin-retry-attempt-count": "#/components/schemas/externalCdnEdgeRuleNamedTriggerInput",
+            "origin-connection-error": "#/components/schemas/externalCdnEdgeRuleNamedTriggerInput"
+          }
+        },
+        "description": "Named trigger in a request.",
+        "x-upcloud-short-key": "EdgeRuleWritableTrigger"
+      },
+      "externalCdnEdgeRuleTrigger": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/externalCdnEdgeRuleHeaderTrigger"
+          },
+          {
+            "$ref": "#/components/schemas/externalCdnEdgeRuleCookieTrigger"
+          },
+          {
+            "$ref": "#/components/schemas/externalCdnEdgeRuleNamedTrigger"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "url": "#/components/schemas/externalCdnEdgeRuleNamedTrigger",
+            "request-header": "#/components/schemas/externalCdnEdgeRuleHeaderTrigger",
+            "response-header": "#/components/schemas/externalCdnEdgeRuleHeaderTrigger",
+            "url-extension": "#/components/schemas/externalCdnEdgeRuleNamedTrigger",
+            "country-code": "#/components/schemas/externalCdnEdgeRuleNamedTrigger",
+            "remote-ip": "#/components/schemas/externalCdnEdgeRuleNamedTrigger",
+            "url-query-string": "#/components/schemas/externalCdnEdgeRuleNamedTrigger",
+            "random-chance": "#/components/schemas/externalCdnEdgeRuleNamedTrigger",
+            "status-code": "#/components/schemas/externalCdnEdgeRuleNamedTrigger",
+            "request-method": "#/components/schemas/externalCdnEdgeRuleNamedTrigger",
+            "cookie-value": "#/components/schemas/externalCdnEdgeRuleCookieTrigger",
+            "country-state-code": "#/components/schemas/externalCdnEdgeRuleNamedTrigger",
+            "origin-retry-attempt-count": "#/components/schemas/externalCdnEdgeRuleNamedTrigger",
+            "origin-connection-error": "#/components/schemas/externalCdnEdgeRuleNamedTrigger"
+          }
+        },
+        "description": "Named trigger. Responses can gain trigger types later, so accept a `type` you don't recognize.\n",
+        "x-upcloud-short-key": "EdgeRuleTrigger"
+      },
+      "externalCdnEdgeRuleRedirectAction": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "const": "redirect"
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status_code": {
+            "type": "integer",
+            "format": "int32",
+            "enum": [
+              301,
+              302,
+              307,
+              308
+            ]
+          }
+        },
+        "required": [
+          "action",
+          "url",
+          "status_code"
+        ],
+        "description": "Redirects the request to `url` with `status_code`.",
+        "x-upcloud-short-key": "EdgeRuleRedirectAction"
+      },
+      "externalCdnEdgeRuleCacheTimeAction": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "const": "override-cache-time"
+          },
+          "ttl_seconds": {
+            "type": "integer",
+            "minimum": 0,
+            "format": "int32"
+          }
+        },
+        "required": [
+          "action",
+          "ttl_seconds"
+        ],
+        "description": "Overrides how long the CDN caches the response.",
+        "x-upcloud-short-key": "EdgeRuleCacheTimeAction"
+      },
+      "externalCdnEdgeRuleBrowserCacheTimeAction": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "const": "override-browser-cache-time"
+          },
+          "ttl_seconds": {
+            "type": "integer",
+            "minimum": 0,
+            "format": "int32"
+          }
+        },
+        "required": [
+          "action",
+          "ttl_seconds"
+        ],
+        "description": "Overrides how long browsers cache the response.",
+        "x-upcloud-short-key": "EdgeRuleBrowserCacheTimeAction"
+      },
+      "externalCdnEdgeRuleRedirectHttpsAction": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "const": "redirect-https"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "description": "Redirects HTTP requests to HTTPS.",
+        "x-upcloud-short-key": "EdgeRuleRedirectHttpsAction"
+      },
+      "externalCdnEdgeRuleBlockRequestAction": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "const": "block-request"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "description": "Blocks the request.",
+        "x-upcloud-short-key": "EdgeRuleBlockRequestAction"
+      },
+      "externalCdnEdgeRuleResponseHeaderAction": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "const": "set-response-header"
+          },
+          "header_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "header_value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "header_name",
+          "header_value"
+        ],
+        "description": "Sets a header on the response.",
+        "x-upcloud-short-key": "EdgeRuleResponseHeaderAction"
+      },
+      "externalCdnEdgeRuleRequestHeaderAction": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "const": "set-request-header"
+          },
+          "header_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "header_value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "header_name",
+          "header_value"
+        ],
+        "description": "Sets a header on the request sent to the origin.",
+        "x-upcloud-short-key": "EdgeRuleRequestHeaderAction"
+      },
+      "externalCdnEdgeRuleIgnoreQueryStringAction": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "const": "ignore-query-string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "description": "Leaves the query string out of the cache key.",
+        "x-upcloud-short-key": "EdgeRuleIgnoreQueryStringAction"
+      },
+      "externalCdnEdgeRuleActionWrite": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/externalCdnEdgeRuleRedirectActionInput"
+          },
+          {
+            "$ref": "#/components/schemas/externalCdnEdgeRuleCacheTimeActionInput"
+          },
+          {
+            "$ref": "#/components/schemas/externalCdnEdgeRuleBrowserCacheTimeActionInput"
+          },
+          {
+            "$ref": "#/components/schemas/externalCdnEdgeRuleRedirectHttpsActionInput"
+          },
+          {
+            "$ref": "#/components/schemas/externalCdnEdgeRuleBlockRequestActionInput"
+          },
+          {
+            "$ref": "#/components/schemas/externalCdnEdgeRuleResponseHeaderActionInput"
+          },
+          {
+            "$ref": "#/components/schemas/externalCdnEdgeRuleRequestHeaderActionInput"
+          },
+          {
+            "$ref": "#/components/schemas/externalCdnEdgeRuleIgnoreQueryStringActionInput"
+          }
+        ],
+        "description": "Writable action.",
+        "x-upcloud-short-key": "EdgeRuleActionWrite"
+      },
+      "externalCdnEdgeRuleAction": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/externalCdnEdgeRuleRedirectAction"
+          },
+          {
+            "$ref": "#/components/schemas/externalCdnEdgeRuleCacheTimeAction"
+          },
+          {
+            "$ref": "#/components/schemas/externalCdnEdgeRuleBrowserCacheTimeAction"
+          },
+          {
+            "$ref": "#/components/schemas/externalCdnEdgeRuleRedirectHttpsAction"
+          },
+          {
+            "$ref": "#/components/schemas/externalCdnEdgeRuleBlockRequestAction"
+          },
+          {
+            "$ref": "#/components/schemas/externalCdnEdgeRuleResponseHeaderAction"
+          },
+          {
+            "$ref": "#/components/schemas/externalCdnEdgeRuleRequestHeaderAction"
+          },
+          {
+            "$ref": "#/components/schemas/externalCdnEdgeRuleIgnoreQueryStringAction"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "action",
+          "mapping": {
+            "redirect": "#/components/schemas/externalCdnEdgeRuleRedirectAction",
+            "override-cache-time": "#/components/schemas/externalCdnEdgeRuleCacheTimeAction",
+            "override-browser-cache-time": "#/components/schemas/externalCdnEdgeRuleBrowserCacheTimeAction",
+            "redirect-https": "#/components/schemas/externalCdnEdgeRuleRedirectHttpsAction",
+            "block-request": "#/components/schemas/externalCdnEdgeRuleBlockRequestAction",
+            "set-response-header": "#/components/schemas/externalCdnEdgeRuleResponseHeaderAction",
+            "set-request-header": "#/components/schemas/externalCdnEdgeRuleRequestHeaderAction",
+            "ignore-query-string": "#/components/schemas/externalCdnEdgeRuleIgnoreQueryStringAction"
+          }
+        },
+        "description": "Writable action. Responses can gain actions later, so accept an `action` you don't recognize.\n",
+        "x-upcloud-short-key": "EdgeRuleAction"
+      },
+      "externalCdnEdgeRuleRedirectActionInput": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "const": "redirect"
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status_code": {
+            "type": "integer",
+            "format": "int32",
+            "enum": [
+              301,
+              302,
+              307,
+              308
+            ]
+          }
+        },
+        "required": [
+          "action",
+          "url",
+          "status_code"
+        ],
+        "additionalProperties": false,
+        "description": "Redirects the request to `url` with `status_code`.",
+        "x-upcloud-short-key": "EdgeRuleRedirectActionInput"
+      },
+      "externalCdnEdgeRuleCacheTimeActionInput": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "const": "override-cache-time"
+          },
+          "ttl_seconds": {
+            "type": "integer",
+            "minimum": 0,
+            "format": "int32"
+          }
+        },
+        "required": [
+          "action",
+          "ttl_seconds"
+        ],
+        "additionalProperties": false,
+        "description": "Overrides how long the CDN caches the response.",
+        "x-upcloud-short-key": "EdgeRuleCacheTimeActionInput"
+      },
+      "externalCdnEdgeRuleBrowserCacheTimeActionInput": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "const": "override-browser-cache-time"
+          },
+          "ttl_seconds": {
+            "type": "integer",
+            "minimum": 0,
+            "format": "int32"
+          }
+        },
+        "required": [
+          "action",
+          "ttl_seconds"
+        ],
+        "additionalProperties": false,
+        "description": "Overrides how long browsers cache the response.",
+        "x-upcloud-short-key": "EdgeRuleBrowserCacheTimeActionInput"
+      },
+      "externalCdnEdgeRuleRedirectHttpsActionInput": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "const": "redirect-https"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false,
+        "description": "Redirects HTTP requests to HTTPS.",
+        "x-upcloud-short-key": "EdgeRuleRedirectHttpsActionInput"
+      },
+      "externalCdnEdgeRuleBlockRequestActionInput": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "const": "block-request"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false,
+        "description": "Blocks the request.",
+        "x-upcloud-short-key": "EdgeRuleBlockRequestActionInput"
+      },
+      "externalCdnEdgeRuleResponseHeaderActionInput": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "const": "set-response-header"
+          },
+          "header_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "header_value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "header_name",
+          "header_value"
+        ],
+        "additionalProperties": false,
+        "description": "Sets a header on the response.",
+        "x-upcloud-short-key": "EdgeRuleResponseHeaderActionInput"
+      },
+      "externalCdnEdgeRuleRequestHeaderActionInput": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "const": "set-request-header"
+          },
+          "header_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "header_value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "header_name",
+          "header_value"
+        ],
+        "additionalProperties": false,
+        "description": "Sets a header on the request sent to the origin.",
+        "x-upcloud-short-key": "EdgeRuleRequestHeaderActionInput"
+      },
+      "externalCdnEdgeRuleIgnoreQueryStringActionInput": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "const": "ignore-query-string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false,
+        "description": "Leaves the query string out of the cache key.",
+        "x-upcloud-short-key": "EdgeRuleIgnoreQueryStringActionInput"
+      },
+      "externalCdnEdgeRule": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Identifier of the edge rule."
+          },
+          "description": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "order_index": {
+            "type": "integer",
+            "minimum": 0,
+            "format": "int32",
+            "description": "Position of the rule, counted from 0 without gaps."
+          },
+          "trigger_matching_type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/externalCdnMatchingType"
+              }
+            ],
+            "description": "How the rule combines its triggers."
+          },
+          "triggers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/externalCdnEdgeRuleTrigger"
+            },
+            "minItems": 1
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/externalCdnEdgeRuleAction"
+            },
+            "minItems": 1,
+            "description": "Actions applied when the rule matches, in execution order."
+          }
+        },
+        "required": [
+          "id",
+          "description",
+          "enabled",
+          "order_index",
+          "trigger_matching_type",
+          "triggers",
+          "actions"
+        ],
+        "description": "Edge rule of a CDN. Edge rules have no timestamps.",
+        "example": {
+          "id": "4c2a9b7e-1d0f-4a6b-8c3e-5f7a9b1c2d3e",
+          "description": "Redirect the apex to the www host",
+          "enabled": true,
+          "order_index": 0,
+          "trigger_matching_type": "match-any",
+          "triggers": [
+            {
+              "type": "url",
+              "pattern_matching_type": "match-any",
+              "patterns": [
+                "https://example.com/*"
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "action": "redirect",
+              "url": "https://www.example.com/",
+              "status_code": 301
+            }
+          ]
+        },
+        "x-upcloud-short-key": "EdgeRule"
+      },
+      "externalCdnEdgeRuleList": {
+        "type": "object",
+        "properties": {
+          "edge_rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/externalCdnEdgeRule"
+            },
+            "uniqueItems": true,
+            "description": "Edge rules in `order_index` order."
+          }
+        },
+        "required": [
+          "edge_rules"
+        ],
+        "description": "Edge rules of a CDN.",
+        "x-upcloud-short-key": "EdgeRuleList"
+      },
+      "externalCdnEdgeRuleCreate": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "trigger_matching_type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/externalCdnMatchingType"
+              }
+            ],
+            "description": "How the rule combines its triggers.",
+            "default": "match-any"
+          },
+          "triggers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/externalCdnEdgeRuleWritableTrigger"
+            },
+            "minItems": 1
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/externalCdnEdgeRuleActionWrite"
+            },
+            "minItems": 1,
+            "description": "Actions applied when the rule matches, in execution order."
+          }
+        },
+        "required": [
+          "description",
+          "enabled",
+          "triggers",
+          "actions"
+        ],
+        "additionalProperties": false,
+        "description": "Edge rule to create.",
+        "example": {
+          "description": "Redirect the apex to the www host",
+          "enabled": true,
+          "trigger_matching_type": "match-any",
+          "triggers": [
+            {
+              "type": "url",
+              "pattern_matching_type": "match-any",
+              "patterns": [
+                "https://example.com/*"
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "action": "redirect",
+              "url": "https://www.example.com/",
+              "status_code": 301
+            }
+          ]
+        },
+        "x-upcloud-short-key": "EdgeRuleCreate"
+      },
+      "externalCdnEdgeRulePatch": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "order_index": {
+            "type": "integer",
+            "minimum": 0,
+            "format": "int32",
+            "description": "New position of the rule, at most the number of rules minus one."
+          },
+          "trigger_matching_type": {
+            "$ref": "#/components/schemas/externalCdnMatchingType"
+          },
+          "triggers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/externalCdnEdgeRuleWritableTrigger"
+            },
+            "minItems": 1
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/externalCdnEdgeRuleActionWrite"
+            },
+            "minItems": 1,
+            "description": "Replaces the action list, in execution order."
+          }
+        },
+        "minProperties": 1,
+        "additionalProperties": false,
+        "description": "Edge-rule fields to modify. Omitted fields remain unchanged, and a supplied list replaces the stored\none.\n",
+        "x-upcloud-short-key": "EdgeRulePatch"
+      },
+      "externalCdnCDNMetricsEdgeRegion": {
+        "type": "object",
+        "properties": {
+          "edge_region": {
+            "$ref": "#/components/schemas/externalCdnEdgeRegion"
+          },
+          "bandwidth_used": {
+            "type": "integer",
+            "minimum": 0,
+            "format": "int64",
+            "description": "Bandwidth served in this edge region, in bytes."
+          },
+          "estimated_price": {
+            "type": "number",
+            "minimum": 0,
+            "format": "double",
+            "description": "Estimated bandwidth price for the edge region in USD, rounded to 6 decimals."
+          }
+        },
+        "required": [
+          "edge_region",
+          "bandwidth_used",
+          "estimated_price"
+        ],
+        "description": "Bandwidth used in one edge region during the period, and its estimated price.",
+        "x-upcloud-short-key": "CDNMetricsEdgeRegion"
+      },
+      "externalCdnCDNMetrics": {
+        "type": "object",
+        "properties": {
+          "estimated_bandwidth_price": {
+            "type": "number",
+            "minimum": 0,
+            "format": "double",
+            "description": "Estimated bandwidth price for the period in USD, the sum of the edge region prices."
+          },
+          "total_bandwidth_used": {
+            "type": "integer",
+            "minimum": 0,
+            "format": "int64",
+            "description": "Total bandwidth served, in bytes."
+          },
+          "total_requests_served": {
+            "type": "integer",
+            "minimum": 0,
+            "format": "int64"
+          },
+          "edge_regions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/externalCdnCDNMetricsEdgeRegion"
+            },
+            "uniqueItems": true,
+            "description": "Edge regions that served traffic in the period, which can include regions outside the CDN's\n`edge_regions`.\n"
+          }
+        },
+        "required": [
+          "estimated_bandwidth_price",
+          "total_bandwidth_used",
+          "total_requests_served",
+          "edge_regions"
+        ],
+        "description": "Usage totals and estimated prices for the period.",
+        "x-upcloud-short-key": "CDNMetrics"
+      },
+      "externalCdnCDNMetricsSeriesItem": {
+        "type": "object",
+        "properties": {
+          "start_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "bandwidth_used": {
+            "type": "integer",
+            "minimum": 0,
+            "format": "int64",
+            "description": "Total bandwidth served in bytes."
+          },
+          "bandwidth_cached": {
+            "type": "integer",
+            "minimum": 0,
+            "format": "int64",
+            "description": "Bandwidth served from cache in bytes."
+          },
+          "requests_served": {
+            "type": "integer",
+            "minimum": 0,
+            "format": "int64"
+          },
+          "pull_requests_pulled": {
+            "type": "integer",
+            "minimum": 0,
+            "format": "int64",
+            "description": "Origin pull requests issued."
+          },
+          "origin_traffic": {
+            "type": "integer",
+            "minimum": 0,
+            "format": "int64",
+            "description": "Origin traffic in bytes."
+          },
+          "origin_shield_bandwidth_used": {
+            "type": "integer",
+            "minimum": 0,
+            "format": "int64"
+          },
+          "origin_shield_internal_bandwidth_used": {
+            "type": "integer",
+            "minimum": 0,
+            "format": "int64"
+          },
+          "origin_response_time": {
+            "type": "number",
+            "minimum": 0,
+            "format": "double",
+            "description": "Average origin response time for the bucket, in milliseconds."
+          },
+          "cache_hit_rate": {
+            "type": "number",
+            "maximum": 100,
+            "minimum": 0,
+            "format": "double",
+            "description": "Cache hit rate for the bucket, as a percentage."
+          },
+          "errors_3xx": {
+            "type": "integer",
+            "minimum": 0,
+            "format": "int64"
+          },
+          "errors_4xx": {
+            "type": "integer",
+            "minimum": 0,
+            "format": "int64"
+          },
+          "errors_5xx": {
+            "type": "integer",
+            "minimum": 0,
+            "format": "int64"
+          }
+        },
+        "required": [
+          "start_at",
+          "end_at",
+          "bandwidth_used",
+          "bandwidth_cached",
+          "requests_served",
+          "pull_requests_pulled",
+          "origin_traffic",
+          "origin_shield_bandwidth_used",
+          "origin_shield_internal_bandwidth_used",
+          "origin_response_time",
+          "cache_hit_rate",
+          "errors_3xx",
+          "errors_4xx",
+          "errors_5xx"
+        ],
+        "description": "Usage in one time bucket, from start_at to end_at.",
+        "x-upcloud-short-key": "CDNMetricsSeriesItem"
+      },
+      "externalCdnCDNMetricSeries": {
+        "type": "object",
+        "properties": {
+          "metric_series": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/externalCdnCDNMetricsSeriesItem"
+            },
+            "uniqueItems": true,
+            "description": "Buckets in the requested order."
+          }
+        },
+        "required": [
+          "metric_series"
+        ],
+        "description": "Usage buckets for the requested range.",
+        "x-upcloud-short-key": "CDNMetricSeries"
+      },
+      "externalCdnProblem400": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/externalCdnProblem"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "const": 400
+              }
+            }
+          }
+        ],
+        "description": "Problem details for a 400 Bad Request response.",
+        "x-upcloud-short-key": "problem400"
+      },
+      "externalCdnProblem": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "format": "uri",
+            "description": "URI identifying the problem. The fragment is ERROR_ followed by the stable error code, for example #ERROR_CDN_NOT_FOUND for CDN_NOT_FOUND."
+          },
+          "title": {
+            "type": "string",
+            "description": "Human-readable summary of the problem."
+          },
+          "detail": {
+            "type": "string",
+            "description": "Human-readable explanation of this occurrence."
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "HTTP status code."
+          },
+          "correlation_id": {
+            "type": "string",
+            "description": "Identifier of the request that produced the problem."
+          },
+          "invalid_params": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "reason"
+              ]
+            },
+            "description": "Request fields that failed validation."
+          }
+        },
+        "required": [
+          "title",
+          "status"
+        ],
+        "description": "Problem details for an HTTP API error.",
+        "x-upcloud-short-key": "problem"
+      },
+      "externalCdnProblem401": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/externalCdnProblem"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "const": 401
+              }
+            }
+          }
+        ],
+        "description": "Problem details for a 401 Unauthorized response.",
+        "x-upcloud-short-key": "problem401"
+      },
+      "externalCdnProblem403": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/externalCdnProblem"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "const": 403
+              }
+            }
+          }
+        ],
+        "description": "Problem details for a 403 Forbidden response.",
+        "x-upcloud-short-key": "problem403"
+      },
+      "externalCdnProblem404": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/externalCdnProblem"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "const": 404
+              }
+            }
+          }
+        ],
+        "description": "Problem details for a 404 Not Found response.",
+        "x-upcloud-short-key": "problem404"
+      },
+      "externalCdnProblem409": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/externalCdnProblem"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "const": 409
+              }
+            }
+          }
+        ],
+        "description": "Problem details for a 409 Conflict response.",
+        "x-upcloud-short-key": "problem409"
+      },
+      "externalCdnCdn": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Identifier of the CDN."
+          },
+          "name": {
+            "type": "string",
+            "description": "Display name."
+          },
+          "hostname_prefix": {
+            "type": "string",
+            "description": "Prefix of the system hostname, in the form `CDNCreate.hostname_prefix` requires. Cannot be changed\nafter creation. A CDN created before that form was required returns its prefix as stored.\n"
+          },
+          "origin_url": {
+            "$ref": "#/components/schemas/externalCdnOriginURL"
+          },
+          "host_header": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Host header sent to the origin, or `null` to send the hostname of `origin_url`. Ignored if\n`forward_host_header` is `true`.\n"
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "high-volume"
+            ],
+            "description": "Service tier. Cannot be changed after creation."
+          },
+          "edge_regions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/externalCdnEdgeRegion"
+            },
+            "minItems": 1,
+            "uniqueItems": true,
+            "description": "Edge regions that serve traffic. Returned sorted; order is not significant."
+          },
+          "traffic_amount": {
+            "type": "integer",
+            "minimum": 0,
+            "format": "int64",
+            "description": "Traffic this calendar month, in bytes."
+          },
+          "current_cost": {
+            "type": "number",
+            "minimum": 0,
+            "format": "double",
+            "description": "Charge for this calendar month so far, in USD."
+          },
+          "smart_cache": {
+            "type": "boolean",
+            "description": "Uses a cache-friendly interpretation of cache directives."
+          },
+          "follow_redirects": {
+            "type": "boolean",
+            "description": "Follows redirects from the origin."
+          },
+          "forward_host_header": {
+            "type": "boolean",
+            "description": "Forwards the client's Host header to the origin, taking precedence over `host_header`. Responses are\nstill cached per path, not per hostname (see `cache_key_components`).\n"
+          },
+          "retry_failed_requests": {
+            "type": "boolean",
+            "description": "Retries origin requests that return a 5xx status."
+          },
+          "strip_response_cookies": {
+            "type": "boolean",
+            "description": "Removes `Set-Cookie` from every response unless an edge rule overrides it."
+          },
+          "origin_connect_timeout": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int32",
+            "description": "Seconds to wait for the origin connection."
+          },
+          "origin_response_timeout": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int32",
+            "description": "Seconds to wait for the origin response."
+          },
+          "operational_state": {
+            "type": "string",
+            "description": "Operational state of the CDN, `running` from creation. Later releases may add values, so treat\nan unknown value as not running.\n"
+          },
+          "set_cors_headers": {
+            "type": "boolean",
+            "description": "Whether the CDN sets its own CORS headers on responses for the filename extensions in\n`cors_header_extensions`.\n"
+          },
+          "cors_header_extensions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true,
+            "description": "Filename extensions that receive the CDN's CORS headers. `[\"*\"]` means every response. Entries are\nreturned in the normalized form described in `CDNCreate.cors_header_extensions` (lowercase, without\na leading dot), which can differ from what was sent. Entries stored before normalization are\nreturned as stored; a `PATCH` that sends back entries which repeat after normalization returns 400\n`INVALID_REQUEST`. Returned sorted; order is not significant.\n"
+          },
+          "cache_key_components": {
+            "$ref": "#/components/schemas/externalCdnCacheKeyComponents"
+          },
+          "allowed_referrers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true,
+            "description": "Referrer hostnames allowed to access the CDN. `example.com` allows only that hostname;\n`*.example.com` allows `example.com` and its subdomains at any depth. An empty array allows every\nreferrer. Entries are returned in the normalized form described in `CDNCreate.allowed_referrers`\n(lowercase, without a trailing dot), which can differ from what was sent. Entries stored before\nhostname validation are returned as stored; a `PATCH` that sends one back returns 400\n`INVALID_REQUEST`, so replace it first. Returned sorted; order is not significant.\n"
+          },
+          "blocked_referrers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true,
+            "description": "Referrer hostnames that are blocked. `example.com` blocks only that hostname; `*.example.com`\nblocks `example.com` and its subdomains at any depth. Entries are returned in the normalized form\ndescribed in `CDNCreate.blocked_referrers` (lowercase, without a trailing dot), which can differ\nfrom what was sent. Entries stored before hostname validation are returned as stored, as described\non `allowed_referrers`. Returned sorted; order is not significant.\n"
+          },
+          "block_no_referrer": {
+            "type": "boolean",
+            "description": "Blocks requests without a `Referer` header. Has no effect when `allowed_referrers` is empty.\n"
+          },
+          "monthly_bandwidth_limit": {
+            "type": "integer",
+            "maximum": 100000000000000,
+            "minimum": 0,
+            "format": "int64",
+            "description": "Monthly bandwidth cap in bytes. `0` means no cap.\n"
+          },
+          "hostnames": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/externalCdnCDNHostname"
+            },
+            "minItems": 1,
+            "uniqueItems": true,
+            "description": "Hostnames of the CDN, including the system hostname. Returned sorted by hostname; order is not\nsignificant. Changes use the hostname endpoints.\n"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Time the CDN was created."
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Time the CDN was last modified. Equal to `created_at` on creation."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "hostname_prefix",
+          "origin_url",
+          "host_header",
+          "tier",
+          "edge_regions",
+          "traffic_amount",
+          "current_cost",
+          "smart_cache",
+          "follow_redirects",
+          "forward_host_header",
+          "retry_failed_requests",
+          "strip_response_cookies",
+          "origin_connect_timeout",
+          "origin_response_timeout",
+          "operational_state",
+          "set_cors_headers",
+          "cors_header_extensions",
+          "cache_key_components",
+          "allowed_referrers",
+          "blocked_referrers",
+          "block_no_referrer",
+          "monthly_bandwidth_limit",
+          "hostnames",
+          "created_at",
+          "updated_at"
+        ],
+        "description": "CDN configuration and state, with the effective value of every setting.\n",
+        "example": {
+          "id": "8f3c1a0e-4b2d-4f6a-9c0e-1d2b3a4f5c6d",
+          "name": "www",
+          "hostname_prefix": "www-example",
+          "origin_url": "https://origin.example.com",
+          "host_header": null,
+          "tier": "standard",
+          "edge_regions": [
+            "europe"
+          ],
+          "traffic_amount": 0,
+          "current_cost": 0,
+          "smart_cache": true,
+          "follow_redirects": false,
+          "forward_host_header": false,
+          "retry_failed_requests": false,
+          "strip_response_cookies": false,
+          "origin_connect_timeout": 10,
+          "origin_response_timeout": 60,
+          "operational_state": "running",
+          "set_cors_headers": true,
+          "cors_header_extensions": [
+            "css",
+            "eot",
+            "gif",
+            "jpeg",
+            "jpg",
+            "js",
+            "mp3",
+            "mp4",
+            "mpeg",
+            "png",
+            "svg",
+            "ttf",
+            "webm",
+            "webp",
+            "woff",
+            "woff2"
+          ],
+          "cache_key_components": {
+            "query_string_parameters": [
+              "*"
+            ],
+            "sort_query_string": true
+          },
+          "allowed_referrers": [],
+          "blocked_referrers": [],
+          "block_no_referrer": false,
+          "monthly_bandwidth_limit": 100000000000000,
+          "hostnames": [
+            {
+              "hostname": "www-example.b-cdn.net",
+              "redirect_https": true,
+              "is_system": true,
+              "has_certificate": true,
+              "certificate_key_type": "ecdsa",
+              "certificate_type": "managed"
+            },
+            {
+              "hostname": "www.example.com",
+              "redirect_https": false,
+              "is_system": false,
+              "has_certificate": false,
+              "certificate_key_type": null,
+              "certificate_type": null
+            }
+          ],
+          "created_at": "2026-10-21T12:00:00Z",
+          "updated_at": "2026-10-21T12:00:00Z"
+        },
+        "x-upcloud-short-key": "cdn"
       },
       "kubernetesVersion": {
         "type": "object",
@@ -61499,6 +64280,276 @@
           }
         }
       },
+      "externalCdnBadRequest": {
+        "description": "The request is malformed or fails validation.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnProblem400"
+            }
+          }
+        }
+      },
+      "externalCdnUnauthorized": {
+        "description": "The request is not authenticated.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnProblem401"
+            }
+          }
+        }
+      },
+      "externalCdnCdnForbidden": {
+        "description": "Not allowed. Subaccounts get `SUBACCOUNT_NOT_SUPPORTED`, \"This product is not yet available for subaccounts.\", on every CDN endpoint. If your access rules don't allow the action on the CDN, you get `FORBIDDEN`, \"Access to the CDN is not allowed.\". Listing CDNs leaves out the CDNs your access rules don't allow reading instead.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnProblem403"
+            }
+          }
+        }
+      },
+      "externalCdnNotFound": {
+        "description": "The requested resource was not found.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnProblem404"
+            }
+          }
+        }
+      },
+      "externalCdnConflict": {
+        "description": "The request conflicts with the current state of the resource.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnProblem409"
+            }
+          }
+        }
+      },
+      "externalCdnDefaultError": {
+        "description": "Unexpected error, including an upstream failure (`GENERAL_FAILURE`).",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnProblem"
+            }
+          }
+        }
+      },
+      "externalCdnListCDNs200": {
+        "description": "The CDNs matching the query are returned.",
+        "headers": {
+          "UpCloud-Total-Count": {
+            "description": "Number of CDNs matching the query.",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnCDNList"
+            }
+          }
+        }
+      },
+      "externalCdnCreateCDN201": {
+        "description": "The CDN was created and its effective configuration is returned.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnCdn"
+            }
+          }
+        }
+      },
+      "externalCdnCreateCDN402": {
+        "description": "Your account has insufficient credits for a CDN (`INSUFFICIENT_CREDITS`).",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnProblem"
+            }
+          }
+        }
+      },
+      "externalCdnCreateCDN403": {
+        "description": "Subaccounts get `SUBACCOUNT_NOT_SUPPORTED`, and you get `FORBIDDEN` if your access rules don't allow creating CDNs. Your account has reached its CDN quota (`CDN_ZONE_QUOTA_EXCEEDED`), its trial period is over (`TRIAL_PERIOD_OVER`), or the `high-volume` tier is not enabled for your account (`CDN_TIER_NOT_AVAILABLE`).",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnProblem"
+            }
+          }
+        }
+      },
+      "externalCdnGetCDN200": {
+        "description": "The CDN details are returned.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnCdn"
+            }
+          }
+        }
+      },
+      "externalCdnModifyCDN200": {
+        "description": "The modification was applied and the updated CDN is returned.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnCdn"
+            }
+          }
+        }
+      },
+      "externalCdnDeleteCDN204": {
+        "description": "The CDN was deleted. No response body is returned."
+      },
+      "externalCdnPurgeCDNCache204": {
+        "description": "The cache was purged. No response body is returned."
+      },
+      "externalCdnListCDNHostnames200": {
+        "description": "The CDN's hostnames are returned.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnCDNHostnameList"
+            }
+          }
+        }
+      },
+      "externalCdnCreateCDNHostname201": {
+        "description": "The hostname was added and is returned.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnCDNHostname"
+            }
+          }
+        }
+      },
+      "externalCdnGetCDNHostname200": {
+        "description": "The hostname details are returned.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnCDNHostname"
+            }
+          }
+        }
+      },
+      "externalCdnModifyCDNHostname200": {
+        "description": "The modification was applied and the updated hostname is returned.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnCDNHostname"
+            }
+          }
+        }
+      },
+      "externalCdnDeleteCDNHostname204": {
+        "description": "The hostname was removed. No response body is returned."
+      },
+      "externalCdnGetCDNHostnameDNSStatus200": {
+        "description": "The DNS status of the hostname is returned.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnHostnameDNSStatus"
+            }
+          }
+        }
+      },
+      "externalCdnGetCDNHostnameDNSStatus503": {
+        "description": "The DNS lookup failed and the status is unknown (`CDN_HOSTNAME_DNS_LOOKUP_FAILED`).",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnProblem"
+            }
+          }
+        }
+      },
+      "externalCdnReplaceCDNHostnameCertificate200": {
+        "description": "The certificate was requested or installed, and the hostname is returned.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnCDNHostname"
+            }
+          }
+        }
+      },
+      "externalCdnListCDNEdgeRules200": {
+        "description": "The CDN's edge rules are returned.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnEdgeRuleList"
+            }
+          }
+        }
+      },
+      "externalCdnCreateCDNEdgeRule201": {
+        "description": "The edge rule was created and is returned.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnEdgeRule"
+            }
+          }
+        }
+      },
+      "externalCdnModifyCDNEdgeRule200": {
+        "description": "The modification was applied and the updated edge rule is returned.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnEdgeRule"
+            }
+          }
+        }
+      },
+      "externalCdnDeleteCDNEdgeRule204": {
+        "description": "The edge rule was deleted. No response body is returned."
+      },
+      "externalCdnGetCDNMetrics200": {
+        "description": "The CDN's usage and estimated prices for the period are returned.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnCDNMetrics"
+            }
+          }
+        }
+      },
+      "externalCdnListCDNMetricsSeries200": {
+        "description": "The usage buckets for the range are returned.",
+        "headers": {
+          "UpCloud-Total-Count": {
+            "description": "Number of buckets with data in the range, before `limit` and `offset` apply.",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnCDNMetricSeries"
+            }
+          }
+        }
+      },
       "kubernetesBadRequest": {
         "description": "400 Bad request",
         "content": {
@@ -74759,6 +77810,183 @@
           "pattern": "^(0[1-9]|1[0-2])$"
         }
       },
+      "externalCdnCdnId": {
+        "name": "id",
+        "in": "path",
+        "description": "Identifier of the CDN. An unknown or malformed value returns 404 `CDN_NOT_FOUND`.",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "externalCdnHostname": {
+        "name": "hostname",
+        "in": "path",
+        "description": "Hostname on the CDN, percent-encoded. Surrounding whitespace, letter case, and one trailing dot are\nignored. Internationalized names use the A-label (punycode) form, such as `xn--bcher-kva.example`. An\nempty hostname returns 400 `CDN_HOSTNAME_INVALID`.\n",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "externalCdnEdgeRuleId": {
+        "name": "rule-id",
+        "in": "path",
+        "description": "Identifier of the edge rule.",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "externalCdnListQ": {
+        "name": "q",
+        "in": "query",
+        "description": "Case-insensitive search on the CDN name.",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "externalCdnListLimit": {
+        "name": "limit",
+        "in": "query",
+        "description": "Maximum number of CDNs to return.",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "maximum": 100,
+          "minimum": 0,
+          "format": "int32",
+          "default": 10
+        }
+      },
+      "externalCdnListOffset": {
+        "name": "offset",
+        "in": "query",
+        "description": "Number of matching CDNs to skip before returning results.",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "minimum": 0,
+          "format": "int32",
+          "default": 0
+        }
+      },
+      "externalCdnListSort": {
+        "name": "sort",
+        "in": "query",
+        "description": "Field to sort by, prefix with '-' for descending order. Defaults to newest first.",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "created_at",
+            "-created_at"
+          ],
+          "default": "-created_at"
+        }
+      },
+      "externalCdnGetCDNMetricsFrom": {
+        "name": "from",
+        "in": "query",
+        "description": "Start of the period, inclusive. Supplied together with `to` and earlier than it.",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "examples": [
+            "2026-06-01T00:00:00Z"
+          ],
+          "format": "date-time"
+        }
+      },
+      "externalCdnGetCDNMetricsTo": {
+        "name": "to",
+        "in": "query",
+        "description": "End of the period, inclusive. Every UTC day the period touches counts toward its 40-day limit.",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "examples": [
+            "2026-06-02T00:00:00Z"
+          ],
+          "format": "date-time"
+        }
+      },
+      "externalCdnListCDNMetricsSeriesFrom": {
+        "name": "from",
+        "in": "query",
+        "description": "Start of the range. Must be earlier than `to`.",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "examples": [
+            "2026-06-01T00:00:00Z"
+          ],
+          "format": "date-time"
+        }
+      },
+      "externalCdnListCDNMetricsSeriesTo": {
+        "name": "to",
+        "in": "query",
+        "description": "End of the range, inclusive. Every UTC day the range touches counts toward its day limit.",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "examples": [
+            "2026-06-02T00:00:00Z"
+          ],
+          "format": "date-time"
+        }
+      },
+      "externalCdnListCDNMetricsSeriesInterval": {
+        "name": "interval",
+        "in": "query",
+        "description": "Bucket size, hourly or daily.",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "PT1H",
+            "PT24H"
+          ]
+        }
+      },
+      "externalCdnListCDNMetricsSeriesLimit": {
+        "name": "limit",
+        "in": "query",
+        "description": "Maximum number of buckets to return. All buckets are returned when omitted.",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "minimum": 0,
+          "format": "int32"
+        }
+      },
+      "externalCdnListCDNMetricsSeriesOffset": {
+        "name": "offset",
+        "in": "query",
+        "description": "Number of buckets to skip before returning results.",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "minimum": 0,
+          "format": "int32",
+          "default": 0
+        }
+      },
+      "externalCdnListCDNMetricsSeriesSort": {
+        "name": "sort",
+        "in": "query",
+        "description": "Bucket order by start time.",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "start_at",
+            "-start_at"
+          ],
+          "default": "start_at"
+        }
+      },
       "getKubernetesClusterOIDCKubeconfigAudience": {
         "name": "audience",
         "in": "query",
@@ -82372,6 +85600,137 @@
         },
         "required": true
       },
+      "externalCdnCreateCDN": {
+        "description": "Configuration of the CDN to create.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnCDNCreate"
+            }
+          }
+        },
+        "required": true
+      },
+      "externalCdnModifyCDN": {
+        "description": "Fields to change. Omitted fields stay unchanged.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnCDNPatch"
+            }
+          }
+        },
+        "required": true
+      },
+      "externalCdnPurgeCDNCache": {
+        "description": "An empty object, or no body.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnCachePurgeInput"
+            },
+            "example": {}
+          }
+        },
+        "required": false
+      },
+      "externalCdnCreateCDNHostname": {
+        "description": "Hostname to add.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnCDNHostnameInput"
+            },
+            "example": {
+              "hostname": "www.example.com",
+              "redirect_https": false
+            }
+          }
+        },
+        "required": true
+      },
+      "externalCdnModifyCDNHostname": {
+        "description": "Hostname settings to change.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnCDNHostnamePatch"
+            },
+            "example": {
+              "redirect_https": true
+            }
+          }
+        },
+        "required": true
+      },
+      "externalCdnReplaceCDNHostnameCertificate": {
+        "description": "Certificate to request or install.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnHostnameCertificatePut"
+            },
+            "examples": {
+              "managed": {
+                "value": {
+                  "type": "managed"
+                }
+              },
+              "custom": {
+                "value": {
+                  "type": "custom",
+                  "certificate": "-----BEGIN CERTIFICATE-----\nMIIB...\n-----END CERTIFICATE-----",
+                  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIB...\n-----END PRIVATE KEY-----"
+                }
+              }
+            }
+          }
+        },
+        "required": true
+      },
+      "externalCdnCreateCDNEdgeRule": {
+        "description": "Edge rule to create.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnEdgeRuleCreate"
+            },
+            "example": {
+              "description": "Redirect the apex to the www host",
+              "enabled": true,
+              "trigger_matching_type": "match-any",
+              "triggers": [
+                {
+                  "type": "url",
+                  "pattern_matching_type": "match-any",
+                  "patterns": [
+                    "https://example.com/*"
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "action": "redirect",
+                  "url": "https://www.example.com/",
+                  "status_code": 301
+                }
+              ]
+            }
+          }
+        },
+        "required": true
+      },
+      "externalCdnModifyCDNEdgeRule": {
+        "description": "Edge-rule fields to change. Omitted fields stay unchanged.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/externalCdnEdgeRulePatch"
+            }
+          }
+        },
+        "required": true
+      },
       "kubernetesPostCluster": {
         "description": "postCluster requestBody",
         "content": {
@@ -84320,6 +87679,10 @@
     {
       "name": "account",
       "description": "Account management and authentication"
+    },
+    {
+      "name": "external-cdn",
+      "description": "A CDN caches content from an origin server at edge locations and serves it over its system hostname\nor custom hostnames, with managed or custom TLS certificates. The CDN API manages CDNs, hostnames\nand certificates, edge rules and cache purges, and reports usage metrics. Amounts are in USD. Response\narrays are empty rather than null, and response objects may gain fields that clients should ignore.\nEdge-rule responses may also gain trigger types and actions, which clients should accept.\nFields whose request description says entries are normalized are returned in that normalized form,\nexcept older values as described on `CDN.allowed_referrers`, `CDN.cors_header_extensions`, and\n`CDN.origin_url`.\nSubaccounts can't use the CDN API yet: every endpoint returns 403 `SUBACCOUNT_NOT_SUPPORTED`.\n"
     },
     {
       "name": "kubernetes",

@@ -7,10 +7,10 @@ import (
 	"net/http"
 )
 
-const requestSweepSpecVersion = "0.0.118"
-const requestSweepSpecSHA256 = "a185e744c9e7152f5e9ce310ab08749dfb89d991a195101451ec4d6ea6d4dbcd"
+const requestSweepSpecVersion = "0.0.119"
+const requestSweepSpecSHA256 = "165b014d00cbc70f980a77ee6ba252a40c568b46842c517e56eef4af327451cc"
 
-const requestSweepOperationCount = 538
+const requestSweepOperationCount = 557
 
 var operationAdapters = []operationAdapter{
 	{ID: "deleteSubaccount", Method: "DELETE", PathTemplate: "/1.3/account/sub/{username}",
@@ -457,6 +457,70 @@ var operationAdapters = []operationAdapter{
 			observed.expectedPath = expectedPath
 			observed.hasExpectedPath = true
 			return client.DeleteDatabaseUser(ctx, uuid, username)
+		}},
+	{ID: "deleteCDN", Method: "DELETE", PathTemplate: "/1.3/external/cdn/{id}",
+		PathParams: []pathContract{{Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: "", SampleJSON: "\"request-sweep-value\""}}, Query: []queryContract{}, Headers: []headerContract{}, BodyRequired: false, BodyMediaTypes: []string{}, BodySampleJSON: "", Invoke: func(ctx context.Context, client *upcloud.Client, observed *capturedRequest, bodySampleOverride string) (*http.Response, error) {
+			observed.expectedQuery = make(map[string][]string)
+			observed.hasExpectedQuery = true
+			id, err := requestSampleFromJSON[upcloud.ExternalCdnCdnId]("\"request-sweep-value\"")
+			if err != nil {
+				return nil, err
+			}
+			expectedPath, pathErr := requestPathFromTemplate("/1.3/external/cdn/{id}", []pathValue{
+				{Contract: pathContract{Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: ""}, Value: requestSampleValueFromJSON("\"request-sweep-value\"")},
+			})
+			if pathErr != nil {
+				return nil, pathErr
+			}
+			observed.expectedPath = expectedPath
+			observed.hasExpectedPath = true
+			return client.DeleteCDN(ctx, id)
+		}},
+	{ID: "deleteCDNEdgeRule", Method: "DELETE", PathTemplate: "/1.3/external/cdn/{id}/edge-rules/{rule-id}",
+		PathParams: []pathContract{{Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: "", SampleJSON: "\"request-sweep-value\""}, {Name: "rule-id", Style: "simple", Explode: false, SchemaType: "string", Format: "", SampleJSON: "\"request-sweep-value\""}}, Query: []queryContract{}, Headers: []headerContract{}, BodyRequired: false, BodyMediaTypes: []string{}, BodySampleJSON: "", Invoke: func(ctx context.Context, client *upcloud.Client, observed *capturedRequest, bodySampleOverride string) (*http.Response, error) {
+			observed.expectedQuery = make(map[string][]string)
+			observed.hasExpectedQuery = true
+			id, err := requestSampleFromJSON[upcloud.ExternalCdnCdnId]("\"request-sweep-value\"")
+			if err != nil {
+				return nil, err
+			}
+			ruleId, err := requestSampleFromJSON[upcloud.ExternalCdnEdgeRuleId]("\"request-sweep-value\"")
+			if err != nil {
+				return nil, err
+			}
+			expectedPath, pathErr := requestPathFromTemplate("/1.3/external/cdn/{id}/edge-rules/{rule-id}", []pathValue{
+				{Contract: pathContract{Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: ""}, Value: requestSampleValueFromJSON("\"request-sweep-value\"")},
+				{Contract: pathContract{Name: "rule-id", Style: "simple", Explode: false, SchemaType: "string", Format: ""}, Value: requestSampleValueFromJSON("\"request-sweep-value\"")},
+			})
+			if pathErr != nil {
+				return nil, pathErr
+			}
+			observed.expectedPath = expectedPath
+			observed.hasExpectedPath = true
+			return client.DeleteCDNEdgeRule(ctx, id, ruleId)
+		}},
+	{ID: "deleteCDNHostname", Method: "DELETE", PathTemplate: "/1.3/external/cdn/{id}/hostnames/{hostname}",
+		PathParams: []pathContract{{Name: "hostname", Style: "simple", Explode: false, SchemaType: "string", Format: "", SampleJSON: "\"request-sweep-value\""}, {Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: "", SampleJSON: "\"request-sweep-value\""}}, Query: []queryContract{}, Headers: []headerContract{}, BodyRequired: false, BodyMediaTypes: []string{}, BodySampleJSON: "", Invoke: func(ctx context.Context, client *upcloud.Client, observed *capturedRequest, bodySampleOverride string) (*http.Response, error) {
+			observed.expectedQuery = make(map[string][]string)
+			observed.hasExpectedQuery = true
+			id, err := requestSampleFromJSON[upcloud.ExternalCdnCdnId]("\"request-sweep-value\"")
+			if err != nil {
+				return nil, err
+			}
+			hostname, err := requestSampleFromJSON[upcloud.ExternalCdnHostname]("\"request-sweep-value\"")
+			if err != nil {
+				return nil, err
+			}
+			expectedPath, pathErr := requestPathFromTemplate("/1.3/external/cdn/{id}/hostnames/{hostname}", []pathValue{
+				{Contract: pathContract{Name: "hostname", Style: "simple", Explode: false, SchemaType: "string", Format: ""}, Value: requestSampleValueFromJSON("\"request-sweep-value\"")},
+				{Contract: pathContract{Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: ""}, Value: requestSampleValueFromJSON("\"request-sweep-value\"")},
+			})
+			if pathErr != nil {
+				return nil, pathErr
+			}
+			observed.expectedPath = expectedPath
+			observed.hasExpectedPath = true
+			return client.DeleteCDNHostname(ctx, id, hostname)
 		}},
 	{ID: "deleteFileStorage", Method: "DELETE", PathTemplate: "/1.3/file-storage/{service-uuid}",
 		PathParams: []pathContract{{Name: "service-uuid", Style: "simple", Explode: false, SchemaType: "string", Format: "uuid", SampleJSON: "\"17871d62-6964-4336-b68d-4a85a8ee10fe\""}}, Query: []queryContract{}, Headers: []headerContract{}, BodyRequired: false, BodyMediaTypes: []string{}, BodySampleJSON: "", Invoke: func(ctx context.Context, client *upcloud.Client, observed *capturedRequest, bodySampleOverride string) (*http.Response, error) {
@@ -3731,6 +3795,226 @@ var operationAdapters = []operationAdapter{
 			observed.expectedPath = expectedPath
 			observed.hasExpectedPath = true
 			return client.ListEvents(ctx, serverUuid, offset, count)
+		}},
+	{ID: "listCDNs", Method: "GET", PathTemplate: "/1.3/external/cdn",
+		PathParams: []pathContract{}, Query: []queryContract{
+			{Name: "limit", Style: "form", Explode: true, Required: false, SchemaType: "integer", Properties: []string{}, SampleJSON: "10"},
+			{Name: "offset", Style: "form", Explode: true, Required: false, SchemaType: "integer", Properties: []string{}, SampleJSON: "0"},
+			{Name: "q", Style: "form", Explode: true, Required: false, SchemaType: "string", Properties: []string{}, SampleJSON: "\"request-sweep-value\""},
+			{Name: "sort", Style: "form", Explode: true, Required: false, SchemaType: "string", Properties: []string{}, SampleJSON: "\"created_at\""},
+		}, Headers: []headerContract{}, BodyRequired: false, BodyMediaTypes: []string{}, BodySampleJSON: "", Invoke: func(ctx context.Context, client *upcloud.Client, observed *capturedRequest, bodySampleOverride string) (*http.Response, error) {
+			observed.expectedQuery = make(map[string][]string)
+			observed.hasExpectedQuery = true
+			params, err := requestSampleParams[*upcloud.ListCDNsParams]([]queryContract{
+				{Name: "limit", Style: "form", Explode: true, Required: false, SchemaType: "integer", Properties: []string{}, SampleJSON: "10"},
+				{Name: "offset", Style: "form", Explode: true, Required: false, SchemaType: "integer", Properties: []string{}, SampleJSON: "0"},
+				{Name: "q", Style: "form", Explode: true, Required: false, SchemaType: "string", Properties: []string{}, SampleJSON: "\"request-sweep-value\""},
+				{Name: "sort", Style: "form", Explode: true, Required: false, SchemaType: "string", Properties: []string{}, SampleJSON: "\"created_at\""},
+			})
+			if err != nil {
+				return nil, err
+			}
+			expectedQuery, err := expectedQueryFromParams(params, []queryContract{
+				{Name: "limit", Style: "form", Explode: true, Required: false, SchemaType: "integer", Properties: []string{}, SampleJSON: "10"},
+				{Name: "offset", Style: "form", Explode: true, Required: false, SchemaType: "integer", Properties: []string{}, SampleJSON: "0"},
+				{Name: "q", Style: "form", Explode: true, Required: false, SchemaType: "string", Properties: []string{}, SampleJSON: "\"request-sweep-value\""},
+				{Name: "sort", Style: "form", Explode: true, Required: false, SchemaType: "string", Properties: []string{}, SampleJSON: "\"created_at\""},
+			})
+			if err != nil {
+				return nil, err
+			}
+			observed.expectedQuery = expectedQuery
+			expectedPath, pathErr := requestPathFromTemplate("/1.3/external/cdn", []pathValue{})
+			if pathErr != nil {
+				return nil, pathErr
+			}
+			observed.expectedPath = expectedPath
+			observed.hasExpectedPath = true
+			return client.ListCDNs(ctx, params)
+		}},
+	{ID: "getCDN", Method: "GET", PathTemplate: "/1.3/external/cdn/{id}",
+		PathParams: []pathContract{{Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: "", SampleJSON: "\"request-sweep-value\""}}, Query: []queryContract{}, Headers: []headerContract{}, BodyRequired: false, BodyMediaTypes: []string{}, BodySampleJSON: "", Invoke: func(ctx context.Context, client *upcloud.Client, observed *capturedRequest, bodySampleOverride string) (*http.Response, error) {
+			observed.expectedQuery = make(map[string][]string)
+			observed.hasExpectedQuery = true
+			id, err := requestSampleFromJSON[upcloud.ExternalCdnCdnId]("\"request-sweep-value\"")
+			if err != nil {
+				return nil, err
+			}
+			expectedPath, pathErr := requestPathFromTemplate("/1.3/external/cdn/{id}", []pathValue{
+				{Contract: pathContract{Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: ""}, Value: requestSampleValueFromJSON("\"request-sweep-value\"")},
+			})
+			if pathErr != nil {
+				return nil, pathErr
+			}
+			observed.expectedPath = expectedPath
+			observed.hasExpectedPath = true
+			return client.GetCDN(ctx, id)
+		}},
+	{ID: "listCDNEdgeRules", Method: "GET", PathTemplate: "/1.3/external/cdn/{id}/edge-rules",
+		PathParams: []pathContract{{Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: "", SampleJSON: "\"request-sweep-value\""}}, Query: []queryContract{}, Headers: []headerContract{}, BodyRequired: false, BodyMediaTypes: []string{}, BodySampleJSON: "", Invoke: func(ctx context.Context, client *upcloud.Client, observed *capturedRequest, bodySampleOverride string) (*http.Response, error) {
+			observed.expectedQuery = make(map[string][]string)
+			observed.hasExpectedQuery = true
+			id, err := requestSampleFromJSON[upcloud.ExternalCdnCdnId]("\"request-sweep-value\"")
+			if err != nil {
+				return nil, err
+			}
+			expectedPath, pathErr := requestPathFromTemplate("/1.3/external/cdn/{id}/edge-rules", []pathValue{
+				{Contract: pathContract{Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: ""}, Value: requestSampleValueFromJSON("\"request-sweep-value\"")},
+			})
+			if pathErr != nil {
+				return nil, pathErr
+			}
+			observed.expectedPath = expectedPath
+			observed.hasExpectedPath = true
+			return client.ListCDNEdgeRules(ctx, id)
+		}},
+	{ID: "listCDNHostnames", Method: "GET", PathTemplate: "/1.3/external/cdn/{id}/hostnames",
+		PathParams: []pathContract{{Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: "", SampleJSON: "\"request-sweep-value\""}}, Query: []queryContract{}, Headers: []headerContract{}, BodyRequired: false, BodyMediaTypes: []string{}, BodySampleJSON: "", Invoke: func(ctx context.Context, client *upcloud.Client, observed *capturedRequest, bodySampleOverride string) (*http.Response, error) {
+			observed.expectedQuery = make(map[string][]string)
+			observed.hasExpectedQuery = true
+			id, err := requestSampleFromJSON[upcloud.ExternalCdnCdnId]("\"request-sweep-value\"")
+			if err != nil {
+				return nil, err
+			}
+			expectedPath, pathErr := requestPathFromTemplate("/1.3/external/cdn/{id}/hostnames", []pathValue{
+				{Contract: pathContract{Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: ""}, Value: requestSampleValueFromJSON("\"request-sweep-value\"")},
+			})
+			if pathErr != nil {
+				return nil, pathErr
+			}
+			observed.expectedPath = expectedPath
+			observed.hasExpectedPath = true
+			return client.ListCDNHostnames(ctx, id)
+		}},
+	{ID: "getCDNHostname", Method: "GET", PathTemplate: "/1.3/external/cdn/{id}/hostnames/{hostname}",
+		PathParams: []pathContract{{Name: "hostname", Style: "simple", Explode: false, SchemaType: "string", Format: "", SampleJSON: "\"request-sweep-value\""}, {Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: "", SampleJSON: "\"request-sweep-value\""}}, Query: []queryContract{}, Headers: []headerContract{}, BodyRequired: false, BodyMediaTypes: []string{}, BodySampleJSON: "", Invoke: func(ctx context.Context, client *upcloud.Client, observed *capturedRequest, bodySampleOverride string) (*http.Response, error) {
+			observed.expectedQuery = make(map[string][]string)
+			observed.hasExpectedQuery = true
+			id, err := requestSampleFromJSON[upcloud.ExternalCdnCdnId]("\"request-sweep-value\"")
+			if err != nil {
+				return nil, err
+			}
+			hostname, err := requestSampleFromJSON[upcloud.ExternalCdnHostname]("\"request-sweep-value\"")
+			if err != nil {
+				return nil, err
+			}
+			expectedPath, pathErr := requestPathFromTemplate("/1.3/external/cdn/{id}/hostnames/{hostname}", []pathValue{
+				{Contract: pathContract{Name: "hostname", Style: "simple", Explode: false, SchemaType: "string", Format: ""}, Value: requestSampleValueFromJSON("\"request-sweep-value\"")},
+				{Contract: pathContract{Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: ""}, Value: requestSampleValueFromJSON("\"request-sweep-value\"")},
+			})
+			if pathErr != nil {
+				return nil, pathErr
+			}
+			observed.expectedPath = expectedPath
+			observed.hasExpectedPath = true
+			return client.GetCDNHostname(ctx, id, hostname)
+		}},
+	{ID: "getCDNHostnameDNSStatus", Method: "GET", PathTemplate: "/1.3/external/cdn/{id}/hostnames/{hostname}/dns-status",
+		PathParams: []pathContract{{Name: "hostname", Style: "simple", Explode: false, SchemaType: "string", Format: "", SampleJSON: "\"request-sweep-value\""}, {Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: "", SampleJSON: "\"request-sweep-value\""}}, Query: []queryContract{}, Headers: []headerContract{}, BodyRequired: false, BodyMediaTypes: []string{}, BodySampleJSON: "", Invoke: func(ctx context.Context, client *upcloud.Client, observed *capturedRequest, bodySampleOverride string) (*http.Response, error) {
+			observed.expectedQuery = make(map[string][]string)
+			observed.hasExpectedQuery = true
+			id, err := requestSampleFromJSON[upcloud.ExternalCdnCdnId]("\"request-sweep-value\"")
+			if err != nil {
+				return nil, err
+			}
+			hostname, err := requestSampleFromJSON[upcloud.ExternalCdnHostname]("\"request-sweep-value\"")
+			if err != nil {
+				return nil, err
+			}
+			expectedPath, pathErr := requestPathFromTemplate("/1.3/external/cdn/{id}/hostnames/{hostname}/dns-status", []pathValue{
+				{Contract: pathContract{Name: "hostname", Style: "simple", Explode: false, SchemaType: "string", Format: ""}, Value: requestSampleValueFromJSON("\"request-sweep-value\"")},
+				{Contract: pathContract{Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: ""}, Value: requestSampleValueFromJSON("\"request-sweep-value\"")},
+			})
+			if pathErr != nil {
+				return nil, pathErr
+			}
+			observed.expectedPath = expectedPath
+			observed.hasExpectedPath = true
+			return client.GetCDNHostnameDNSStatus(ctx, id, hostname)
+		}},
+	{ID: "getCDNMetrics", Method: "GET", PathTemplate: "/1.3/external/cdn/{id}/metrics",
+		PathParams: []pathContract{{Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: "", SampleJSON: "\"request-sweep-value\""}}, Query: []queryContract{
+			{Name: "from", Style: "form", Explode: true, Required: false, SchemaType: "string", Properties: []string{}, SampleJSON: "\"2026-06-01T00:00:00Z\""},
+			{Name: "to", Style: "form", Explode: true, Required: false, SchemaType: "string", Properties: []string{}, SampleJSON: "\"2026-06-02T00:00:00Z\""},
+		}, Headers: []headerContract{}, BodyRequired: false, BodyMediaTypes: []string{}, BodySampleJSON: "", Invoke: func(ctx context.Context, client *upcloud.Client, observed *capturedRequest, bodySampleOverride string) (*http.Response, error) {
+			observed.expectedQuery = make(map[string][]string)
+			observed.hasExpectedQuery = true
+			id, err := requestSampleFromJSON[upcloud.ExternalCdnCdnId]("\"request-sweep-value\"")
+			if err != nil {
+				return nil, err
+			}
+			params, err := requestSampleParams[*upcloud.GetCDNMetricsParams]([]queryContract{
+				{Name: "from", Style: "form", Explode: true, Required: false, SchemaType: "string", Properties: []string{}, SampleJSON: "\"2026-06-01T00:00:00Z\""},
+				{Name: "to", Style: "form", Explode: true, Required: false, SchemaType: "string", Properties: []string{}, SampleJSON: "\"2026-06-02T00:00:00Z\""},
+			})
+			if err != nil {
+				return nil, err
+			}
+			expectedQuery, err := expectedQueryFromParams(params, []queryContract{
+				{Name: "from", Style: "form", Explode: true, Required: false, SchemaType: "string", Properties: []string{}, SampleJSON: "\"2026-06-01T00:00:00Z\""},
+				{Name: "to", Style: "form", Explode: true, Required: false, SchemaType: "string", Properties: []string{}, SampleJSON: "\"2026-06-02T00:00:00Z\""},
+			})
+			if err != nil {
+				return nil, err
+			}
+			observed.expectedQuery = expectedQuery
+			expectedPath, pathErr := requestPathFromTemplate("/1.3/external/cdn/{id}/metrics", []pathValue{
+				{Contract: pathContract{Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: ""}, Value: requestSampleValueFromJSON("\"request-sweep-value\"")},
+			})
+			if pathErr != nil {
+				return nil, pathErr
+			}
+			observed.expectedPath = expectedPath
+			observed.hasExpectedPath = true
+			return client.GetCDNMetrics(ctx, id, params)
+		}},
+	{ID: "listCDNMetricsSeries", Method: "GET", PathTemplate: "/1.3/external/cdn/{id}/metrics/series",
+		PathParams: []pathContract{{Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: "", SampleJSON: "\"request-sweep-value\""}}, Query: []queryContract{
+			{Name: "from", Style: "form", Explode: true, Required: true, SchemaType: "string", Properties: []string{}, SampleJSON: "\"2026-06-01T00:00:00Z\""},
+			{Name: "interval", Style: "form", Explode: true, Required: true, SchemaType: "string", Properties: []string{}, SampleJSON: "\"PT1H\""},
+			{Name: "limit", Style: "form", Explode: true, Required: false, SchemaType: "integer", Properties: []string{}, SampleJSON: "0"},
+			{Name: "offset", Style: "form", Explode: true, Required: false, SchemaType: "integer", Properties: []string{}, SampleJSON: "0"},
+			{Name: "sort", Style: "form", Explode: true, Required: false, SchemaType: "string", Properties: []string{}, SampleJSON: "\"start_at\""},
+			{Name: "to", Style: "form", Explode: true, Required: true, SchemaType: "string", Properties: []string{}, SampleJSON: "\"2026-06-02T00:00:00Z\""},
+		}, Headers: []headerContract{}, BodyRequired: false, BodyMediaTypes: []string{}, BodySampleJSON: "", Invoke: func(ctx context.Context, client *upcloud.Client, observed *capturedRequest, bodySampleOverride string) (*http.Response, error) {
+			observed.expectedQuery = make(map[string][]string)
+			observed.hasExpectedQuery = true
+			id, err := requestSampleFromJSON[upcloud.ExternalCdnCdnId]("\"request-sweep-value\"")
+			if err != nil {
+				return nil, err
+			}
+			params, err := requestSampleParams[*upcloud.ListCDNMetricsSeriesParams]([]queryContract{
+				{Name: "from", Style: "form", Explode: true, Required: true, SchemaType: "string", Properties: []string{}, SampleJSON: "\"2026-06-01T00:00:00Z\""},
+				{Name: "interval", Style: "form", Explode: true, Required: true, SchemaType: "string", Properties: []string{}, SampleJSON: "\"PT1H\""},
+				{Name: "limit", Style: "form", Explode: true, Required: false, SchemaType: "integer", Properties: []string{}, SampleJSON: "0"},
+				{Name: "offset", Style: "form", Explode: true, Required: false, SchemaType: "integer", Properties: []string{}, SampleJSON: "0"},
+				{Name: "sort", Style: "form", Explode: true, Required: false, SchemaType: "string", Properties: []string{}, SampleJSON: "\"start_at\""},
+				{Name: "to", Style: "form", Explode: true, Required: true, SchemaType: "string", Properties: []string{}, SampleJSON: "\"2026-06-02T00:00:00Z\""},
+			})
+			if err != nil {
+				return nil, err
+			}
+			expectedQuery, err := expectedQueryFromParams(params, []queryContract{
+				{Name: "from", Style: "form", Explode: true, Required: true, SchemaType: "string", Properties: []string{}, SampleJSON: "\"2026-06-01T00:00:00Z\""},
+				{Name: "interval", Style: "form", Explode: true, Required: true, SchemaType: "string", Properties: []string{}, SampleJSON: "\"PT1H\""},
+				{Name: "limit", Style: "form", Explode: true, Required: false, SchemaType: "integer", Properties: []string{}, SampleJSON: "0"},
+				{Name: "offset", Style: "form", Explode: true, Required: false, SchemaType: "integer", Properties: []string{}, SampleJSON: "0"},
+				{Name: "sort", Style: "form", Explode: true, Required: false, SchemaType: "string", Properties: []string{}, SampleJSON: "\"start_at\""},
+				{Name: "to", Style: "form", Explode: true, Required: true, SchemaType: "string", Properties: []string{}, SampleJSON: "\"2026-06-02T00:00:00Z\""},
+			})
+			if err != nil {
+				return nil, err
+			}
+			observed.expectedQuery = expectedQuery
+			expectedPath, pathErr := requestPathFromTemplate("/1.3/external/cdn/{id}/metrics/series", []pathValue{
+				{Contract: pathContract{Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: ""}, Value: requestSampleValueFromJSON("\"request-sweep-value\"")},
+			})
+			if pathErr != nil {
+				return nil, pathErr
+			}
+			observed.expectedPath = expectedPath
+			observed.hasExpectedPath = true
+			return client.ListCDNMetricsSeries(ctx, id, params)
 		}},
 	{ID: "listFileStorages", Method: "GET", PathTemplate: "/1.3/file-storage",
 		PathParams: []pathContract{}, Query: []queryContract{
@@ -8226,6 +8510,100 @@ var operationAdapters = []operationAdapter{
 			observed.hasExpectedPath = true
 			return client.ModifyDatabaseUserAccessControl(ctx, uuid, username, body)
 		}},
+	{ID: "modifyCDN", Method: "PATCH", PathTemplate: "/1.3/external/cdn/{id}",
+		PathParams: []pathContract{{Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: "", SampleJSON: "\"request-sweep-value\""}}, Query: []queryContract{}, Headers: []headerContract{}, BodyRequired: true, BodyMediaTypes: []string{"application/json"}, BodySampleJSON: "{\"allowed_referrers\":[\"request-sweep-value\"]}", Invoke: func(ctx context.Context, client *upcloud.Client, observed *capturedRequest, bodySampleOverride string) (*http.Response, error) {
+			observed.expectedQuery = make(map[string][]string)
+			observed.hasExpectedQuery = true
+			id, err := requestSampleFromJSON[upcloud.ExternalCdnCdnId]("\"request-sweep-value\"")
+			if err != nil {
+				return nil, err
+			}
+			bodySample := bodySampleOverride
+			if bodySample == "" {
+				bodySample = "{\"allowed_referrers\":[\"request-sweep-value\"]}"
+			}
+			body, err := requestSampleFromJSON[upcloud.ModifyCDNJSONRequestBody](bodySample)
+			if err != nil {
+				return nil, err
+			}
+			observed.expectedBody = []byte(bodySample)
+			observed.hasExpectedBody = true
+			expectedPath, pathErr := requestPathFromTemplate("/1.3/external/cdn/{id}", []pathValue{
+				{Contract: pathContract{Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: ""}, Value: requestSampleValueFromJSON("\"request-sweep-value\"")},
+			})
+			if pathErr != nil {
+				return nil, pathErr
+			}
+			observed.expectedPath = expectedPath
+			observed.hasExpectedPath = true
+			return client.ModifyCDN(ctx, id, body)
+		}},
+	{ID: "modifyCDNEdgeRule", Method: "PATCH", PathTemplate: "/1.3/external/cdn/{id}/edge-rules/{rule-id}",
+		PathParams: []pathContract{{Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: "", SampleJSON: "\"request-sweep-value\""}, {Name: "rule-id", Style: "simple", Explode: false, SchemaType: "string", Format: "", SampleJSON: "\"request-sweep-value\""}}, Query: []queryContract{}, Headers: []headerContract{}, BodyRequired: true, BodyMediaTypes: []string{"application/json"}, BodySampleJSON: "{\"actions\":[{\"action\":\"redirect\",\"status_code\":302,\"url\":\"request-sweep-value\"}]}", Invoke: func(ctx context.Context, client *upcloud.Client, observed *capturedRequest, bodySampleOverride string) (*http.Response, error) {
+			observed.expectedQuery = make(map[string][]string)
+			observed.hasExpectedQuery = true
+			id, err := requestSampleFromJSON[upcloud.ExternalCdnCdnId]("\"request-sweep-value\"")
+			if err != nil {
+				return nil, err
+			}
+			ruleId, err := requestSampleFromJSON[upcloud.ExternalCdnEdgeRuleId]("\"request-sweep-value\"")
+			if err != nil {
+				return nil, err
+			}
+			bodySample := bodySampleOverride
+			if bodySample == "" {
+				bodySample = "{\"actions\":[{\"action\":\"redirect\",\"status_code\":302,\"url\":\"request-sweep-value\"}]}"
+			}
+			body, err := requestSampleFromJSON[upcloud.ModifyCDNEdgeRuleJSONRequestBody](bodySample)
+			if err != nil {
+				return nil, err
+			}
+			observed.expectedBody = []byte(bodySample)
+			observed.hasExpectedBody = true
+			expectedPath, pathErr := requestPathFromTemplate("/1.3/external/cdn/{id}/edge-rules/{rule-id}", []pathValue{
+				{Contract: pathContract{Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: ""}, Value: requestSampleValueFromJSON("\"request-sweep-value\"")},
+				{Contract: pathContract{Name: "rule-id", Style: "simple", Explode: false, SchemaType: "string", Format: ""}, Value: requestSampleValueFromJSON("\"request-sweep-value\"")},
+			})
+			if pathErr != nil {
+				return nil, pathErr
+			}
+			observed.expectedPath = expectedPath
+			observed.hasExpectedPath = true
+			return client.ModifyCDNEdgeRule(ctx, id, ruleId, body)
+		}},
+	{ID: "modifyCDNHostname", Method: "PATCH", PathTemplate: "/1.3/external/cdn/{id}/hostnames/{hostname}",
+		PathParams: []pathContract{{Name: "hostname", Style: "simple", Explode: false, SchemaType: "string", Format: "", SampleJSON: "\"request-sweep-value\""}, {Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: "", SampleJSON: "\"request-sweep-value\""}}, Query: []queryContract{}, Headers: []headerContract{}, BodyRequired: true, BodyMediaTypes: []string{"application/json"}, BodySampleJSON: "{}", Invoke: func(ctx context.Context, client *upcloud.Client, observed *capturedRequest, bodySampleOverride string) (*http.Response, error) {
+			observed.expectedQuery = make(map[string][]string)
+			observed.hasExpectedQuery = true
+			id, err := requestSampleFromJSON[upcloud.ExternalCdnCdnId]("\"request-sweep-value\"")
+			if err != nil {
+				return nil, err
+			}
+			hostname, err := requestSampleFromJSON[upcloud.ExternalCdnHostname]("\"request-sweep-value\"")
+			if err != nil {
+				return nil, err
+			}
+			bodySample := bodySampleOverride
+			if bodySample == "" {
+				bodySample = "{}"
+			}
+			body, err := requestSampleFromJSON[upcloud.ModifyCDNHostnameJSONRequestBody](bodySample)
+			if err != nil {
+				return nil, err
+			}
+			observed.expectedBody = []byte(bodySample)
+			observed.hasExpectedBody = true
+			expectedPath, pathErr := requestPathFromTemplate("/1.3/external/cdn/{id}/hostnames/{hostname}", []pathValue{
+				{Contract: pathContract{Name: "hostname", Style: "simple", Explode: false, SchemaType: "string", Format: ""}, Value: requestSampleValueFromJSON("\"request-sweep-value\"")},
+				{Contract: pathContract{Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: ""}, Value: requestSampleValueFromJSON("\"request-sweep-value\"")},
+			})
+			if pathErr != nil {
+				return nil, pathErr
+			}
+			observed.expectedPath = expectedPath
+			observed.hasExpectedPath = true
+			return client.ModifyCDNHostname(ctx, id, hostname, body)
+		}},
 	{ID: "modifyFileStorage", Method: "PATCH", PathTemplate: "/1.3/file-storage/{service-uuid}",
 		PathParams: []pathContract{{Name: "service-uuid", Style: "simple", Explode: false, SchemaType: "string", Format: "uuid", SampleJSON: "\"17871d62-6964-4336-b68d-4a85a8ee10fe\""}}, Query: []queryContract{}, Headers: []headerContract{}, BodyRequired: false, BodyMediaTypes: []string{"application/json"}, BodySampleJSON: "{}", Invoke: func(ctx context.Context, client *upcloud.Client, observed *capturedRequest, bodySampleOverride string) (*http.Response, error) {
 			observed.expectedQuery = make(map[string][]string)
@@ -10192,6 +10570,112 @@ var operationAdapters = []operationAdapter{
 			observed.expectedPath = expectedPath
 			observed.hasExpectedPath = true
 			return client.CreateDatabaseUser(ctx, uuid, body)
+		}},
+	{ID: "createCDN", Method: "POST", PathTemplate: "/1.3/external/cdn",
+		PathParams: []pathContract{}, Query: []queryContract{}, Headers: []headerContract{}, BodyRequired: true, BodyMediaTypes: []string{"application/json"}, BodySampleJSON: "{\"edge_regions\":[\"asia-oceania\"],\"hostname_prefix\":\"request-sweep-value\",\"name\":\"request-sweep-value\",\"origin_url\":\"https://origin.example.com\"}", Invoke: func(ctx context.Context, client *upcloud.Client, observed *capturedRequest, bodySampleOverride string) (*http.Response, error) {
+			observed.expectedQuery = make(map[string][]string)
+			observed.hasExpectedQuery = true
+			bodySample := bodySampleOverride
+			if bodySample == "" {
+				bodySample = "{\"edge_regions\":[\"asia-oceania\"],\"hostname_prefix\":\"request-sweep-value\",\"name\":\"request-sweep-value\",\"origin_url\":\"https://origin.example.com\"}"
+			}
+			body, err := requestSampleFromJSON[upcloud.CreateCDNJSONRequestBody](bodySample)
+			if err != nil {
+				return nil, err
+			}
+			observed.expectedBody = []byte(bodySample)
+			observed.hasExpectedBody = true
+			expectedPath, pathErr := requestPathFromTemplate("/1.3/external/cdn", []pathValue{})
+			if pathErr != nil {
+				return nil, pathErr
+			}
+			observed.expectedPath = expectedPath
+			observed.hasExpectedPath = true
+			return client.CreateCDN(ctx, body)
+		}},
+	{ID: "createCDNEdgeRule", Method: "POST", PathTemplate: "/1.3/external/cdn/{id}/edge-rules",
+		PathParams: []pathContract{{Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: "", SampleJSON: "\"request-sweep-value\""}}, Query: []queryContract{}, Headers: []headerContract{}, BodyRequired: true, BodyMediaTypes: []string{"application/json"}, BodySampleJSON: "{\"actions\":[{\"action\":\"redirect\",\"status_code\":302,\"url\":\"request-sweep-value\"}],\"description\":\"request-sweep-value\",\"enabled\":false,\"triggers\":[{\"header_name\":\"User-Agent\",\"pattern_matching_type\":\"match-all\",\"patterns\":[\"request-sweep-value\"],\"type\":\"request-header\"}]}", Invoke: func(ctx context.Context, client *upcloud.Client, observed *capturedRequest, bodySampleOverride string) (*http.Response, error) {
+			observed.expectedQuery = make(map[string][]string)
+			observed.hasExpectedQuery = true
+			id, err := requestSampleFromJSON[upcloud.ExternalCdnCdnId]("\"request-sweep-value\"")
+			if err != nil {
+				return nil, err
+			}
+			bodySample := bodySampleOverride
+			if bodySample == "" {
+				bodySample = "{\"actions\":[{\"action\":\"redirect\",\"status_code\":302,\"url\":\"request-sweep-value\"}],\"description\":\"request-sweep-value\",\"enabled\":false,\"triggers\":[{\"header_name\":\"User-Agent\",\"pattern_matching_type\":\"match-all\",\"patterns\":[\"request-sweep-value\"],\"type\":\"request-header\"}]}"
+			}
+			body, err := requestSampleFromJSON[upcloud.CreateCDNEdgeRuleJSONRequestBody](bodySample)
+			if err != nil {
+				return nil, err
+			}
+			observed.expectedBody = []byte(bodySample)
+			observed.hasExpectedBody = true
+			expectedPath, pathErr := requestPathFromTemplate("/1.3/external/cdn/{id}/edge-rules", []pathValue{
+				{Contract: pathContract{Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: ""}, Value: requestSampleValueFromJSON("\"request-sweep-value\"")},
+			})
+			if pathErr != nil {
+				return nil, pathErr
+			}
+			observed.expectedPath = expectedPath
+			observed.hasExpectedPath = true
+			return client.CreateCDNEdgeRule(ctx, id, body)
+		}},
+	{ID: "createCDNHostname", Method: "POST", PathTemplate: "/1.3/external/cdn/{id}/hostnames",
+		PathParams: []pathContract{{Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: "", SampleJSON: "\"request-sweep-value\""}}, Query: []queryContract{}, Headers: []headerContract{}, BodyRequired: true, BodyMediaTypes: []string{"application/json"}, BodySampleJSON: "{\"hostname\":\"request-sweep-value\"}", Invoke: func(ctx context.Context, client *upcloud.Client, observed *capturedRequest, bodySampleOverride string) (*http.Response, error) {
+			observed.expectedQuery = make(map[string][]string)
+			observed.hasExpectedQuery = true
+			id, err := requestSampleFromJSON[upcloud.ExternalCdnCdnId]("\"request-sweep-value\"")
+			if err != nil {
+				return nil, err
+			}
+			bodySample := bodySampleOverride
+			if bodySample == "" {
+				bodySample = "{\"hostname\":\"request-sweep-value\"}"
+			}
+			body, err := requestSampleFromJSON[upcloud.CreateCDNHostnameJSONRequestBody](bodySample)
+			if err != nil {
+				return nil, err
+			}
+			observed.expectedBody = []byte(bodySample)
+			observed.hasExpectedBody = true
+			expectedPath, pathErr := requestPathFromTemplate("/1.3/external/cdn/{id}/hostnames", []pathValue{
+				{Contract: pathContract{Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: ""}, Value: requestSampleValueFromJSON("\"request-sweep-value\"")},
+			})
+			if pathErr != nil {
+				return nil, pathErr
+			}
+			observed.expectedPath = expectedPath
+			observed.hasExpectedPath = true
+			return client.CreateCDNHostname(ctx, id, body)
+		}},
+	{ID: "purgeCDNCache", Method: "POST", PathTemplate: "/1.3/external/cdn/{id}/purge",
+		PathParams: []pathContract{{Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: "", SampleJSON: "\"request-sweep-value\""}}, Query: []queryContract{}, Headers: []headerContract{}, BodyRequired: false, BodyMediaTypes: []string{"application/json"}, BodySampleJSON: "{}", Invoke: func(ctx context.Context, client *upcloud.Client, observed *capturedRequest, bodySampleOverride string) (*http.Response, error) {
+			observed.expectedQuery = make(map[string][]string)
+			observed.hasExpectedQuery = true
+			id, err := requestSampleFromJSON[upcloud.ExternalCdnCdnId]("\"request-sweep-value\"")
+			if err != nil {
+				return nil, err
+			}
+			bodySample := bodySampleOverride
+			if bodySample == "" {
+				bodySample = "{}"
+			}
+			body, err := requestSampleFromJSON[upcloud.PurgeCDNCacheJSONRequestBody](bodySample)
+			if err != nil {
+				return nil, err
+			}
+			observed.expectedBody = []byte(bodySample)
+			observed.hasExpectedBody = true
+			expectedPath, pathErr := requestPathFromTemplate("/1.3/external/cdn/{id}/purge", []pathValue{
+				{Contract: pathContract{Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: ""}, Value: requestSampleValueFromJSON("\"request-sweep-value\"")},
+			})
+			if pathErr != nil {
+				return nil, pathErr
+			}
+			observed.expectedPath = expectedPath
+			observed.hasExpectedPath = true
+			return client.PurgeCDNCache(ctx, id, body)
 		}},
 	{ID: "createFileStorage", Method: "POST", PathTemplate: "/1.3/file-storage",
 		PathParams: []pathContract{}, Query: []queryContract{}, Headers: []headerContract{}, BodyRequired: false, BodyMediaTypes: []string{"application/json"}, BodySampleJSON: "{\"configured_status\":\"started\",\"name\":\"production-files\",\"size_gib\":250,\"zone\":\"fi-hel2\"}", Invoke: func(ctx context.Context, client *upcloud.Client, observed *capturedRequest, bodySampleOverride string) (*http.Response, error) {
@@ -12818,6 +13302,39 @@ var operationAdapters = []operationAdapter{
 			observed.expectedPath = expectedPath
 			observed.hasExpectedPath = true
 			return client.StartDatabaseManualMaintenance(ctx, uuid)
+		}},
+	{ID: "replaceCDNHostnameCertificate", Method: "PUT", PathTemplate: "/1.3/external/cdn/{id}/hostnames/{hostname}/certificate",
+		PathParams: []pathContract{{Name: "hostname", Style: "simple", Explode: false, SchemaType: "string", Format: "", SampleJSON: "\"request-sweep-value\""}, {Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: "", SampleJSON: "\"request-sweep-value\""}}, Query: []queryContract{}, Headers: []headerContract{}, BodyRequired: true, BodyMediaTypes: []string{"application/json"}, BodySampleJSON: "{\"type\":\"managed\"}", Invoke: func(ctx context.Context, client *upcloud.Client, observed *capturedRequest, bodySampleOverride string) (*http.Response, error) {
+			observed.expectedQuery = make(map[string][]string)
+			observed.hasExpectedQuery = true
+			id, err := requestSampleFromJSON[upcloud.ExternalCdnCdnId]("\"request-sweep-value\"")
+			if err != nil {
+				return nil, err
+			}
+			hostname, err := requestSampleFromJSON[upcloud.ExternalCdnHostname]("\"request-sweep-value\"")
+			if err != nil {
+				return nil, err
+			}
+			bodySample := bodySampleOverride
+			if bodySample == "" {
+				bodySample = "{\"type\":\"managed\"}"
+			}
+			body, err := requestSampleFromJSON[upcloud.ReplaceCDNHostnameCertificateJSONRequestBody](bodySample)
+			if err != nil {
+				return nil, err
+			}
+			observed.expectedBody = []byte(bodySample)
+			observed.hasExpectedBody = true
+			expectedPath, pathErr := requestPathFromTemplate("/1.3/external/cdn/{id}/hostnames/{hostname}/certificate", []pathValue{
+				{Contract: pathContract{Name: "hostname", Style: "simple", Explode: false, SchemaType: "string", Format: ""}, Value: requestSampleValueFromJSON("\"request-sweep-value\"")},
+				{Contract: pathContract{Name: "id", Style: "simple", Explode: false, SchemaType: "string", Format: ""}, Value: requestSampleValueFromJSON("\"request-sweep-value\"")},
+			})
+			if pathErr != nil {
+				return nil, pathErr
+			}
+			observed.expectedPath = expectedPath
+			observed.hasExpectedPath = true
+			return client.ReplaceCDNHostnameCertificate(ctx, id, hostname, body)
 		}},
 	{ID: "replaceFileStorage", Method: "PUT", PathTemplate: "/1.3/file-storage/{service-uuid}",
 		PathParams: []pathContract{{Name: "service-uuid", Style: "simple", Explode: false, SchemaType: "string", Format: "uuid", SampleJSON: "\"17871d62-6964-4336-b68d-4a85a8ee10fe\""}}, Query: []queryContract{}, Headers: []headerContract{}, BodyRequired: false, BodyMediaTypes: []string{"application/json"}, BodySampleJSON: "{\"configured_status\":\"started\",\"name\":\"production-files\",\"size_gib\":250}", Invoke: func(ctx context.Context, client *upcloud.Client, observed *capturedRequest, bodySampleOverride string) (*http.Response, error) {
